@@ -1,7 +1,7 @@
 import Link from "next/link";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
 import { comparisonRows } from "@/constants/features";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -9,14 +9,12 @@ const toc = [
   { id: "what-devcompass-adds", label: "What DevCompass adds" },
 ];
 
-export const metadata: Metadata = {
-  title: "DevCompass vs Dependabot | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "DevCompass vs Dependabot",
   description:
     "How DevCompass compares to Dependabot: Dependabot opens PRs inside GitHub for outdated/vulnerable dependencies; DevCompass is a local CLI with no GitHub integration required, plus license-conflict detection, unused-dependency detection, and historical health trends.",
-  alternates: {
-    canonical: "/vs-dependabot",
-  },
-};
+  path: "/vs-dependabot",
+});
 
 export default function Page() {
   return (
@@ -51,12 +49,11 @@ export default function Page() {
       <section id="what-devcompass-adds" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What DevCompass adds</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li><strong className="text-foreground">Works anywhere, not just GitHub</strong> — no repository permissions or GitHub App install; run it locally, in GitLab/Bitbucket CI, or on a machine with no git remote at all.</li>
-          <li><strong className="text-foreground">License-conflict detection</strong> — flags GPL/AGPL-family dependencies, which Dependabot doesn't check for.</li>
-          <li><strong className="text-foreground">Unused-dependency detection</strong> — finds installed packages nothing in your code imports.</li>
-          <li><strong className="text-foreground">Historical health trends</strong> — a single health score tracked over time via local snapshots, not just a stream of individual PRs.</li>
-          <li><strong className="text-foreground">Interactive dependency graphs</strong> — a visual, explorable view of your dependency tree.</li>
-          <li><strong className="text-foreground">Immediate, on-demand results</strong> — <code>devcompass analyze</code> runs in your terminal right now, instead of waiting on Dependabot's scheduled scan-and-PR cycle.</li>
+          <li><strong className="text-foreground">Works anywhere across npm, pnpm, yarn, and bun</strong> — run locally offline/on-demand, in any CI system (including GitHub Action <code>AjayBThorat-20/devcompass@v5</code> with SARIF &amp; PR summaries), without requiring PR automation.</li>
+          <li><strong className="text-foreground">Exploit-risk ranking &amp; supply-chain checks</strong> — prioritizes actively exploited CVEs via CISA KEV + FIRST EPSS and inspects install scripts, provenance, maintainer transfers, and typosquats.</li>
+          <li><strong className="text-foreground">SPDX license gates, baselines &amp; SBOM exports</strong> — enforce <code>--fail-on-license</code>, adopt gates via <code>.devcompass-baseline.json</code> / <code>devcompass.config.json</code>, and emit SARIF v2.1.0, CycloneDX 1.5 (+ VEX), or SPDX 2.3.</li>
+          <li><strong className="text-foreground">Unused detection, path tracing &amp; offline D3 graphs</strong> — surface unused deps, run <code>devcompass why</code> on transitive paths, and explore interactive visualizations locally.</li>
+          <li><strong className="text-foreground">Local test-verified remediation</strong> — run <code>devcompass fix --overrides --verify</code> to patch transitive CVEs and roll back automatically if tests fail.</li>
         </ul>
 
         <div className="mt-8 panel overflow-x-auto">
@@ -91,7 +88,7 @@ export default function Page() {
           <Link href="/getting-started" className="link-underline font-semibold text-primary">
             get started
           </Link>{" "}
-          with <code>npm install -g devcompass</code>.
+          with <code>npx devcompass analyze</code> — no install required.
         </p>
       </section>
     </DocsShell>

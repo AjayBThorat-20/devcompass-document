@@ -1,6 +1,6 @@
-import { Overview, AnalyzePipeline, CliCommandFlow, DashboardFlow, TestingCoverage } from "@/Components/Architecture/page";
+import { Overview, AnalyzePipeline, CliCommandFlow, DashboardFlow, TestingCoverage, InternalDataFiles } from "@/Components/Architecture/page";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const toc = [
   { id: "overview", label: "System Overview" },
@@ -8,16 +8,15 @@ const toc = [
   { id: "cli-commands", label: "CLI Command Pattern" },
   { id: "dashboard", label: "Dashboard Generation" },
   { id: "testing", label: "Testing & Coverage" },
+  { id: "internal-data-files", label: "Internal Data Files" },
 ];
 
-export const metadata: Metadata = {
-  title: "Architecture | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "Architecture",
   description:
-    "How DevCompass is put together: the analyze pipeline, the CLI command dispatch pattern, and how the dependency-graph dashboard is generated — for contributors extending the CLI.",
-  alternates: {
-    canonical: "/architecture",
-  },
-};
+    "How DevCompass is put together: the analyze pipeline, the CLI command dispatch pattern, how the dependency-graph dashboard is generated, and the internal data/ files — for contributors extending the CLI.",
+  path: "/architecture",
+});
 
 export default function Page() {
   return (
@@ -32,6 +31,7 @@ export default function Page() {
       <CliCommandFlow />
       <DashboardFlow />
       <TestingCoverage />
+      <InternalDataFiles />
     </DocsShell>
   );
 }

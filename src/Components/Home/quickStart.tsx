@@ -7,17 +7,17 @@ export default function QuickStart() {
   return (
     <div id="quickstart" className="container-custom section scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-bold text-foreground max-w-2xl">
-        Install it, run it, done.
+        Try it, then pin it, done.
       </h2>
 
       <div className="mt-8 grid md:grid-cols-2 gap-6">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">1. Install</p>
-          <CodeBlock lines={["npm install -g devcompass"]} />
+          <p className="text-sm font-semibold text-foreground">1. Try it — no install</p>
+          <CodeBlock lines={["npx devcompass analyze"]} />
         </div>
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">2. Run your first analysis</p>
-          <CodeBlock lines={["devcompass analyze"]} />
+          <p className="text-sm font-semibold text-foreground">2. Pin it for your team and CI</p>
+          <CodeBlock lines={["npm install --save-dev devcompass"]} />
         </div>
       </div>
 

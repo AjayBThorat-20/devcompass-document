@@ -4,26 +4,48 @@ export interface FileLocation {
 }
 
 export const globalFiles: FileLocation[] = [
-  { path: "~/.devcompass/history.db", description: "Snapshot database" },
-  { path: "~/.devcompass/cve.db", description: "CVE cache" },
-  { path: "~/.devcompass/ai.db", description: "AI conversation history" },
-  { path: "~/.devcompass/config.db", description: "Configuration" },
-  { path: "~/.devcompass/llm.db", description: "LLM provider settings" },
+  { path: "~/.devcompass/history.db", description: "Snapshot & trend history SQLite database (WAL mode)" },
+  { path: "~/.devcompass/cve.db", description: "CVE lookup cache SQLite database" },
+  { path: "~/.devcompass/ai.db", description: "AI conversation history, spend tracking & provider settings" },
+  { path: "~/.devcompass/config.db", description: "Global CLI token/config SQLite database" },
+  { path: "~/.devcompass/cache/", description: "24h analysis cache, npm registry packuments, and CISA KEV catalog (override root with $DEVCOMPASS_HOME; bypass with --no-cache)" },
+  { path: "~/.devcompass/.encryption-salt", description: "Per-install salt for local token obfuscation (prefer CI env vars for tokens)" },
 ];
 
 export const projectFiles: FileLocation[] = [
-  { path: "<project>/.devcompass-backups/", description: "Backup files (created before every fix)" },
-  { path: "<project>/.devcompass-cache.json", description: "Analysis cache" },
-  { path: "<project>/devcompass.config.json", description: "Optional project-level configuration" },
+  { path: "<project>/devcompass.config.json", description: "Project-level policy config (`failOn`, `onlyDirect`, per-check `checks.<id>.enabled`, and expiring `ignore` rules with required `reason` — validated against schema/config-v1.json)" },
+  { path: "<project>/.devcompass-baseline.json", description: "Accepted baseline findings created by `devcompass baseline save` for `--baseline` differential CI gating" },
+  { path: "<project>/.devcompass-backups/", description: "Automatic backups of package.json + lockfile before every `fix`, plus `fix-sessions/` undo trails for `--migrate-syntax`" },
+  { path: "<project>/.devcompass/", description: "Optional graph/report output directory (created only by `graph` or explicit file exports; `analyze` is read-only on your project)" },
 ];
 
+export const sampleProjectConfigLines: string[] = [
+  "{",
+  '  "$schema": "https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/schema/config-v1.json",',
+  '  "failOn": "high",',
+  '  "onlyDirect": false,',
+  '  "checks": {',
+  '    "ecosystem": { "enabled": true }',
+  "  },",
+  '  "ignore": [',
+  "    {",
+  '      "id": "vuln:qs@6.11.0:GHSA-6rw7-vpxm-498p",',
+  '      "reason": "Internal CLI only — untrusted query parsing path unreachable",',
+  '      "expires": "2027-06-01"',
+  "    }",
+  "  ]",
+  "}",
+];
+
+// Internal data/*.json files that drive fix classification and heuristics —
+// contributor reference shown on /architecture.
 export const dataFiles: FileLocation[] = [
-  { path: "data/tracked-repos.json", description: "GitHub repositories to monitor" },
-  { path: "data/popular-packages.json", description: "Common package patterns" },
-  { path: "data/quality-alternatives.json", description: "Deprecated package replacements" },
-  { path: "data/gpl-alternatives.json", description: "GPL license alternatives" },
-  { path: "data/batch-categories.json", description: "Fix categorization rules" },
-  { path: "data/priorities.json", description: "Priority classification" },
+  { path: "data/license-risks.json", description: "SPDX copyleft & restricted license classification tables" },
+  { path: "data/knip-config.json", description: "Unused-dependency scan rules and ignore patterns" },
+  { path: "data/tracked-repos.json", description: "GitHub repositories monitored by ecosystem/predictive checks" },
+  { path: "data/popular-packages.json", description: "Popular package registry dataset for typosquatting checks" },
+  { path: "data/quality-alternatives.json", description: "Deprecated package replacement recommendations" },
+  { path: "data/gpl-alternatives.json", description: "Permissive alternatives for copyleft packages" },
 ];
 
 export interface HealthTier {
@@ -33,10 +55,12 @@ export interface HealthTier {
   description: string;
 }
 
+// Matches HealthCalculator.getHealthLabel() and asymptotic caps in v5.0.0:
+// CRITICAL / CISA KEV findings cap the score at 3.9; HIGH caps at 5.9.
 export const healthTiers: HealthTier[] = [
-  { icon: "🟢", range: "9.0 – 10.0", label: "Excellent", description: "Outstanding health" },
-  { icon: "✅", range: "8.0 – 8.9", label: "Good", description: "Healthy project" },
-  { icon: "⚠️", range: "6.0 – 7.9", label: "Needs Attention", description: "Some issues" },
-  { icon: "🟠", range: "4.0 – 5.9", label: "Poor", description: "Many issues" },
-  { icon: "🔴", range: "0.0 – 3.9", label: "Critical", description: "Urgent action needed" },
+  { icon: "🟢", range: "9.0 – 10.0", label: "Excellent", description: "Outstanding health — clean or negligible minor issues" },
+  { icon: "✅", range: "7.0 – 8.9", label: "Good", description: "Healthy overall — no HIGH, CRITICAL, or KEV vulnerabilities" },
+  { icon: "⚠️", range: "5.0 – 6.9", label: "Fair", description: "Moderate issues or capped at 5.9 due to a HIGH vulnerability" },
+  { icon: "🟠", range: "3.0 – 4.9", label: "Poor", description: "Significant risk — CRITICAL or KEV vulnerabilities cap scores at 3.9" },
+  { icon: "🔴", range: "0.0 – 2.9", label: "Critical", description: "Severe multi-category or widespread critical issues" },
 ];

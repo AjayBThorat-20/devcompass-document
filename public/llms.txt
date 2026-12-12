@@ -1,36 +1,40 @@
 # DevCompass Docs
 
-> Documentation site for [DevCompass](https://www.npmjs.com/package/devcompass) — a free, open-source CLI that scans Node.js/npm project dependencies for CVE vulnerabilities (via OSV + NVD), license conflicts, unused packages, and outdated versions, then can safely auto-fix them with automatic backup and rollback. Optional AI-powered recommendations via OpenAI, Anthropic, Google, or a fully local/free Ollama model.
+> Documentation site for [DevCompass](https://www.npmjs.com/package/devcompass) (`v5.0.0`) — an open-source (MIT) Node.js CLI, GitHub Action, and programmatic API that audits `npm`, `pnpm`, `yarn`, and `bun` dependencies (including monorepo workspaces) for whole-tree OSV CVEs, CISA KEV & FIRST EPSS exploit risk, supply-chain signals (lifecycle install scripts, typosquatting, provenance, maintainer handoffs, tarball size jumps), SPDX license risks, unused packages (`knip`), and outdated updates — with OASIS SARIF v2.1.0, CycloneDX 1.5 (+ VEX), SPDX 2.3 SBOM export, differential baselines, SQLite trend history, interactive offline D3 graphs, and test-verified auto-fix (`--overrides`, `--verify`, `--migrate-syntax`).
 
-DevCompass is a complement to `npm audit` and Dependabot for teams that also want license-conflict detection, unused-dependency detection, a historical health score with trend tracking, interactive dependency graphs, and safe automated fixes — in one CLI, with no GitHub integration required. Install with `npm install -g devcompass`, then run `devcompass analyze`. It does not replace `npm audit`/Dependabot; it covers what they don't.
+Requires Node.js `20.19+` or `22.12+` (`24` supported).
 
 ## Documentation
 
-- [Getting Started](https://devcompass.ajaythorat.com/getting-started): installation (global, local devDependency, or npx), running your first `devcompass analyze`, and optional CVE/API-key security setup.
-- [Features](https://devcompass.ajaythorat.com/features): security & vulnerability detection, AI-powered analysis, historical tracking, interactive visualization, intelligent fixing — organized by area.
-- [CLI Reference](https://devcompass.ajaythorat.com/cli-reference): every command (`analyze`, `fix`, `cve`, `graph`, `snapshot`, `compare`, `history`, `timeline`, `backup`, `ai`, `llm`, `config`, `clean`) with flags, descriptions, and runnable examples.
-- [Configuration](https://devcompass.ajaythorat.com/configuration): where DevCompass stores state — global `~/.devcompass/` files, per-project files, data/config files — and the `config` command.
-- [Architecture](https://devcompass.ajaythorat.com/architecture): for contributors — how a command flows from `bin/devcompass.js` through the CLI dispatch layer into a feature module, the `analyze` pipeline step by step, and how the dependency-graph dashboard is generated, all traced directly from source.
-- [DevCompass vs npm audit](https://devcompass.ajaythorat.com/vs-npm-audit): where the two overlap (both use vulnerability data for known CVEs) and what DevCompass adds (license conflicts, unused dependencies, historical trends, AI-suggested alternatives, safe auto-fix with rollback).
-- [DevCompass vs Dependabot](https://devcompass.ajaythorat.com/vs-dependabot): Dependabot opens GitHub pull requests for outdated/vulnerable dependencies; DevCompass is a local CLI with no GitHub integration required, plus license-conflict and unused-dependency detection.
-- [FAQ](https://devcompass.ajaythorat.com/faq): pricing, CVE sources, AI provider options, CI/CD usage, and how DevCompass compares to `npm audit` and Dependabot.
+- [Getting Started](https://devcompass.ajaythorat.com/getting-started): installation (`npx`, pinned `devDependency`, or global), first analysis, health score bands, and optional `NVD_API_KEY` setup.
+- [Features](https://devcompass.ajaythorat.com/features): security & exploit detection, CI policy gates & SARIF/SBOM exports, dependency tracing (`why`) & D3 visualization, verified auto-fix with rollback, SQLite history, and optional AI insights.
+- [CLI Reference](https://devcompass.ajaythorat.com/cli-reference): complete command and flag reference across all 15 commands (`analyze`, `why`, `baseline`, `cve`, `fix`, `graph`, `snapshot`, `compare`, `history`, `timeline`, `backup`, `ai`, `llm`, `config`, `clean`).
+- [How It Works](https://devcompass.ajaythorat.com/how-it-works): checks & data sources, asymptotic category-cap health formula, fix risk classification, and data privacy boundary.
+- [CI Guide](https://devcompass.ajaythorat.com/ci-guide): official GitHub Action (`AjayBThorat-20/devcompass@v5`), GitHub Actions SARIF + PR comments, GitLab CI, deterministic exit codes (`0`, `1`, `2`, `3`), and baselines.
+- [Configuration](https://devcompass.ajaythorat.com/configuration): `devcompass.config.json` (`schema/config-v1.json`), `.devcompass-baseline.json`, global `~/.devcompass/` (`$DEVCOMPASS_HOME`) layout, environment variables, and `config` command.
+- [Architecture](https://devcompass.ajaythorat.com/architecture): codebase pipeline, multi-lockfile graph parsers, collector registry, Issue model, scoring engine, vendored offline D3 dashboard builder, and test/coverage suite (`395` unit tests, `90.98%` line coverage, `lint`, and aggressive fuzzing suite).
+- [DevCompass vs npm audit](https://devcompass.ajaythorat.com/vs-npm-audit): complementary OSV/KEV/EPSS scanning, supply-chain checks, licenses, unused packages, SBOM/SARIF, and verified auto-fix.
+- [DevCompass vs Dependabot](https://devcompass.ajaythorat.com/vs-dependabot): local & multi-CI CLI/Action coverage across `npm`/`pnpm`/`yarn`/`bun` vs GitHub-native PR updates.
+- [DevCompass vs osv-scanner](https://devcompass.ajaythorat.com/vs-osv-scanner): polyglot multi-ecosystem OSV scanning vs JS/TS reachability context, KEV/EPSS, licenses, `why`, and verified remediation.
+- [DevCompass vs Socket](https://devcompass.ajaythorat.com/vs-socket): deep commercial AST/runtime package behavior scoring vs free CLI install-script/provenance/CVE/license auditing.
+- [DevCompass vs Snyk](https://devcompass.ajaythorat.com/vs-snyk): commercial SaaS/container/IaC platform vs free open-source npm/pnpm/yarn/bun CLI + Action.
+- [DevCompass vs knip](https://devcompass.ajaythorat.com/vs-knip): thorough dead-code & export analysis vs quick combined health audit.
+- [Troubleshooting](https://devcompass.ajaythorat.com/troubleshooting): GitHub rate limits, `--offline` and `--no-cache` modes, `$DEVCOMPASS_HOME`, Windows/proxy setup, `FORCE_COLOR`, and `DEBUG=1`.
+- [Changelog](https://devcompass.ajaythorat.com/changelog): v5.0.0 release summary and canonical link to `CHANGELOG.md`.
+- [FAQ](https://devcompass.ajaythorat.com/faq): multi-PM support, KEV/EPSS, baselines, transitive overrides, data privacy, and limitations.
 
 ## DevCompass project (source of truth)
 
-- [README](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/README.md): canonical install instructions and full command reference, maintained alongside the CLI source — treat this as authoritative if it and this site ever disagree.
+- [README](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/README.md): canonical CLI, Action, programmatic API, and test documentation.
 - [CHANGELOG](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/CHANGELOG.md): complete version-by-version history.
-- [MIGRATION guide](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/MIGRATION.md): upgrade notes between major/minor versions.
-- [npm package](https://www.npmjs.com/package/devcompass): install command, current version, download stats.
-- [GitHub repository](https://github.com/AjayBThorat-20/devcompass): CLI source code and issue tracker.
+- [MIGRATION guide](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/MIGRATION.md): breaking-change upgrade notes for `v5.0.0`.
+- [CLI llms.txt](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/llms.txt): upstream machine-readable overview.
+- [TypeScript Declarations](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/types/index.d.ts): public programmatic API declarations (`require('devcompass')`).
+- [Analysis Schema v1](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/schema/analysis-result-v1.json) & [Config Schema v1](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/schema/config-v1.json).
+- [npm package](https://www.npmjs.com/package/devcompass): install command and current version (`5.0.0`).
+- [GitHub repository](https://github.com/AjayBThorat-20/devcompass): CLI & GitHub Action source code.
 - [Docs site repository](https://github.com/AjayBThorat-20/devcompass-document): source for this documentation site.
-
-## Optional
-
-- [LICENSE](https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/LICENSE): MIT license text.
 
 ## Author
 
-DevCompass and this documentation site are created and maintained by Ajay Thorat.
-- [Portfolio](https://www.ajaythorat.com)
-- [LinkedIn](https://www.linkedin.com/in/ajay-thorat-24b4b6215)
-- [GitHub](https://github.com/AjayBThorat-20)
+DevCompass and this documentation site are created and maintained by Ajay Thorat ([ajaythorat.com](https://www.ajaythorat.com) | [GitHub](https://github.com/AjayBThorat-20) | [LinkedIn](https://www.linkedin.com/in/ajay-thorat-24b4b6215)).

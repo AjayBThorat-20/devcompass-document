@@ -1,0 +1,85 @@
+import DocsShell from "@/Components/Layout/DocsShell";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata({
+  title: "Changelog",
+  description:
+    "DevCompass v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+  path: "/changelog",
+});
+
+// Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
+const recentHighlights = [
+  {
+    version: "5.0.0",
+    changes: [
+      "Whole-tree dependency graphs & monorepo workspaces across package-lock.json (v2/v3), pnpm-lock.yaml (v5–v9 + pnpm-workspace.yaml), yarn.lock (Classic & Berry), and text bun.lock — plus `devcompass why <package>` path tracing",
+      "Exploit-risk & supply-chain intelligence: CISA KEV + FIRST EPSS prioritization, static lifecycle install-script inspection, http:// / git:// source detection, download-verified typosquatting, and npm dist.attestations provenance / maintainer-transfer / tarball-size signals",
+      "CI policy gates & baselines: `--fail-on <critical|high|medium|low|kev>`, `--fail-on-license`, `--only-direct`, `--fail-on-incomplete` (exit 2), `devcompass baseline save|show` (`.devcompass-baseline.json`), and `devcompass.config.json` (`failOn`, per-check toggles, expiring `ignore` rules with required `reason`)",
+      "Compliance exports & Action: `--format sarif` (OASIS v2.1.0), `cyclonedx` / `sbom` (v1.5 + VEX), `spdx` (v2.3), `markdown`, `json` (`schemaVersion: 1`), plus official GitHub Action (`AjayBThorat-20/devcompass@v5`)",
+      "Verified multi-PM auto-fix: `fix --overrides`, `--verify` test-backed auto-rollback across npm/pnpm/yarn/bun lockfiles, `--migrate-syntax` codemods (`uuid`, `rimraf`, `glob`, `mkdirp`, `chalk`, `node-fetch`, `express`) with `devcompass fix undo`, and explicit `--remove-unused` gate",
+      "Public programmatic API (`require('devcompass')`) with strict TypeScript declarations (`types/index.d.ts`), offline vendored D3 v7 dashboards, asymptotic category-cap health score (3.9 CRITICAL/KEV and 5.9 HIGH caps), read-only `analyze` (`--no-cache`, `--offline`), zero `axios`/`uuid`/`npm-check-updates`, `scripts/lint.js`, 395 unit tests (90.98% line coverage), and 22 aggressive contract checks",
+      "Breaking (see MIGRATION.md): removed no-op `analyze --ai` / `--ai-provider` and `fix --batch*` / `--only` / `--skip` flags; moved cache from `<project>/.devcompass/` to `~/.devcompass/cache/`; made GitHub `--ecosystem` checks opt-in; made `fix` never remove unused packages without `--remove-unused`",
+    ],
+  },
+  {
+    version: "4.1.8",
+    changes: [
+      "security: hardened shell execution paths (`cross-spawn` / `execFile` argv arrays) and validated http(s) AI provider `baseURL` settings",
+      "ci: added CI version-guard, OIDC Trusted Publishing (`release.yml`), CodeQL, and OpenSSF Scorecard workflows",
+    ],
+  },
+];
+
+export default function Page() {
+  return (
+    <DocsShell
+      path="/changelog"
+      title="Changelog"
+      description="Highlights from DevCompass v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+    >
+      <section className="scroll-mt-20">
+        <div className="panel p-6 border-l-4 border-l-primary">
+          <p className="text-foreground leading-relaxed">
+            This page summarizes recent milestones — for the complete release history and breaking
+            change upgrade notes, read{" "}
+            <a
+              href="https://github.com/AjayBThorat-20/devcompass/blob/main/CHANGELOG.md"
+              className="link-underline text-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CHANGELOG.md
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://github.com/AjayBThorat-20/devcompass/blob/main/MIGRATION.md"
+              className="link-underline text-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MIGRATION.md
+            </a>{" "}
+            in the CLI repository.
+          </p>
+        </div>
+
+        <div className="mt-8 space-y-8">
+          {recentHighlights.map((release) => (
+            <div key={release.version}>
+              <h2 className="text-lg font-bold text-foreground font-mono">v{release.version}</h2>
+              <ul className="mt-3 space-y-2 text-sm text-foreground/90">
+                {release.changes.map((change) => (
+                  <li key={change} className="flex items-start gap-2">
+                    <span className="text-muted-foreground select-none">—</span>
+                    <span>{change}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </DocsShell>
+  );
+}

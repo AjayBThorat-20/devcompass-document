@@ -1,5 +1,6 @@
 import React from "react";
-import { comparisonRows } from "@/constants/features";
+import Link from "next/link";
+import { comparisonRows, relatedTools } from "@/constants/features";
 
 export default function WhyDevcompass() {
   return (
@@ -30,6 +31,20 @@ export default function WhyDevcompass() {
           </tbody>
         </table>
       </div>
+
+      <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+        None of these rows are unique to DevCompass on their own — {" "}
+        {relatedTools.map((tool, i) => (
+          <React.Fragment key={tool.name}>
+            <Link href={tool.href} className="link-underline text-foreground">
+              {tool.name}
+            </Link>
+            {" "}({tool.area}){i < relatedTools.length - 1 ? ", " : ""}
+          </React.Fragment>
+        ))}
+        {" "}each cover part of this too. DevCompass&apos;s pitch is covering vulnerabilities, licenses, unused
+        and outdated dependencies together in one local CLI.
+      </p>
     </div>
   );
 }

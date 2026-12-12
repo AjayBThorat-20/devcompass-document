@@ -34,8 +34,8 @@ export default function Footer() {
               </h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Dependency health checker with real-time CVE detection, AI-powered
-              insights, and safe auto-fix — free and open source.
+              Audits npm, pnpm, yarn, and bun dependencies for CVEs (OSV/KEV/EPSS),
+              supply-chain risks, licenses, and unused/outdated packages — MIT licensed.
             </p>
           </div>
 
@@ -73,9 +73,9 @@ export default function Footer() {
               ))}
             </div>
             <div className="pt-4">
-              <p className="text-xs text-muted-foreground mb-2">Install it</p>
+              <p className="text-xs text-muted-foreground mb-2">Try it</p>
               <code className="link-underline text-sm font-semibold text-foreground">
-                npm install -g devcompass
+                npx devcompass analyze
               </code>
             </div>
           </div>

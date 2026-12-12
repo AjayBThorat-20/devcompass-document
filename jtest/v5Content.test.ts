@@ -1,0 +1,80 @@
+import fs from "node:fs";
+import path from "node:path";
+import { commandGroups } from "@/constants/commands";
+import { featureGroups } from "@/constants/features";
+import { globalFiles, projectFiles, dataFiles, healthTiers } from "@/constants/config";
+import { docsNav } from "@/constants/docsNav";
+
+describe("v5.0.0 documentation constants alignment", () => {
+  it("documents all 15 DevCompass v5 CLI commands including why and baseline", () => {
+    const names = commandGroups.map((cmd) => cmd.name);
+    for (const expected of [
+      "analyze",
+      "why",
+      "baseline",
+      "cve",
+      "fix",
+      "graph",
+      "snapshot",
+      "compare",
+      "history",
+      "timeline",
+      "backup",
+      "ai",
+      "llm",
+      "config",
+      "clean",
+    ]) {
+      expect(names).toContain(expected);
+    }
+    expect(names).toHaveLength(15);
+  });
+
+  it("documents 6 feature groups including policy gates, SARIF/SBOM exports, and multi-PM support", () => {
+    expect(featureGroups).toHaveLength(6);
+    const allText = featureGroups.flatMap((g) => g.points).join("\n");
+    expect(allText).toMatch(/CISA KEV/i);
+    expect(allText).toMatch(/EPSS/i);
+    expect(allText).toMatch(/SARIF/i);
+    expect(allText).toMatch(/CycloneDX/i);
+    expect(allText).toMatch(/SPDX/i);
+    expect(allText).toMatch(/pnpm-lock\.yaml/);
+    expect(allText).toMatch(/bun\.lock/);
+  });
+
+  it("describes active project config, baselines, global cache, and current data/*.json files accurately", () => {
+    const projectDesc = projectFiles.map((f) => `${f.path} ${f.description}`).join("\n");
+    expect(projectDesc).toContain("devcompass.config.json");
+    expect(projectDesc).toContain(".devcompass-baseline.json");
+    expect(projectDesc).not.toMatch(/not yet implemented/i);
+
+    const globalPaths = globalFiles.map((f) => f.path);
+    expect(globalPaths).toContain("~/.devcompass/cache/");
+
+    const dataPaths = dataFiles.map((f) => f.path);
+    expect(dataPaths).toContain("data/license-risks.json");
+    expect(dataPaths).toContain("data/knip-config.json");
+    expect(dataPaths).not.toContain("data/batch-categories.json");
+    expect(dataPaths).not.toContain("data/priorities.json");
+  });
+
+  it("aligns healthTiers labels and bounds with HealthCalculator", () => {
+    expect(healthTiers.map((t) => t.label)).toEqual([
+      "Excellent",
+      "Good",
+      "Fair",
+      "Poor",
+      "Critical",
+    ]);
+    expect(healthTiers[1].range).toBe("7.0 – 8.9");
+  });
+
+  it("keeps public/llms.txt and docsNav synced to v5.0.0", () => {
+    const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
+    expect(llms).toContain("v5.0.0");
+    expect(llms).toContain("`baseline`");
+    expect(llms).toContain("`why`");
+    expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
+    expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
+  });
+});

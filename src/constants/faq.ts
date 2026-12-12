@@ -1,52 +1,58 @@
 export interface FaqItem {
   question: string;
   answer: string;
+  links?: { label: string; href: string }[];
 }
 
 export const faqItems: FaqItem[] = [
   {
     question: "What is DevCompass?",
     answer:
-      "DevCompass is a free, open-source (MIT) CLI tool that analyzes Node.js/npm project dependencies for security vulnerabilities, license conflicts, unused packages, and outdated versions, then can safely auto-fix what it finds. Install it with `npm install -g devcompass` and run `devcompass analyze`.",
+      "DevCompass is a free, open-source (MIT) CLI, GitHub Action, and Node.js API for auditing npm, pnpm, yarn, and bun project dependencies (including monorepo workspaces). It combines whole-tree OSV CVEs, CISA KEV & FIRST EPSS exploit prioritization, install-script & registry supply-chain inspection, license compliance, unused-dependency detection, SARIF/CycloneDX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
   },
   {
-    question: "What's a good alternative to `npm audit` for scanning npm dependencies?",
+    question: "Does DevCompass support pnpm, yarn, bun, and monorepos?",
     answer:
-      "DevCompass is a drop-in complement to `npm audit`: it uses the same OSV vulnerability database plus optional NVD enrichment for CVSS scores, and adds license-conflict detection, unused-dependency detection, historical health trends, and safe auto-fix with automatic backup — none of which `npm audit` does.",
+      "Yes. v5.0.0 natively parses `package-lock.json` (v2/v3), `pnpm-lock.yaml` (v5–v9), `yarn.lock` (Classic v1 & Berry), and text `bun.lock` JSONC — plus npm/yarn `workspaces` and `pnpm-workspace.yaml` — without requiring package-manager CLIs on PATH during scanning. Automated `fix`, `fix undo`, and `backup` also execute natively through `npm`, `pnpm`, `yarn`, or `bun`. Binary `bun.lockb` and npm v1 lockfiles report an incomplete graph and fall back cleanly to direct dependencies.",
   },
   {
-    question: "Does DevCompass replace Dependabot?",
+    question: "What's a good alternative or complement to `npm audit` and Dependabot?",
     answer:
-      "No, and it isn't trying to. Dependabot opens PRs for outdated/vulnerable dependencies inside GitHub; DevCompass is a local CLI you run anytime, without a GitHub integration, and it additionally covers license conflicts, unused dependencies, and health scoring, which Dependabot doesn't.",
+      "DevCompass complements `npm audit` and Dependabot: it queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts and npm provenance, checks SPDX license policies (`--fail-on-license`), exports SARIF / CycloneDX 1.5 / SPDX 2.3, supports `.devcompass-baseline.json` differential triage, traces dependency paths (`devcompass why`), and runs test-verified auto-fix with rollback (`devcompass fix --verify`).",
   },
   {
     question: "Is DevCompass free?",
     answer:
-      "Yes. The core tool — CVE scanning, health scoring, auto-fix, graphs, history — is free and open source. AI features are optional and only cost money if you connect a paid provider (OpenAI/Anthropic/Google); using the built-in local Ollama support keeps AI analysis free too.",
+      "Yes — 100% free and MIT-licensed. Vulnerability scanning (OSV, CISA KEV, FIRST EPSS), license/outdated/unused checks, SARIF/SBOM exports, graphs, history, and auto-fix all run with zero account or subscription. Optional NVD rate-limit boost uses a free NVD key, and optional AI features stay free with local Ollama or use your own OpenAI/Anthropic/Google key.",
   },
   {
-    question: "What vulnerability databases does DevCompass use?",
+    question: "What vulnerability and supply-chain data sources does DevCompass use?",
     answer:
-      "OSV (Open Source Vulnerabilities) is the primary, no-API-key-required source. NVD (NIST's National Vulnerability Database) is an optional secondary source for CVSS severity scores, enabled with a free API key.",
+      "Whole-tree vulnerability matching uses OSV (Open Source Vulnerabilities, no API key required) plus `npm audit` (npm projects, HIGH/CRITICAL) and optional NIST NVD CVSS enrichment. Exploit-risk sorting uses the CISA Known Exploited Vulnerabilities (KEV) catalog and FIRST EPSS probabilities. Supply-chain checks inspect package lifecycle scripts (`preinstall`/`install`/`postinstall`/`prepare`), unpinned `http://`/`git://` dependencies, download-verified typosquatting, npm registry `dist.attestations` provenance, recent maintainer handoffs, and tarball size spikes.",
   },
   {
-    question: "Does DevCompass send my code anywhere?",
+    question: "Does DevCompass upload my source code or write into my repo on `analyze`?",
     answer:
-      "Dependency names and versions are sent to OSV (and NVD, if configured) to look up known vulnerabilities — that's how any CVE scanner works. Your source code is never uploaded. AI features send one request per question, containing: your project's name and version, a locally-computed health score, and up to 10 entries each of outdated/security/deprecated/top-issue package names with their versions, severities, and short messages — plus whatever question you typed. No file paths, file contents, environment variables, or credentials are included. Using `devcompass llm add --provider local` (Ollama) keeps this on your machine instead of sending it to a third party at all. See the README's AI Integration Guide for the exact request body.",
+      "No. Your source code is never uploaded anywhere, and `devcompass analyze` writes nothing into the scanned project directory (all caches live in `~/.devcompass/cache/` or `$DEVCOMPASS_HOME/cache/`, bypassable with `--no-cache`). OSV/registry checks send only dependency names and versions; EPSS sends CVE IDs; optional `devcompass ai` sends summarized dependency metadata (never source files or secrets). Using local Ollama (`devcompass llm add --provider local`) keeps AI queries 100% offline.",
   },
   {
-    question: "Can I use DevCompass without an OpenAI API key?",
+    question: "How does DevCompass auto-fix transitive vulnerabilities and avoid broken upgrades?",
     answer:
-      "Yes. AI features work with OpenAI, Anthropic, Google, or a fully free/local Ollama model. Every other feature — CVE scanning, health scoring, auto-fix, graphs, history — works with no AI provider configured at all.",
+      "Pass `devcompass fix --overrides` to pin patched versions for vulnerable transitive dependencies inside `overrides`, `pnpm.overrides`, or `resolutions`. Pair any fix run with `--verify` (and optional `--test-cmd`) to execute your test suite automatically and roll back `package.json`, lockfiles, and `--migrate-syntax` codemod edits on failure. Unused dependencies are never uninstalled unless you explicitly pass `--remove-unused`.",
   },
   {
-    question: "Does DevCompass automatically fix vulnerable or outdated dependencies?",
+    question: "How do CI policy gates, baselines, and `devcompass.config.json` work?",
     answer:
-      "Yes — `devcompass fix` classifies fixes as safe/moderate/risky, previews changes, takes an automatic backup, and supports rollback. Run `devcompass fix --dry-run` to preview without changing anything.",
+      "Gate CI deterministically with `--fail-on <critical|high|medium|low|kev>`, `--fail-on-license <SPDX-ids>`, `--only-direct`, `--baseline` (reads `.devcompass-baseline.json` created by `devcompass baseline save`), and `--fail-on-incomplete` (exit code 2). Or save rules in `devcompass.config.json`, including per-check toggles and expiring `ignore` entries with a required `reason`. For GitHub Actions, `uses: AjayBThorat-20/devcompass@v5` runs scans, uploads SARIF to GitHub Code Scanning, and can post sticky PR summary comments.",
+    links: [{ label: "CI Guide", href: "/ci-guide" }],
   },
   {
-    question: "Does DevCompass work in CI/CD pipelines?",
+    question: "What are DevCompass's current limitations?",
     answer:
-      "Yes — `devcompass analyze --ci --threshold 8.0` exits non-zero when the health score drops below the threshold, and `--json` produces machine-readable output for pipelines.",
+      "Binary `bun.lockb` and legacy npm `lockfileVersion: 1` files cannot be expanded into full trees and fall back to direct dependencies (marking the scan `incomplete`). Unused-dependency (`knip` + JS scan), typosquat, and lifecycle-script checks are heuristics — verify before removing packages. Network access is needed for OSV/NVD/KEV/EPSS/registry lookups (use `--offline` for local-only license & unused checks), and opt-in `--ecosystem` checks use GitHub's API (60 req/hr without `GITHUB_TOKEN`).",
+    links: [
+      { label: "Full limitations list", href: "/features#limitations" },
+      { label: "Troubleshooting", href: "/troubleshooting" },
+    ],
   },
 ];

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
 import { comparisonRows } from "@/constants/features";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const toc = [
   { id: "overview", label: "Overview" },
@@ -9,14 +9,12 @@ const toc = [
   { id: "what-devcompass-adds", label: "What DevCompass adds" },
 ];
 
-export const metadata: Metadata = {
-  title: "DevCompass vs npm audit | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "DevCompass vs npm audit",
   description:
-    "How DevCompass compares to npm audit: both use vulnerability data to catch known CVEs, but DevCompass adds license-conflict detection, unused-dependency detection, historical health trends, and safe auto-fix with rollback.",
-  alternates: {
-    canonical: "/vs-npm-audit",
-  },
-};
+    "How DevCompass compares to npm audit: both catch known vulnerabilities, but DevCompass adds license-conflict detection, unused-dependency detection, historical health trends, and a safe auto-fix that backs up package.json first.",
+  path: "/vs-npm-audit",
+});
 
 export default function Page() {
   return (
@@ -41,26 +39,31 @@ export default function Page() {
       <section id="what-npm-audit-does" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What npm audit does</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          <code>npm audit</code> checks your installed dependency tree against npm&apos;s
-          advisory database and reports known vulnerabilities, with <code>npm audit fix</code>{" "}
-          able to bump affected packages automatically. It ships with npm itself, requires
-          no setup, and is the right first line of defense for every Node.js project.
+          <code>npm audit</code> checks your full installed dependency tree against the{" "}
+          <a href="https://github.com/advisories" className="link-underline text-primary" target="_blank" rel="noopener noreferrer">GitHub Advisory Database</a>{" "}
+          and reports known vulnerabilities, with <code>npm audit fix</code> able to bump
+          affected packages automatically. It ships with npm itself, requires no setup, and
+          is the right first line of defense for every Node.js project.
         </p>
       </section>
 
       <section id="what-devcompass-adds" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What DevCompass adds</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          DevCompass uses <a href="https://osv.dev" className="link-underline text-primary" target="_blank" rel="noopener noreferrer">OSV</a>{" "}
-          (with optional NVD enrichment for CVSS scores) for the same class of CVE check,
-          then adds:
+          DevCompass checks your whole dependency tree across <code>package-lock.json</code>,{" "}
+          <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, text <code>bun.lock</code>, and
+          monorepo workspaces against{" "}
+          <a href="https://osv.dev" className="link-underline text-primary" target="_blank" rel="noopener noreferrer">OSV</a>{" "}
+          (plus <code>npm audit</code> HIGH/CRITICAL findings on npm projects), prioritizes real
+          threats with CISA KEV and FIRST EPSS, and enriches CVE aliases via optional NVD. On top of
+          that it adds:
         </p>
         <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li><strong className="text-foreground">License-conflict detection</strong> — flags GPL/AGPL-family dependencies that could impose obligations on your own license.</li>
-          <li><strong className="text-foreground">Unused-dependency detection</strong> — finds installed packages nothing in your code actually imports.</li>
-          <li><strong className="text-foreground">Historical health trends</strong> — snapshots your dependency health over time so you can see whether things are improving or decaying.</li>
-          <li><strong className="text-foreground">AI-suggested alternatives</strong> — optional, provider-agnostic suggestions for replacing risky or deprecated packages.</li>
-          <li><strong className="text-foreground">Safe auto-fix with automatic backup and rollback</strong> — <code>npm audit fix</code> can bump a package without a safety net; <code>devcompass fix</code> classifies risk, previews changes, and can undo them.</li>
+          <li><strong className="text-foreground">Supply-chain &amp; install-script inspection</strong> — catches suspicious lifecycle scripts, unpinned <code>http://</code>/<code>git://</code> deps, download-verified typosquats, missing provenance, maintainer transfers, and size jumps.</li>
+          <li><strong className="text-foreground">License gates, baselines &amp; SARIF/SBOM</strong> — enforce SPDX license rules (<code>--fail-on-license</code>), baseline existing issues (<code>--baseline</code>), and export SARIF v2.1.0, CycloneDX 1.5 (+ VEX), or SPDX 2.3.</li>
+          <li><strong className="text-foreground">Unused-dependency &amp; path tracing</strong> — flags unused packages (<code>knip</code> heuristic) and traces transitive chains with <code>devcompass why &lt;pkg&gt;</code>.</li>
+          <li><strong className="text-foreground">Historical health trends &amp; D3 graphs</strong> — tracks asymptotic health scores locally and exports self-contained offline graphs.</li>
+          <li><strong className="text-foreground">Test-verified auto-fix &amp; rollback</strong> — <code>devcompass fix</code> backs up <code>package.json</code> and active lockfiles, supports <code>--overrides</code>, rolls back automatically when <code>--verify</code> tests fail, and applies <code>--migrate-syntax</code> codemods.</li>
         </ul>
 
         <div className="mt-8 panel overflow-x-auto">
@@ -93,7 +96,7 @@ export default function Page() {
           <Link href="/getting-started" className="link-underline font-semibold text-primary">
             get started
           </Link>{" "}
-          with <code>npm install -g devcompass</code>.
+          with <code>npx devcompass analyze</code> — no install required.
         </p>
       </section>
     </DocsShell>

@@ -28,9 +28,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devcompass.ajaythor
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-const title = "DevCompass Docs | Dependency Health Checker CLI";
+const title = "DevCompass Docs | Dependency Security, SBOM & Auto-Fix CLI";
 const description =
-  "Documentation for DevCompass — a free, open-source CLI that scans npm dependencies for CVEs, license conflicts, and unused packages, with AI-powered insights and safe auto-fix.";
+  "Documentation for DevCompass — an open-source CLI, GitHub Action, and Node.js API for auditing npm, pnpm, yarn, and bun dependencies across OSV CVEs, CISA KEV & EPSS, supply-chain risks, licenses, unused packages, SARIF/CycloneDX/SPDX exports, and verified auto-fix.";
 
 export const metadata: Metadata = {
   title,
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
     "DevCompass",
     "dependency health checker",
     "npm audit alternative",
-    "CVE scanner",
-    "vulnerability scanner",
+    "pnpm yarn bun security",
+    "OSV CISA KEV EPSS",
+    "SARIF CycloneDX SPDX SBOM",
     "supply chain security",
     "license compliance",
     "dependency graph",
-    "CLI tool",
     "Node.js security",
   ],
   authors: [{ name: "Ajay Thorat", url: "https://ajaythorat.com" }],

@@ -4,6 +4,7 @@ import {
   FaChartLine,
   FaProjectDiagram,
   FaTools,
+  FaFileExport,
 } from "react-icons/fa";
 import { IconType } from "react-icons";
 
@@ -18,58 +19,70 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: "security",
     icon: FaShieldAlt,
-    title: "Security & Vulnerability Detection",
+    title: "Security, Supply-Chain & Exploit Detection",
     points: [
-      "Dual-source CVE detection — OSV (free) + NVD (optional API key)",
-      "CVSS severity scoring — CRITICAL / HIGH / MEDIUM / LOW",
-      "Smart 24-hour local cache for instant repeat scans",
-      "Encrypted (AES-256-GCM) local storage for API keys",
-      "Batch, concurrent vulnerability checks for performance",
+      "Whole-tree vulnerability scanning via OSV across package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock, and monorepo workspaces — plus npm audit HIGH/CRITICAL checks",
+      "CISA KEV and FIRST EPSS enrichment prioritizes actively exploited CVEs above theoretical severity",
+      "Optional NIST NVD API enrichment resolves CVSS severity scores across aliased CVE/GHSA advisories",
+      "Static supply-chain inspection flags malicious install hooks (preinstall/install/postinstall/prepare), unpinned http:// or git:// sources, download-verified typosquatting, maintainer handoffs, tarball size spikes, and missing npm provenance",
+      "24-hour local cache with --no-cache bypass and --offline mode; prefers environment variables (NVD_API_KEY, GITHUB_TOKEN) over local obfuscated storage",
     ],
   },
   {
-    id: "ai",
-    icon: FaRobot,
-    title: "AI-Powered Analysis",
+    id: "compliance",
+    icon: FaFileExport,
+    title: "CI Policy Gates, Baselines & Compliance Exports",
     points: [
-      "4 providers supported — OpenAI, Anthropic, Google, or local Ollama",
-      "Interactive chat to ask questions about your dependencies",
-      "AI-suggested package alternatives (size, API compatibility, upkeep)",
-      "Context-aware recommendations based on your project's real state",
-      "Free option — local Ollama keeps AI analysis fully offline",
-    ],
-  },
-  {
-    id: "history",
-    icon: FaChartLine,
-    title: "Historical Tracking",
-    points: [
-      "Snapshot your project state and compare over time",
-      "Monthly summaries and long-run statistics",
-      "Timeline visualization of dependency evolution",
-      "SQLite-backed local history — nothing leaves your machine",
+      "Deterministic severity & license policy gates (--fail-on critical|high|medium|low|kev, --fail-on-license, --only-direct, --fail-on-incomplete) with structured exit codes 0, 1, 2, 3",
+      "Differential triage via devcompass baseline save (.devcompass-baseline.json) and project-level devcompass.config.json (per-check toggles and expiring ignores with required reason)",
+      "Standards-compliant exports: OASIS SARIF v2.1.0 (lockfile lines + suppressions), CycloneDX 1.5 SBOM with PURLs + VEX analysis, SPDX 2.3 JSON, JSON (schemaVersion: 1), and Markdown PR summaries",
+      "Official GitHub Action (AjayBThorat-20/devcompass@v5) uploads SARIF to Code Scanning and posts sticky PR summary comments",
+      "Zero writes to the scanned project directory during analyze — caches live strictly under ~/.devcompass/cache/ (or $DEVCOMPASS_HOME)",
     ],
   },
   {
     id: "visualization",
     icon: FaProjectDiagram,
-    title: "Interactive Visualization",
+    title: "Dependency Tracing & Interactive Visualization",
     points: [
-      "Tree, Force, Radial, Conflict, and Analytics layouts",
-      "Real-time filtering — vulnerable, outdated, unused",
-      "Depth control, search, zoom and pan",
-      "Export as PNG or JSON",
+      "`devcompass why <package>` traces every installed copy and parent dependency chain across npm, pnpm, yarn, and bun lockfiles",
+      "5 interactive layouts: Tree, Force, Radial, Conflict, and Analytics — built around a vendored offline D3 v7 bundle",
+      "Real-time dashboard filtering — vulnerable, outdated, deprecated, unused, conflict — plus depth control, search, zoom, and pan",
+      "Export interactive self-contained HTML or JSON from the CLI, or export PNG / JSON / full reports directly in the browser",
     ],
   },
   {
     id: "fixing",
     icon: FaTools,
-    title: "Intelligent Fixing",
+    title: "Verified Auto-Fix & Rollback",
     points: [
-      "Risk classification — safe / moderate / risky",
-      "Interactive preview and confirmation before any change",
-      "Automatic backup before every fix, with rollback support",
-      "Health score tracking — before vs. after",
+      "Executes updates natively via npm, pnpm, yarn, or bun with risk classification (safe, moderate, risky)",
+      "\"Safe\" means patch-level updates and high-confidence non-breaking security fixes of direct dependencies only — never removes packages unless you pass --remove-unused",
+      "Pins patched versions for vulnerable transitive dependencies in manifest overrides/resolutions with --overrides",
+      "Post-fix verification (--verify / --test-cmd) runs your test suite and automatically rolls back package.json, lockfiles, and codemod edits on failure",
+      "Built-in --migrate-syntax codemods (uuid, rimraf, glob, mkdirp, chalk, node-fetch, express) with optional AI fallback and `devcompass fix undo`",
+    ],
+  },
+  {
+    id: "history",
+    icon: FaChartLine,
+    title: "Historical Tracking & Health Trends",
+    points: [
+      "Snapshot project health automatically (unless --no-history or --silent) and compare snapshots with `devcompass compare`",
+      "Asymptotic category-cap health score (0–10) with CRITICAL/KEV (3.9) and HIGH (5.9) safety ceilings",
+      "Monthly summaries, statistics, and self-contained offline HTML timeline visualizations",
+      "WAL-mode SQLite local history under ~/.devcompass/history.db — nothing leaves your machine",
+    ],
+  },
+  {
+    id: "ai",
+    icon: FaRobot,
+    title: "Optional AI-Powered Insights",
+    points: [
+      "4 providers supported — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
+      "Interactive `devcompass ai chat`, one-off `ai ask`, `ai recommend`, and `ai alternatives`",
+      "Sends only summarized dependency metadata — never source code, file paths, or credentials",
+      "Free local option via Ollama keeps AI analysis 100% offline on your machine",
     ],
   },
 ];
@@ -82,10 +95,18 @@ export interface ComparisonRow {
 }
 
 export const comparisonRows: ComparisonRow[] = [
-  { capability: "CVE scanning", npmAudit: "Yes", dependabot: "Yes", devcompass: "Yes (OSV + NVD)" },
-  { capability: "License conflicts", npmAudit: "No", dependabot: "No", devcompass: "Yes" },
-  { capability: "Unused dependency detection", npmAudit: "No", dependabot: "No", devcompass: "Yes" },
-  { capability: "Historical health trends", npmAudit: "No", dependabot: "No", devcompass: "Yes" },
-  { capability: "AI-suggested alternatives", npmAudit: "No", dependabot: "No", devcompass: "Yes" },
-  { capability: "Safe auto-fix w/ rollback", npmAudit: "Partial", dependabot: "PR-based", devcompass: "Yes, with automatic backup" },
+  { capability: "Vulnerability scanning", npmAudit: "Yes (GitHub Advisory DB, full tree)", dependabot: "Yes", devcompass: "Yes (OSV across npm/pnpm/yarn/bun + workspaces, npm audit, NVD CVSS)" },
+  { capability: "Exploit-risk prioritization (KEV / EPSS)", npmAudit: "No", dependabot: "No", devcompass: "Yes (CISA KEV + FIRST EPSS)" },
+  { capability: "Supply-chain & install-script checks", npmAudit: "No", dependabot: "No", devcompass: "Yes (lifecycle scripts, typosquat, provenance, size jumps)" },
+  { capability: "License compliance & CI policy gates", npmAudit: "Audit levels only", dependabot: "No", devcompass: "Yes (--fail-on, --fail-on-license, --baseline, devcompass.config.json)" },
+  { capability: "SARIF, CycloneDX & SPDX exports", npmAudit: "No", dependabot: "GitHub Alerts only", devcompass: "Yes (SARIF v2.1.0, CycloneDX 1.5 + VEX, SPDX 2.3)" },
+  { capability: "Unused dependency detection (heuristic)", npmAudit: "No", dependabot: "No", devcompass: "Yes (knip + JS fallback)" },
+  { capability: "Verified auto-fix w/ rollback", npmAudit: "Partial (audit fix)", dependabot: "PR-based", devcompass: "Yes (--overrides, --verify test rollback, --migrate-syntax, backups)" },
+];
+
+export const relatedTools = [
+  { name: "osv-scanner", area: "Multi-ecosystem vulnerability scanning", href: "/vs-osv-scanner" },
+  { name: "Socket", area: "Deep AST & behavioral supply-chain analysis", href: "/vs-socket" },
+  { name: "Snyk", area: "Commercial org-wide security & container/IaC scanning", href: "/vs-snyk" },
+  { name: "knip", area: "Thorough unused files, exports & dependency detection", href: "/vs-knip" },
 ];

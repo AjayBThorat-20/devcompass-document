@@ -1,6 +1,6 @@
 import { Installation, FirstAnalysis, Security } from "@/Components/GettingStarted/page";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const toc = [
   { id: "installation", label: "Installation" },
@@ -8,14 +8,12 @@ const toc = [
   { id: "security", label: "Security" },
 ];
 
-export const metadata: Metadata = {
-  title: "Getting Started | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "Getting Started",
   description:
-    "Install DevCompass and run your first dependency analysis in under a minute. Global install, npx, or as a devDependency.",
-  alternates: {
-    canonical: "/getting-started",
-  },
-};
+    "Try DevCompass with npx, pin it as a devDependency for your team and CI, or install it globally — then run your first analysis in under a minute.",
+  path: "/getting-started",
+});
 
 export default function Page() {
   return (

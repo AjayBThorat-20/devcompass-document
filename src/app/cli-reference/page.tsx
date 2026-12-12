@@ -1,7 +1,7 @@
 import { CliReference } from "@/Components/CliReference/page";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
 import { commandGroups } from "@/constants/commands";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const categories = Array.from(new Set(commandGroups.map((c) => c.category)));
 const toc = categories.map((category) => ({
@@ -9,14 +9,12 @@ const toc = categories.map((category) => ({
   label: category,
 }));
 
-export const metadata: Metadata = {
-  title: "CLI Reference | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "CLI Reference",
   description:
-    "Complete command reference for DevCompass: analyze, cve, fix, graph, snapshot, compare, history, timeline, backup, ai, llm, and config.",
-  alternates: {
-    canonical: "/cli-reference",
-  },
-};
+    "Complete command reference for DevCompass: analyze, why, baseline, cve, fix, graph, snapshot, compare, history, timeline, backup, ai, llm, config, and clean.",
+  path: "/cli-reference",
+});
 
 export default function Page() {
   return (

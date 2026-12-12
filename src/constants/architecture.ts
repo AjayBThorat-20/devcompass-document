@@ -1,5 +1,6 @@
 import {
   FaFileAlt,
+  FaProjectDiagram,
   FaTasks,
   FaCompressArrowsAlt,
   FaHeartbeat,
@@ -17,57 +18,62 @@ export interface PipelineStep {
   collectors?: string[];
 }
 
-// The devcompass analyze pipeline, traced from src/features/analyze/index.js.
-// Kept as data (not hardcoded JSX) so it renders through the same
-// TimelineRail/TimelineItem shell the rest of the site already has for
-// sequential content, instead of a bespoke one-off list.
 export const analyzePipelineSteps: PipelineStep[] = [
   {
     icon: FaFileAlt,
-    title: "Load package.json",
-    meta: "shared/utils/file-cache.js",
-    description: "An mtime-cached read, so nothing in one run re-reads the same file from disk twice.",
+    title: "Load project config & package.json",
+    meta: "core/config/project-config.js + shared/utils/file-cache.js",
+    description:
+      "Reads package.json via mtime-cached reads and validates optional devcompass.config.json (failOn, check toggles, expiring ignore rules).",
+  },
+  {
+    icon: FaProjectDiagram,
+    title: "Build multi-lockfile & workspace dependency graph",
+    meta: "core/graph/index.js + lockfiles.js + workspaces.js",
+    description:
+      "Parses package-lock.json (v2/v3), pnpm-lock.yaml (v5–v9), yarn.lock (Classic & Berry), and bun.lock alongside workspace manifests without external CLIs.",
   },
   {
     icon: FaTasks,
-    title: "Run collectors concurrently",
-    meta: "features/analyze/collectors/*.js — Promise.allSettled",
+    title: "Run enabled collectors concurrently",
+    meta: "features/analyze/collectors/index.js — Promise.allSettled",
     description:
-      "A failed collector degrades to an empty result instead of failing the whole run. Ecosystem and Predictive call GitHub's API and are skipped in silent/CI mode to keep those paths fast.",
-    collectors: ["CVE", "License", "Quality", "Security", "Outdated", "Unused", "Ecosystem*", "Predictive*"],
+      "Dispatches collectors through one registry obeying --offline and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem & Predictive remain opt-in (--ecosystem).",
+    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security/Scripts", "Outdated", "Unused", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,
-    title: "Merge & normalize into Issue[]",
-    meta: "core/services/issue-collector.js — IssueCollector.getAll()",
+    title: "Merge, enrich context & apply ignores",
+    meta: "core/services/issue-collector.js + issue-context.js",
     description:
-      "Dedupes findings per package (mergeByPackage — e.g. when both npm audit and a CVE lookup flag the same package) and maps everything to the canonical Issue model.",
+      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides, and applies valid ignore rules.",
   },
   {
     icon: FaHeartbeat,
-    title: "Score the project",
+    title: "Score with asymptotic category caps",
     meta: "core/services/health-calculator.js — HealthCalculator.calculate()",
     description:
-      "Starts at 10.0, subtracts severityPenalty × typePenalty per issue (CRITICAL 2.0 … LOW 0.5, security 1.2 … unused 0.3), clamps to [0, 10].",
+      "Starts at 10.0, applies severity-only weights (CRITICAL 3.0, HIGH 2.0, MEDIUM 1.2, LOW 0.3) against per-category exponential caps (security 5, license 1.5, quality 1.5, outdated 1.5, unused 0.5), and caps HIGH at 5.9 and CRITICAL/KEV at 3.9.",
   },
   {
     icon: FaSave,
-    title: "Cache & render",
+    title: "Cache & render output format",
     meta: "shared/utils/analysis-cache.js + renderers/",
     description:
-      "24h-TTL cache, versioned against the installed devcompass version. Renders default, --deep, or --json output.",
+      "Writes cache only under ~/.devcompass/cache/ (skipped on --no-cache). Renders console, json (schemaVersion: 1), sarif, markdown, cyclonedx/sbom, or spdx.",
   },
   {
     icon: FaHistory,
-    title: "Save a snapshot",
+    title: "Persist local snapshot",
     meta: "core/services/snapshot-manager.js → features/history/",
     description:
-      "Unless --no-history or silent — persisted to ~/.devcompass/history.db for later history, compare, and timeline commands.",
+      "Unless --no-history or silent — saves to ~/.devcompass/history.db for history, compare, and timeline tracking.",
   },
   {
     icon: FaFlagCheckered,
-    title: "CI gate (optional)",
-    meta: "--ci / --ci-threshold (default 7.0)",
-    description: "Compares healthScore against the threshold and process.exit(0 | 1) — this is what a CI pipeline checks.",
+    title: "Evaluate policy gate & exit code",
+    meta: "core/services/policy-gate.js — --fail-on / --fail-on-license / --baseline / --ci",
+    description:
+      "Applies optional .devcompass-baseline.json filtering and sets process.exitCode: 0 (pass), 1 (policy or --ci threshold failure), 2 (incomplete scan with --fail-on-incomplete), or 3 (fatal/config error).",
   },
 ];

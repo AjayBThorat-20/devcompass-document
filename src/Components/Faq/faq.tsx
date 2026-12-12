@@ -1,28 +1,31 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { FaChevronDown } from "react-icons/fa";
-import { faqItems } from "@/constants/faq";
+import { faqItems, FaqItem } from "@/constants/faq";
 
-function FaqRow({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-
+// Server-rendered, no client JS required: <details>/<summary> gives free
+// collapsible behavior straight from the browser, and — unlike the old
+// useState-driven version — every answer is present in the static/SSR
+// HTML from the start, so crawlers and answer engines see the full text
+// instead of only the questions.
+function FaqRow({ question, answer, links }: FaqItem) {
   return (
-    <div className="entry-card p-5 md:p-6">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 text-left"
-        aria-expanded={open}
-      >
+    <details className="entry-card group p-5 md:p-6">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
         <span className="font-bold text-foreground">{question}</span>
-        <FaChevronDown
-          className={`w-4 h-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{answer}</p>
+        <FaChevronDown className="w-4 h-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{answer}</p>
+      {links && links.length > 0 && (
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="link-underline font-semibold text-primary">
+              {link.label}
+            </Link>
+          ))}
+        </p>
       )}
-    </div>
+    </details>
   );
 }
 
@@ -30,7 +33,7 @@ export default function Faq() {
   return (
     <div className="space-y-4">
       {faqItems.map((item) => (
-        <FaqRow key={item.question} question={item.question} answer={item.answer} />
+        <FaqRow key={item.question} {...item} />
       ))}
     </div>
   );

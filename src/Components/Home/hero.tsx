@@ -1,20 +1,12 @@
 import Link from "next/link";
-import { FaGithub, FaArrowRight } from "react-icons/fa";
 import Badge from "@/Components/UI/Badge";
-import { githubLink } from "@/constants/nav";
-
-const facts = [
-  { value: "OSV + NVD", label: "CVE sources" },
-  { value: "4", label: "AI providers" },
-  { value: "5", label: "Graph layouts" },
-  { value: "MIT", label: "License" },
-];
+import CopyCommand from "@/Components/UI/CopyCommand";
 
 // Fetched at build time from the npm registry so this badge can't drift out
 // of sync with what `npm install -g devcompass` actually installs — the
 // hardcoded fallback only matters if the registry is unreachable at build
 // time, and is intentionally not kept manually up to date.
-const FALLBACK_VERSION = "4.1.6";
+const FALLBACK_VERSION = "5.0.0";
 
 async function getLatestVersion(): Promise<string> {
   try {
@@ -26,6 +18,27 @@ async function getLatestVersion(): Promise<string> {
     return FALLBACK_VERSION;
   }
 }
+
+// Illustrative example of `devcompass analyze` output, built to match the
+// tool's real output format (health score + top issues) rather than any
+// one real scan — labeled clearly as an example below, since we don't yet
+// have a published benchmark to show instead. Rendered as plain
+// preformatted text (not CodeBlock, which prefixes every line with "$ "
+// for shell commands — this is a command followed by its output, not a
+// list of commands).
+const exampleOutputLines = [
+  { text: "$ devcompass analyze", dim: false },
+  { text: "", dim: false },
+  { text: "  Health Score: 5.9 / 10  (Fair)", dim: false },
+  { text: "", dim: false },
+  { text: "  Top Issues", dim: true },
+  { text: "  1. [HIGH]   axios@0.21.1 — known vulnerability [prod | direct], fix available", dim: false },
+  { text: "  2. [MEDIUM] lodash@4.17.15 — outdated, newer version available", dim: false },
+  { text: "  3. [LOW]    moment — looks unused (heuristic, verify before removing)", dim: false },
+  { text: "", dim: false },
+  { text: "  14 dependencies checked · 3 issues found", dim: true },
+  { text: "  Run `devcompass analyze --deep` for the full report", dim: true },
+];
 
 export default async function Hero() {
   const version = await getLatestVersion();
@@ -39,52 +52,52 @@ export default async function Hero() {
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground">
           <span aria-hidden className="mr-2">🧭</span>
-          DevCompass
+          Know what&apos;s risky in your JS dependencies
         </h1>
 
         <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
-          A CLI dependency health checker — it does not replace{" "}
-          <code>npm audit</code> or Dependabot, it adds what they don&apos;t
-          cover: real-time CVE detection, AI-powered insights, and safe
-          auto-fix, for any Node.js / npm project.
-        </p>
-
-        <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-          Free and open source. Covers what <code>npm audit</code> and Dependabot
-          structurally don&apos;t: license conflicts, unused dependencies,
-          historical health trends, and AI-suggested alternatives.
+          One command audits npm, pnpm, yarn, and bun trees for OSV CVEs, CISA KEV &amp; EPSS
+          exploit risk, supply-chain hooks, licenses, and unused packages — with SARIF/SBOM exports
+          and test-verified rollback fixes.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <Link href="/getting-started" className="btn-primary px-6 py-3 flex items-center gap-2">
-            Get Started
-            <FaArrowRight className="w-4 h-4" />
+          <CopyCommand command="npx devcompass analyze" />
+          <Link href="/getting-started" className="btn-secondary px-6 py-3">
+            Get started
           </Link>
-          <Link
-            href={githubLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary px-6 py-3 flex items-center gap-2"
-          >
-            <FaGithub className="w-4 h-4" />
-            View on GitHub
-          </Link>
-        </div>
-
-        <div className="pt-2">
-          <code className="text-sm font-mono text-muted-foreground">
-            npm install -g devcompass
-          </code>
         </div>
       </div>
 
-      <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 md:gap-x-10 justify-items-center max-w-2xl mx-auto">
-        {facts.map((fact) => (
-          <div key={fact.label} className="stat-figure text-left">
-            <div className="stat-figure-value text-xl sm:text-2xl md:text-3xl text-foreground">{fact.value}</div>
-            <div className="text-xs md:text-sm text-muted-foreground mt-1">{fact.label}</div>
-          </div>
-        ))}
+      {/* Demo GIF, directly below the hero copy. */}
+      <div className="mt-12 max-w-4xl mx-auto overflow-hidden rounded-2xl border border-border bg-muted/40">
+        {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF, next/image would strip the animation */}
+        <img
+          src="/gifs/demo-overview.gif"
+          alt="DevCompass CLI walking through an analyze, fix, and graph run"
+          className="w-full"
+        />
+      </div>
+
+      {/* Proof, not feature-count stats: a labeled example of the actual
+          output format, since we don't have real measured numbers yet. */}
+      <div className="mt-10 max-w-2xl mx-auto space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground text-center">
+          Example output — illustrative, not a real scan
+        </p>
+        <pre className="overflow-x-auto rounded-2xl border border-border bg-muted/40 px-5 py-4 font-mono text-sm leading-relaxed text-left">
+          <code>
+            {exampleOutputLines.map((line, i) => (
+              <div key={i} className={line.dim ? "text-muted-foreground" : "text-foreground"}>
+                {line.text === "" ? <>&nbsp;</> : line.text}
+              </div>
+            ))}
+          </code>
+        </pre>
+        <p className="text-xs text-muted-foreground text-center">
+          Real numbers (project, dependency count, scan time) will be published here once
+          they&apos;re measured against real projects.
+        </p>
       </div>
     </div>
   );

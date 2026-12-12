@@ -9,7 +9,7 @@ export default function FeaturedHighlights() {
   return (
     <div id="features" className="container-custom section scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-bold text-foreground max-w-2xl">
-        Five feature areas, one CLI.
+        Six feature areas, one CLI.
       </h2>
 
       <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

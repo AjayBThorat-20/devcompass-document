@@ -16,17 +16,17 @@ export default function Overview() {
             {
               label: "bin/devcompass.js",
               meta: "entry point",
-              description: "Registers every command. Run with no arguments at all, it skips commander and calls runAnalyze() directly.",
+              description: "Registers all 15 commands (and `require('devcompass')` exposes the programmatic API via src/index.js + types/index.d.ts).",
             },
             {
               label: "CLI commands",
               meta: "src/cli/commands/*.cmd.js",
-              description: "commander.js wiring only — lazily requires the matching feature inside .action(), never at file top.",
+              description: "Thin commander.js wiring — lazily requires the matching feature inside .action() with async error & exitCode handling.",
             },
             {
               label: "Feature modules",
               meta: "src/features/<name>/",
-              description: "One directory per feature: analyze, fix, cve, history, graph, ai, config, backup, clean, and more.",
+              description: "One directory per feature: analyze, baseline, fix, cve, history, graph, ai, config, backup, clean, security, quality, alerts.",
             },
           ]}
         />
@@ -35,12 +35,12 @@ export default function Overview() {
             {
               label: "core/",
               meta: "the engine",
-              description: "Feature-agnostic: the Issue model, health scoring, ranking, risk classification. Doesn't know about CLI commands.",
+              description: "Multi-lockfile & workspace graphs, why path tracer, project-config loader, baseline diffing, policy-gate evaluator, Issue normalization, and HealthCalculator.",
             },
             {
               label: "shared/",
               meta: "the infrastructure",
-              description: "Logging, error handling, caching, backups, encryption, the npm registry client, process lifecycle.",
+              description: "Built-in fetch http-client, LRU/disk registry cache, backup/rollback managers, obfuscated storage, run-npm (cross-spawn), and WAL SQLite helpers.",
             },
           ]}
         />

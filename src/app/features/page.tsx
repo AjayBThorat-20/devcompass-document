@@ -1,18 +1,19 @@
-import { FeatureGroups } from "@/Components/Features/page";
+import { FeatureGroups, Limitations } from "@/Components/Features/page";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
 import { featureGroups } from "@/constants/features";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const toc = featureGroups.map((group) => ({ id: group.id, label: group.title }));
+const toc = [
+  ...featureGroups.map((group) => ({ id: group.id, label: group.title })),
+  { id: "limitations", label: "Limitations" },
+];
 
-export const metadata: Metadata = {
-  title: "Features | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "Features",
   description:
-    "Security scanning, AI-powered analysis, historical tracking, interactive visualization, and intelligent fixing — everything DevCompass covers.",
-  alternates: {
-    canonical: "/features",
-  },
-};
+    "Vulnerability, license, unused and outdated checks for npm projects, and how each one actually works — including current limitations.",
+  path: "/features",
+});
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
       toc={toc}
     >
       <FeatureGroups />
+      <Limitations />
     </DocsShell>
   );
 }

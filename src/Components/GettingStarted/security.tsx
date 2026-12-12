@@ -7,19 +7,20 @@ export default function Security() {
     <section id="security" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">Configure Security Scanning</h2>
       <p className="mt-2 text-muted-foreground">
-        OSV works out of the box. NVD is optional, for CVSS scores.
+        OSV, CISA KEV, and FIRST EPSS work out of the box. NIST NVD is optional for extra CVSS vectors.
       </p>
 
       <div className="mt-6">
         <CodeBlock
           lines={[
-            "# Get a free NVD API key from nvd.nist.gov/developers/request-an-api-key",
-            "devcompass cve key --set --api-key YOUR_KEY",
+            "# In CI or shell profiles, prefer an environment variable",
+            "export NVD_API_KEY=your-nvd-key",
             "",
-            "# Test connection",
+            "# Or save locally with devcompass cve",
+            "devcompass cve key --set --api-key YOUR_KEY",
             "devcompass cve test",
             "",
-            "# Run analysis with CVE detection",
+            "# Run analysis with CVE + KEV/EPSS detection",
             "devcompass analyze",
           ]}
         />
@@ -27,12 +28,12 @@ export default function Security() {
 
       <div className="mt-6 panel p-6 border-l-4 border-l-primary">
         <p className="text-foreground leading-relaxed">
-          DevCompass never needs an API key to start scanning — OSV (Open Source
-          Vulnerabilities) is free and always available. See the full{" "}
+          DevCompass never needs an API key to start scanning — whole-tree OSV, CISA KEV, and FIRST
+          EPSS are free with zero sign-up. See the{" "}
           <Link href="/features#security" className="link-underline font-semibold text-primary">
-            Security &amp; CVE Detection
+            Security, Supply-Chain &amp; Exploit Detection
           </Link>{" "}
-          breakdown for how the two databases work together.
+          section for how these sources combine.
         </p>
       </div>
     </section>

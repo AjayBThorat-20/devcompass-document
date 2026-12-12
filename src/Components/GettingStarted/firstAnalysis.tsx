@@ -6,28 +6,36 @@ export default function FirstAnalysis() {
   return (
     <section id="first-analysis" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">First Analysis</h2>
-      <p className="mt-2 text-muted-foreground">Run it inside any project.</p>
+      <p className="mt-2 text-muted-foreground">
+        Run inside any npm, pnpm, yarn, or bun workspace — <code>analyze</code> writes nothing to
+        your project directory.
+      </p>
 
       <div className="mt-6">
         <CodeBlock
           lines={[
-            "# Run your first analysis (shows Top 3 critical issues)",
+            "# Top critical issues and health score",
             "devcompass analyze",
             "",
-            "# Get full detailed report",
+            "# Full report with direct/transitive reachability context",
             "devcompass analyze --deep",
             "",
-            "# Get AI-powered recommendations",
-            "devcompass analyze --ai",
+            "# Trace why a transitive package is in your lockfile tree",
+            "devcompass why qs",
             "",
-            "# Generate interactive dependency graph",
+            "# Gate CI on severity/KEV or save an accepted baseline first",
+            "devcompass baseline save && devcompass analyze --baseline --fail-on high",
+            "",
+            "# Generate offline D3 dependency graph",
             "devcompass graph --open",
           ]}
         />
       </div>
 
       <div className="mt-8">
-        <p className="text-sm font-semibold text-foreground mb-4">Health score icons</p>
+        <p className="text-sm font-semibold text-foreground mb-4">
+          Health score bands (v5.0.0 asymptotic model)
+        </p>
         <div className="panel p-2 md:p-4">
           {healthTiers.map((tier) => (
             <div key={tier.label} className="list-row px-2">

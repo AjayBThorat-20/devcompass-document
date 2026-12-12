@@ -1,28 +1,26 @@
 import { Configuration } from "@/Components/Configuration/page";
 import DocsShell from "@/Components/Layout/DocsShell";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const toc = [
+  { id: "project-config", label: "Project Config" },
   { id: "file-locations", label: "File Locations" },
-  { id: "data-files", label: "Config Files" },
-  { id: "cli", label: "config Command" },
+  { id: "cli", label: "config Command & Env" },
 ];
 
-export const metadata: Metadata = {
-  title: "Configuration | DevCompass Docs",
+export const metadata = pageMetadata({
+  title: "Configuration",
   description:
-    "Where DevCompass stores its data — global databases, per-project backups and caches, and the data/ files that drive fix classification.",
-  alternates: {
-    canonical: "/configuration",
-  },
-};
+    "Configure devcompass.config.json policy & ignores, .devcompass-baseline.json, CI environment variables, and global ~/.devcompass/ storage.",
+  path: "/configuration",
+});
 
 export default function Page() {
   return (
     <DocsShell
       path="/configuration"
       title="Configuration"
-      description="No cloud account, no config server — everything DevCompass tracks stays on disk, either globally or inside your project."
+      description="Zero cloud state — configure project policy via devcompass.config.json and .devcompass-baseline.json, or manage local caches and tokens under ~/.devcompass/."
       toc={toc}
     >
       <Configuration />

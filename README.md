@@ -11,9 +11,9 @@ Open [http://localhost:3000](http://localhost:3000) to view it.
 
 ## Structure
 
-- `src/app/` — routes: `/`, `/getting-started`, `/features`, `/cli-reference`, `/configuration`, `/faq`
-- `src/Components/` — one folder per route (matching pattern: section components + a `page.tsx` barrel export), plus shared `UI/`, `Layout/`, `Header/`, `Footer/`, `Buttons/`
-- `src/constants/` — doc content as data (`nav.ts`, `features.ts`, `commands.ts`, `faq.ts`, `config.ts`), barrel-exported from `page.ts`
+- `src/app/` — routes: `/`, `/getting-started`, `/features`, `/cli-reference`, `/how-it-works`, `/ci-guide`, `/configuration`, `/architecture`, `/vs-npm-audit`, `/vs-dependabot`, `/vs-osv-scanner`, `/vs-socket`, `/vs-snyk`, `/vs-knip`, `/troubleshooting`, `/changelog`, `/faq`
+- `src/Components/` — route section components (`Home`, `GettingStarted`, `Features`, `CliReference`, `Configuration`, `Architecture`, `Faq`), plus shared `UI/`, `Layout/`, `Header/`, `Footer/`, `Buttons/`
+- `src/constants/` — v5.0.0 doc content as data (`nav.ts`, `docsNav.ts`, `features.ts`, `commands.ts`, `architecture.ts`, `faq.ts`, `config.ts`), barrel-exported from `page.ts`
 - `src/store/` — Redux slice for theme + nav menu state
 - `src/hooks/` — `useScrollReveal`, `useMagnetic`
 

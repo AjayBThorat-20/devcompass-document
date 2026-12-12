@@ -40,9 +40,9 @@ export default function DashboardFlow() {
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground">
-        The result is a single static HTML file with no external dependency beyond the D3 CDN script tag. If the template file is
-        ever missing, <code className="font-mono text-foreground">generateFallbackHTML()</code> renders a minimal D3 force-graph
-        instead of failing outright.
+        The result is a single static HTML file with a vendored, inlined <code className="font-mono text-foreground">d3.v7.min.js</code> bundle —
+        no external CDN dependency, so opened dashboards and timelines work completely offline. If the template file is ever missing,{" "}
+        <code className="font-mono text-foreground">generateFallbackHTML()</code> renders a minimal escaped D3 force-graph instead of failing outright.
       </p>
 
       <div className="entry-card mt-6 px-4 py-4 md:px-5">

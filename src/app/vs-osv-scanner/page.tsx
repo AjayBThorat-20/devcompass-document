@@ -1,0 +1,69 @@
+import Link from "next/link";
+import DocsShell from "@/Components/Layout/DocsShell";
+import { pageMetadata } from "@/lib/page-metadata";
+
+const toc = [
+  { id: "overview", label: "Overview" },
+  { id: "what-it-does-better", label: "What osv-scanner does better" },
+  { id: "when-devcompass", label: "When to use DevCompass" },
+];
+
+export const metadata = pageMetadata({
+  title: "DevCompass vs osv-scanner",
+  description:
+    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS ecosystems with a fast Go binary; DevCompass adds JS lockfile/workspace reachability, KEV/EPSS, licenses, unused checks, and verified auto-fix.",
+  path: "/vs-osv-scanner",
+});
+
+export default function Page() {
+  return (
+    <DocsShell
+      path="/vs-osv-scanner"
+      title="DevCompass vs osv-scanner"
+      description="Shared OSV vulnerability foundation, different ecosystem scope and workflow extras."
+      toc={toc}
+    >
+      <section id="overview" className="scroll-mt-20">
+        <div className="panel p-6 border-l-4 border-l-primary">
+          <p className="text-foreground leading-relaxed">
+            <a href="https://github.com/google/osv-scanner" className="link-underline text-primary" target="_blank" rel="noopener noreferrer">osv-scanner</a>{" "}
+            is Google&apos;s official Go binary for the OSV database across many programming
+            languages. DevCompass also queries OSV across{" "}
+            <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>,
+            and text <code>bun.lock</code> (plus CycloneDX 1.5 / SPDX 2.3 / SARIF v2.1.0 export),
+            while layering JS-specific reachability, exploit-risk, compliance, and auto-fix workflows
+            on top.
+          </p>
+        </div>
+      </section>
+
+      <section id="what-it-does-better" className="scroll-mt-20 mt-10">
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">What osv-scanner does better</h2>
+        <ul className="mt-4 space-y-2 text-muted-foreground">
+          <li><strong className="text-foreground">Polyglot multi-ecosystem coverage</strong> — one binary scans PyPI, Go, crates.io, Maven, RubyGems, Debian/Alpine containers, and more; DevCompass is focused specifically on JS/TS (npm, pnpm, yarn, bun).</li>
+          <li><strong className="text-foreground">Compiled Go throughput &amp; SBOM ingestion</strong> — optimized native binary built by the OSV maintainers that can also scan arbitrary pre-generated SBOM inputs directly.</li>
+          <li><strong className="text-foreground">Guided container / OS advisory databases</strong> — built-in OS package vulnerability support outside Node.js projects.</li>
+        </ul>
+      </section>
+
+      <section id="when-devcompass" className="scroll-mt-20 mt-10">
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
+        <p className="mt-2 text-muted-foreground leading-relaxed">
+          If you&apos;re in a JavaScript/TypeScript codebase and want more than CVE matching in one
+          command — CISA KEV &amp; FIRST EPSS exploit prioritization, reachability tags (
+          <code>direct</code>/<code>devOnly</code>/<code>buildOnly</code>/<code>unused</code>) +{" "}
+          <code>devcompass why</code>, install-script &amp; provenance inspection, SPDX license gates (
+          <code>--fail-on-license</code>), baseline triage, and test-verified auto-fix with rollback (
+          <code>devcompass fix --overrides --verify</code>) — DevCompass handles the whole Node workflow.
+        </p>
+        <p className="mt-4 text-muted-foreground">
+          See the full{" "}
+          <Link href="/features" className="link-underline font-semibold text-primary">Features</Link>{" "}
+          breakdown, or{" "}
+          <Link href="/getting-started" className="link-underline font-semibold text-primary">get started</Link>{" "}
+          with <code>npx devcompass analyze</code>.
+        </p>
+      </section>
+    </DocsShell>
+  );
+}

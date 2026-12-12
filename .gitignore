@@ -51,3 +51,6 @@ next-env.d.ts
 # ignored rather than committed so the working tree never shows them as dirty
 /AGENTS.md
 /CLAUDE.md
+
+# DevCompass outputs
+.devcompass/

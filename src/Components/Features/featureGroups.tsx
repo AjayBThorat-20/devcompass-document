@@ -44,52 +44,31 @@ function FeatureGroupSection({
   );
 }
 
-// Extra detail specific to the security group: how the two vulnerability
-// databases are combined, and the measured cache speedup - pulled straight
-// from the project README rather than summarized, since these are the
-// numbers people actually want before they trust a scanner.
+// Extra detail specific to the security group: how the whole-tree multi-PM
+// OSV check, npm audit pass, KEV/EPSS exploit risk, supply-chain inspection,
+// and optional NVD enrichment fit together.
 function SecurityDeepDive() {
-  const performanceRows = [
-    { operation: "6 packages", withoutCache: "2-5 seconds", withCache: "<100ms", improvement: "20-50× faster" },
-    { operation: "CVE lookup", withoutCache: "300-500ms", withCache: "<10ms", improvement: "30-50× faster" },
-    { operation: "Full scan", withoutCache: "8-12 seconds", withCache: "5-6 seconds", improvement: "~50% faster" },
-  ];
-
   return (
     <div className="mt-8 space-y-8">
       <div className="panel p-6 space-y-4">
         <p className="text-sm font-semibold text-foreground">Detection process</p>
         <ol className="space-y-2 text-sm text-foreground/90 list-decimal list-inside">
-          <li>Scans all project dependencies</li>
-          <li>Queries the OSV database for vulnerabilities</li>
-          <li>Enriches with NVD data, if configured</li>
-          <li>Caches results locally for 24 hours</li>
-          <li>Reports findings with severity levels</li>
+          <li>Builds a whole-tree dependency graph from <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, or text <code>bun.lock</code> (plus monorepo workspaces)</li>
+          <li>Queries every installed package version in batched requests against the OSV database</li>
+          <li>Runs <code>npm audit</code> on npm projects (keeping HIGH/CRITICAL findings) and inspects install scripts &amp; npm provenance signals</li>
+          <li>Enriches CVEs with CISA KEV exploited status, FIRST EPSS probabilities, and optional NIST NVD CVSS vectors</li>
+          <li>Caches results locally under <code>~/.devcompass/cache/</code> for 24 hours (skip with <code>--no-cache</code>)</li>
         </ol>
       </div>
 
-      <div className="overflow-x-auto">
-        <p className="text-sm font-semibold text-foreground mb-3">Performance — cached vs. uncached</p>
-        <table className="w-full text-sm panel">
-          <thead>
-            <tr className="border-b border-border text-left">
-              <th className="px-5 py-3 font-semibold text-foreground">Operation</th>
-              <th className="px-5 py-3 font-semibold text-muted-foreground">Without cache</th>
-              <th className="px-5 py-3 font-semibold text-muted-foreground">With cache</th>
-              <th className="px-5 py-3 font-semibold text-primary">Improvement</th>
-            </tr>
-          </thead>
-          <tbody>
-            {performanceRows.map((row) => (
-              <tr key={row.operation} className="border-b border-border last:border-none">
-                <td className="px-5 py-3 text-foreground font-medium">{row.operation}</td>
-                <td className="px-5 py-3 text-muted-foreground">{row.withoutCache}</td>
-                <td className="px-5 py-3 text-muted-foreground">{row.withCache}</td>
-                <td className="px-5 py-3 text-primary font-semibold">{row.improvement}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="panel p-6 border-l-4 border-l-primary">
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          <strong className="text-foreground">On performance:</strong> we don&apos;t have measured
+          scan-time numbers we&apos;re confident in yet. Real timings (dependency count, cold vs.
+          cached scan, against real open-source projects) will be published here once we have
+          them — we&apos;d rather leave this blank than publish numbers that aren&apos;t tied to an
+          actual benchmark.
+        </p>
       </div>
     </div>
   );
