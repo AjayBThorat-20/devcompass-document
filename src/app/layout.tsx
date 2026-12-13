@@ -110,7 +110,7 @@ export default function RootLayout({
     name: "DevCompass",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cross-platform (Node.js)",
-    softwareVersion: "5.4.0",
+    softwareVersion: "5.4.1",
     description,
     url: siteUrl,
     downloadUrl: "https://www.npmjs.com/package/devcompass",

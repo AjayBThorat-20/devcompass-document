@@ -1,4 +1,4 @@
-Documentation site for [DevCompass](https://www.npmjs.com/package/devcompass) (`v5.4.0`) — an open-source CLI, stdio MCP server, GitHub Action, and Node.js API for pre-install vetting, AST vulnerability reachability, complete unused-code analysis, and dependency security — built with Next.js (App Router), Tailwind CSS, and Redux Toolkit.
+Documentation site for [DevCompass](https://www.npmjs.com/package/devcompass) (`v5.4.1`) — an open-source CLI, stdio MCP server, GitHub Action, and Node.js API for pre-install vetting, AST vulnerability reachability, complete unused-code analysis, and dependency security — built with Next.js (App Router), Tailwind CSS, and Redux Toolkit.
 
 ## Getting Started
 
@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000) to view it.
 
 - `src/app/` — routes: `/`, `/getting-started`, `/features`, `/cli-reference`, `/how-it-works`, `/ci-guide`, `/configuration`, `/architecture`, `/vs-npm-audit`, `/vs-dependabot`, `/vs-osv-scanner`, `/vs-socket`, `/vs-snyk`, `/vs-knip`, `/troubleshooting`, `/changelog`, `/faq`
 - `src/Components/` — route section components (`Home`, `GettingStarted`, `Features`, `CliReference`, `Configuration`, `Architecture`, `Faq`), plus shared `UI/`, `Layout/`, `Header/`, `Footer/`, `Buttons/`
-- `src/constants/` — v5.4.0 doc content as data (`nav.ts`, `docsNav.ts`, `features.ts`, `commands.ts`, `architecture.ts`, `faq.ts`, `config.ts`), barrel-exported from `page.ts`
+- `src/constants/` — v5.4.1 doc content as data (`nav.ts`, `docsNav.ts`, `features.ts`, `commands.ts`, `architecture.ts`, `faq.ts`, `config.ts`), barrel-exported from `page.ts`
 - `src/store/` — Redux slice for theme + nav menu state
 - `src/hooks/` — `useScrollReveal`, `useMagnetic`
 

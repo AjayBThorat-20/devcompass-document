@@ -5,7 +5,7 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v5.4.0 documentation constants alignment", () => {
+describe("v5.4.1 documentation constants alignment", () => {
   it("documents all 19 DevCompass v5.4 CLI commands including reachability, unused, check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
@@ -76,9 +76,9 @@ describe("v5.4.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.4.0", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.4.1", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.4.0");
+    expect(llms).toContain("v5.4.1");
     expect(llms).toContain("`check`");
     expect(llms).toContain("`reachability`");
     expect(llms).toContain("`unused`");

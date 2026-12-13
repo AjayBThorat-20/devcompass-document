@@ -4,18 +4,25 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
   {
+    version: "5.4.1",
+    changes: [
+      "CI `version-guard` release tag race fix & Node 24 action upgrades (`.github/workflows/*.yml`, `action.yml`): verifies matching `HEAD` commit & npm `gitHead` when `main` and a release tag are pushed together, moves workflow context into `env:`, and upgrades pinned actions to `checkout@v7.0.1`, `setup-node@v7.2.0`, `upload-artifact@v7.0.2`, `github-script@v9.0.0`, `codeql-action@v4.39.6`, and `scorecard-action@v2.6.0`",
+      "Package & docs alignment (`llms.txt`, `README.md`, `step11-nocache-sbom-action-lint.test.js`): aligned `llms.txt` to list all 7 MCP tools (`devcompass_reachability`), added `version-guard` regression checks, and verified 441 unit tests across 21 suites (91.31% line coverage), 22 aggressive checks, and 238 JS / 10 JSON lint checks",
+    ],
+  },
+  {
     version: "5.4.0",
     changes: [
       "Vulnerability & function-level reachability analysis (`devcompass reachability` / alias `reach`, `src/features/reachability/`): builds an inter-procedural AST import and call-graph using `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` and OSV `ecosystem_specific.imports`/`functions`, and classifies CVEs conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` across workspaces",
       "Reachability-aware CLI, policy gate, SBOM/SARIF & MCP integration: added `--reachable-only` / `--no-reachability` on `analyze`, `--reach` on `why`, `policy.reachableOnly` in `devcompass.config.json` & `schema/config-v1.json`, `reachable-only` in `action.yml`, SARIF `codeFlows` caller traces, CycloneDX 1.5 VEX (`exploitable` / `code_not_reachable`), 7th MCP tool `devcompass_reachability`, and `analyzeReachability` + `buildSourceImportGraph` API exports",
-      "Verification & CI hardening: shipped with 440 unit tests across 21 suites (441 on `main` after fixing the CI `version-guard` release tag race and upgrading workflows/`action.yml` to Node 24 actions; 91.31% line coverage), 22 aggressive contract checks, and 238 JS / 10 JSON lint checks",
+      "Verification: passed 440 unit tests across 21 suites (91.31% line coverage), 22 aggressive contract checks, and 238 JS / 10 JSON lint checks",
     ],
   },
   {
@@ -87,7 +94,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">
