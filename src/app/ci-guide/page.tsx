@@ -14,7 +14,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "CI Guide",
   description:
-    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v5), analyze/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
+    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v5), analyze/reachability/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
   path: "/ci-guide",
 });
 
@@ -32,7 +32,7 @@ const officialActionYaml = [
   "  audit:",
   "    runs-on: ubuntu-latest",
   "    steps:",
-  "      - uses: actions/checkout@v4",
+  "      - uses: actions/checkout@v7",
   "      - uses: AjayBThorat-20/devcompass@v5",
   "        with:",
   "          fail-on: high              # critical | high | medium | low | kev",
@@ -53,8 +53,8 @@ const githubActionsYaml = [
   "  devcompass:",
   "    runs-on: ubuntu-latest",
   "    steps:",
-  "      - uses: actions/checkout@v4",
-  "      - uses: actions/setup-node@v4",
+  "      - uses: actions/checkout@v7",
+  "      - uses: actions/setup-node@v7",
   "        with:",
   "          node-version: 22",
   "      - run: npm ci",
@@ -137,19 +137,19 @@ export default function Page() {
       <section id="exit-codes" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Exit Codes</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          <code>devcompass analyze</code>, <code>devcompass check</code>, and{" "}
-          <code>devcompass unused</code> share four deterministic exit codes so pipelines can
-          separate policy, blocked-package, or dead-code failures from network gaps or config
-          errors:
+          <code>devcompass analyze</code>, <code>devcompass reachability</code>,{" "}
+          <code>devcompass check</code>, and <code>devcompass unused</code> share four deterministic
+          exit codes so pipelines can separate policy, reachable-CVE, blocked-package, or dead-code
+          failures from network gaps or config errors:
         </p>
         <div className="mt-4 panel divide-y divide-border">
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">0</code>
-            <span className="text-sm text-muted-foreground">Pass — clean / within threshold (<code>analyze</code>), allow/warn (<code>check</code>), or within <code>--max-unused</code> (<code>unused</code>).</span>
+            <span className="text-sm text-muted-foreground">Pass — clean / within threshold (<code>analyze</code>), no failing reachable CVEs (<code>reachability</code>), allow/warn (<code>check</code>), or within <code>--max-unused</code> (<code>unused</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">1</code>
-            <span className="text-sm text-muted-foreground">Policy or gate failure — matched <code>--fail-on</code>/license/threshold (<code>analyze</code>), blocked package or <code>--strict</code> warning (<code>check</code>), or exceeded dead-code limit under <code>--fail-on-unused</code> / <code>--max-unused</code> (<code>unused</code>).</span>
+            <span className="text-sm text-muted-foreground">Policy or gate failure — matched <code>--fail-on</code>/license/threshold (<code>analyze</code>), reachable CVE under <code>--fail-on-reachable</code> (<code>reachability</code>), blocked package or <code>--strict</code> warning (<code>check</code>), or exceeded dead-code limit under <code>--fail-on-unused</code> / <code>--max-unused</code> (<code>unused</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">2</code>

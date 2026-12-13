@@ -5,7 +5,7 @@ export default function TestingCoverage() {
     <section id="testing" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">Testing, Lint &amp; Coverage</h2>
       <p className="mt-2 text-muted-foreground leading-relaxed">
-        <code className="font-mono text-foreground">npm test</code> runs all <code>440</code> unit
+        <code className="font-mono text-foreground">npm test</code> runs all <code>441</code> unit
         tests across <code>21</code> suites via Node&apos;s built-in test runner.{" "}
         <code className="font-mono text-foreground">npm run test:coverage</code> runs the same suite
         under{" "}

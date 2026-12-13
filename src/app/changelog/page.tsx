@@ -13,9 +13,9 @@ const recentHighlights = [
   {
     version: "5.4.0",
     changes: [
-      "Vulnerability & function-level reachability analysis (`devcompass reachability` / alias `reach`, `src/features/reachability/`): builds an inter-procedural AST import and call-graph using `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` and OSV `ecosystem_specific.imports`/`functions`, and classifies CVEs as `reachable`, `imported-not-called`, `unreachable`, `dynamically-uncertain`, or `unmapped` across workspaces",
+      "Vulnerability & function-level reachability analysis (`devcompass reachability` / alias `reach`, `src/features/reachability/`): builds an inter-procedural AST import and call-graph using `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` and OSV `ecosystem_specific.imports`/`functions`, and classifies CVEs conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` across workspaces",
       "Reachability-aware CLI, policy gate, SBOM/SARIF & MCP integration: added `--reachable-only` / `--no-reachability` on `analyze`, `--reach` on `why`, `policy.reachableOnly` in `devcompass.config.json` & `schema/config-v1.json`, `reachable-only` in `action.yml`, SARIF `codeFlows` caller traces, CycloneDX 1.5 VEX (`exploitable` / `code_not_reachable`), 7th MCP tool `devcompass_reachability`, and `analyzeReachability` + `buildSourceImportGraph` API exports",
-      "Verification: passed 440 unit tests across 21 suites (91.31% line coverage), 22 aggressive contract checks, and 238 JS / 10 JSON lint checks",
+      "Verification & CI hardening: shipped with 440 unit tests across 21 suites (441 on `main` after fixing the CI `version-guard` release tag race and upgrading workflows/`action.yml` to Node 24 actions; 91.31% line coverage), 22 aggressive contract checks, and 238 JS / 10 JSON lint checks",
     ],
   },
   {

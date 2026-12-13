@@ -85,7 +85,7 @@ describe("v5.4.0 documentation constants alignment", () => {
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("440");
+    expect(llms).toContain("441");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
@@ -150,6 +150,9 @@ describe("v5.4.0 documentation constants alignment", () => {
     expect(howItWorks).toContain("oxc-parser");
     expect(howItWorks).toContain("provenance.verifier.js");
     expect(howItWorks).toContain("vulnerable-symbols.json");
+    expect(howItWorks).toContain("function-reachable");
+    expect(howItWorks).toContain("function-not-reached");
+    expect(howItWorks).not.toContain("imported-not-called");
     expect(vsSocket).toContain("source-scanner.js");
   });
 

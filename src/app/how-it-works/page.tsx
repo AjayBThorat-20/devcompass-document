@@ -34,7 +34,7 @@ const checks = [
     name: "Vulnerability & Function Reachability",
     source: "devcompass reachability · devcompass why --reach · analyze --reachable-only (oxc-parser AST)",
     detail:
-      "Builds an inter-procedural source import and call-graph with `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability as `reachable`, `imported-not-called`, `unreachable`, `dynamically-uncertain`, or `unmapped` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
+      "Builds an inter-procedural source import and call-graph with `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
   },
   {
     name: "Supply-Chain, Provenance & Source Malware",
