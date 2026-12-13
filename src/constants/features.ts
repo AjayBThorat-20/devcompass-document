@@ -22,10 +22,10 @@ export const featureGroups: FeatureGroup[] = [
     title: "Security, Pre-install & Supply-Chain",
     points: [
       "Whole-tree vulnerability scanning via OSV across package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock, and monorepo workspaces — plus npm audit HIGH/CRITICAL checks",
-      "Pre-install screening (`devcompass check <pkg> [--install]`) blocks 404 slopsquatting, malicious install scripts, KEV/critical/high CVEs, typosquats, http:// / git:// URLs, and license violations before `npm install` runs",
+      "Pre-install screening (`devcompass check <pkg> [--inspect-source --install]`) blocks 404 slopsquatting, hidden `.tgz` malware & install-hook JS helpers, cryptographic DSSE provenance mismatches & downgrades, KEV/critical/high CVEs, typosquats, compound 0-day droppers, http:// / git:// URLs, and license violations before `npm install` runs",
       "CISA KEV and FIRST EPSS enrichment prioritizes actively exploited CVEs above theoretical severity",
       "Optional NIST NVD API enrichment resolves CVSS severity scores across aliased CVE/GHSA advisories",
-      "Static supply-chain inspection (`security-local` works offline; `security` adds registry signals) flags malicious install hooks (preinstall/install/postinstall/prepare), unpinned http:// or git:// sources, download-verified typosquatting, maintainer handoffs, tarball size spikes, and missing npm provenance",
+      "Static source & supply-chain inspection (`security-local` works offline including `node` install helpers, obfuscated eval, C2 webhooks & credential exfil; `security` adds registry signals) verifies Fulcio X.509/DSSE provenance, repo match, provenance downgrades, typosquat/slopsquat patterns, internal confusion, maintainer handoffs, and tarball size spikes",
       "24-hour local cache with --no-cache bypass and --offline mode; prefers environment variables (NVD_API_KEY, GITHUB_TOKEN) over local obfuscated storage",
     ],
   },

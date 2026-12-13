@@ -6,7 +6,7 @@ import CopyCommand from "@/Components/UI/CopyCommand";
 // of sync with what `npm install -g devcompass` actually installs — the
 // hardcoded fallback only matters if the registry is unreachable at build
 // time, and is intentionally not kept manually up to date.
-const FALLBACK_VERSION = "5.1.0";
+const FALLBACK_VERSION = "5.2.0";
 
 async function getLatestVersion(): Promise<string> {
   try {

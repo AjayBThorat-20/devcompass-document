@@ -28,7 +28,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What vulnerability and supply-chain data sources does DevCompass use?",
     answer:
-      "Whole-tree vulnerability matching uses OSV (Open Source Vulnerabilities, no API key required) plus `npm audit` (npm projects, HIGH/CRITICAL) and optional NIST NVD CVSS enrichment. Exploit-risk sorting uses the CISA Known Exploited Vulnerabilities (KEV) catalog and FIRST EPSS probabilities. Supply-chain checks inspect package lifecycle scripts (`preinstall`/`install`/`postinstall`/`prepare`), unpinned `http://`/`git://` dependencies, download-verified typosquatting, npm registry `dist.attestations` provenance, recent maintainer handoffs, and tarball size spikes.",
+      "Whole-tree vulnerability matching uses OSV (Open Source Vulnerabilities, no API key required) plus `npm audit` (npm projects, HIGH/CRITICAL) and optional NIST NVD CVSS enrichment. Exploit-risk sorting uses the CISA Known Exploited Vulnerabilities (KEV) catalog and FIRST EPSS probabilities. Supply-chain & malware checks inspect lifecycle scripts and referenced JS files (offline via `security-local` or in memory inside `.tgz` archives with `check --inspect-source`), `http://`/`git://` dependencies, cryptographic Sigstore DSSE provenance bundles (Fulcio X.509/Rekor window, tarball digest, and repo URL verification), provenance downgrades, download-verified typosquatting/slopsquatting, maintainer handoffs, and tarball size spikes.",
   },
   {
     question: "Does DevCompass upload my source code or write into my repo on `analyze`?",
@@ -49,7 +49,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How does DevCompass screen packages before install or inside AI agents (MCP)?",
     answer:
-      "Run `devcompass check <packages...>` (or `devcompass check <pkg> --install`) to inspect registry metadata, 404 slopsquatting hints, lifecycle install scripts, OSV + KEV/EPSS advisories, typosquats, and license policies before any package manager installs or executes scripts. AI coding agents (Claude Code, Cursor, Copilot, Codex) can invoke the same engine directly through the zero-dependency stdio MCP server (`devcompass mcp`; generate setup JSON with `devcompass mcp --print-config`).",
+      "Run `devcompass check <packages...>` (or `devcompass check <pkg> --inspect-source --install`) to inspect registry metadata, 404 slopsquatting hints, lifecycle scripts & in-memory `.tgz` source code, cryptographic DSSE provenance, OSV + KEV/EPSS advisories, typosquats, compound 0-day risk, and license policies before any package manager installs or executes scripts. AI coding agents (Claude Code, Cursor, Copilot, Codex) can invoke the same engine directly through the zero-dependency stdio MCP server (`devcompass mcp`; generate setup JSON with `devcompass mcp --print-config`).",
     links: [
       { label: "check Command", href: "/cli-reference#check" },
       { label: "mcp Command", href: "/cli-reference#mcp" },

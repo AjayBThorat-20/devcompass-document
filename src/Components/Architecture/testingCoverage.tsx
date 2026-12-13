@@ -5,15 +5,15 @@ export default function TestingCoverage() {
     <section id="testing" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">Testing, Lint &amp; Coverage</h2>
       <p className="mt-2 text-muted-foreground leading-relaxed">
-        <code className="font-mono text-foreground">npm test</code> runs all <code>425</code> unit
-        tests across <code>18</code> suites via Node&apos;s built-in test runner.{" "}
+        <code className="font-mono text-foreground">npm test</code> runs all <code>430</code> unit
+        tests across <code>19</code> suites via Node&apos;s built-in test runner.{" "}
         <code className="font-mono text-foreground">npm run test:coverage</code> runs the same suite
         under{" "}
         <a href="https://github.com/bcoe/c8" target="_blank" rel="noopener noreferrer" className="link-underline text-primary">
           c8
         </a>{" "}
         with an <strong>85%</strong> line-coverage gate enforced in CI (currently{" "}
-        <strong>91.86%</strong> line coverage).{" "}
+        <strong>91.53%</strong> line coverage).{" "}
         <code className="font-mono text-foreground">npm run lint</code> runs zero-dependency syntax,
         JSON, LF, and safety checks via <code className="font-mono text-foreground">scripts/lint.js</code>,{" "}
         <code className="font-mono text-foreground">npm run test:aggressive</code> executes{" "}

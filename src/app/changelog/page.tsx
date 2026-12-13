@@ -4,12 +4,21 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.2.0",
+    changes: [
+      "Package source & in-memory `.tgz` malware analysis (`source-scanner.js`): resolves JS install hooks (`node ./scripts/setup.js`), entry files, and POSIX `ustar` tarballs with SRI SHA-512 verification (`--inspect-source` on `devcompass check` / `devcompass_check_package` MCP tool), catching credential theft, C2/webhook exfil, dropper backdoors, and obfuscated eval offline and pre-install",
+      "Cryptographic Sigstore DSSE provenance & registry signature verifier (`provenance.verifier.js`): verifies DSSE PAE signatures against Fulcio X.509 & Ed25519 keys, validates Rekor `integratedTime` windows, checks in-toto subject tarball digests (`digest-mismatch`) and attested SLSA repos against declared `package.json` `repository` (`repo-mismatch`), and flags provenance downgrades (`provenance-downgrade`)",
+      "AI slopsquatting, dependency confusion & compound risk (`slopsquatting.detector.js`, expanded `data/popular-packages.json`, `registryClient.wasNotFound`): flags LLM hallucination affixes, delimiter/token swaps, scope confusion, internal naming collisions, declared 404 packages (`hallucinated-package`), and compound 0-day droppers (`compound-risk`)",
+      "Wiring & verification: registered new ruleIds across `IssueCollector`, SARIF v2.1.0, and CycloneDX 1.5; verified with 430 unit tests across 19 suites (91.53% line coverage), 22 aggressive contract checks, and 223 linted JS files",
+    ],
+  },
   {
     version: "5.1.0",
     changes: [
@@ -62,7 +71,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

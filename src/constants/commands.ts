@@ -49,9 +49,10 @@ export const commandGroups: CommandGroup[] = [
     name: "check",
     title: "Pre-install Package Protection",
     description:
-      "Inspect candidate npm package specs BEFORE installing (alias: `preinstall`) — detecting 404 slopsquatting, malicious install hooks, OSV CVEs + KEV/EPSS, typosquats, provenance, maintainer transfers, and license policy violations.",
+      "Inspect candidate npm package specs BEFORE installing (alias: `preinstall`) — detecting 404 slopsquatting, malicious install hooks, hidden `.tgz` JS malware, cryptographic DSSE provenance mismatches & downgrades, OSV CVEs + KEV/EPSS, typosquats, compound 0-day droppers, and license policy violations.",
     examples: [
       "devcompass check express lodash",
+      "devcompass check express --inspect-source",
       "devcompass check @scope/pkg@^2.0.0 --strict",
       "devcompass check express --install --dry-run",
       "devcompass check express --install --save-dev",
@@ -59,7 +60,7 @@ export const commandGroups: CommandGroup[] = [
       "devcompass preinstall suspicious-pkg --json",
     ],
     notes: [
-      "Blocks missing 404 packages (package-not-found slopsquatting), malicious preinstall/install/postinstall/prepare hooks, http:// / git:// URLs, KEV/critical/high CVEs, verified typosquats, and blocked licenses BEFORE package managers execute scripts",
+      "Blocks missing 404 packages (package-not-found slopsquatting, AI affixes, delimiter/token swaps, scope confusion, internal dependency confusion), malicious install hooks and helper JS scripts (via in-memory POSIX `.tgz` + SHA-512 verification with `--inspect-source` or automatic local hook scanning), cryptographic Sigstore DSSE provenance failures (`digest-mismatch`, `repo-mismatch`, `invalid`) & downgrades, `http://` / `git://` URLs, KEV/critical/high CVEs, compound 0-day droppers, verified typosquats, and blocked licenses BEFORE package managers execute scripts",
       "Non-blocking metadata signals (benign install scripts, deprecation, size jumps, maintainer transfers, newly published without provenance) emit warnings unless --strict is passed",
       "Exit codes: 0 allow/warn, 1 blocked (or warning under --strict), 2 incomplete lookup with --fail-on-incomplete, 3 invalid spec/flags",
       "With --install, executes npm, pnpm, yarn, or bun only when exitCode is 0",
