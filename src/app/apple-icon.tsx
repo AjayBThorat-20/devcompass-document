@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import CompassMark from "@/Components/UI/CompassMark";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -16,7 +17,7 @@ export default function AppleIcon() {
           background: "#0a0a0a",
         }}
       >
-        <div style={{ fontSize: 110, display: "flex" }}>🧭</div>
+        <CompassMark size={112} />
       </div>
     ),
     { ...size }

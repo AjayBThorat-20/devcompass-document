@@ -77,4 +77,16 @@ describe("v5.0.0 documentation constants alignment", () => {
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
   });
+
+  it("uses offline SVG assets instead of remote Twemoji fetches in OG and icon routes", () => {
+    for (const rel of [
+      "src/app/apple-icon.tsx",
+      "src/app/icon.tsx",
+      "src/app/opengraph-image.tsx",
+    ]) {
+      const content = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+      expect(content).toContain("CompassMark");
+      expect(content).not.toContain("🧭");
+    }
+  });
 });
