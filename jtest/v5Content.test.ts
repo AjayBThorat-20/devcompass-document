@@ -5,12 +5,13 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v5.3.0 documentation constants alignment", () => {
-  it("documents all 18 DevCompass v5.3 CLI commands including unused, check, mcp, why, and baseline", () => {
+describe("v5.4.0 documentation constants alignment", () => {
+  it("documents all 19 DevCompass v5.4 CLI commands including reachability, unused, check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
       "analyze",
       "check",
+      "reachability",
       "unused",
       "mcp",
       "why",
@@ -30,16 +31,18 @@ describe("v5.3.0 documentation constants alignment", () => {
     ]) {
       expect(names).toContain(expected);
     }
-    expect(names).toHaveLength(18);
+    expect(names).toHaveLength(19);
   });
 
-  it("documents 6 feature groups including policy gates, SARIF/SBOM exports, and multi-PM support", () => {
+  it("documents 6 feature groups including reachability, policy gates, SARIF/SBOM exports, and multi-PM support", () => {
     expect(featureGroups).toHaveLength(6);
     const allText = featureGroups.flatMap((g) => g.points).join("\n");
     expect(allText).toMatch(/CISA KEV/i);
     expect(allText).toMatch(/EPSS/i);
     expect(allText).toMatch(/SARIF/i);
     expect(allText).toMatch(/CycloneDX/i);
+    expect(allText).toMatch(/VEX/i);
+    expect(allText).toMatch(/reachability/i);
     expect(allText).toMatch(/SPDX/i);
     expect(allText).toMatch(/pnpm-lock\.yaml/);
     expect(allText).toMatch(/bun\.lock/);
@@ -57,6 +60,7 @@ describe("v5.3.0 documentation constants alignment", () => {
     const dataPaths = dataFiles.map((f) => f.path);
     expect(dataPaths).toContain("data/license-risks.json");
     expect(dataPaths).toContain("data/knip-config.json");
+    expect(dataPaths).toContain("data/vulnerable-symbols.json");
     expect(dataPaths).not.toContain("data/batch-categories.json");
     expect(dataPaths).not.toContain("data/priorities.json");
   });
@@ -72,19 +76,22 @@ describe("v5.3.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.3.0", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.4.0", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.3.0");
+    expect(llms).toContain("v5.4.0");
     expect(llms).toContain("`check`");
+    expect(llms).toContain("`reachability`");
     expect(llms).toContain("`unused`");
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("436");
+    expect(llms).toContain("440");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
     const analyzeCmd = commandGroups.find((c) => c.name === "analyze");
+    const reachCmd = commandGroups.find((c) => c.name === "reachability");
+    const whyCmd = commandGroups.find((c) => c.name === "why");
     const unusedCmd = commandGroups.find((c) => c.name === "unused");
     const checkCmd = commandGroups.find((c) => c.name === "check");
     const mcpCmd = commandGroups.find((c) => c.name === "mcp");
@@ -93,6 +100,9 @@ describe("v5.3.0 documentation constants alignment", () => {
     expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-invalid-license");
     expect(analyzeCmd?.examples.join("\n")).toContain("--summary-file");
     expect(analyzeCmd?.examples.join("\n")).toContain("--unused-code");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--reachable-only");
+    expect(reachCmd?.examples.join("\n")).toContain("--fail-on-reachable");
+    expect(whyCmd?.examples.join("\n")).toContain("--reach");
     expect(unusedCmd?.examples.join("\n")).toContain("--format sarif");
     expect(unusedCmd?.examples.join("\n")).toContain("--fail-on-unused");
     expect(checkCmd?.examples.join("\n")).toContain("--install");
@@ -106,10 +116,11 @@ describe("v5.3.0 documentation constants alignment", () => {
     expect(parsedSample.policy).toEqual({
       failOnUnknownLicense: true,
       failOnInvalidLicense: true,
+      reachableOnly: true,
     });
   });
 
-  it("keeps architecture, how-it-works, troubleshooting, and comparison pages free of stale pre-v5.3 claims", () => {
+  it("keeps architecture, how-it-works, troubleshooting, and comparison pages free of stale pre-v5.4 claims", () => {
     const cliFlow = fs.readFileSync(
       path.join(process.cwd(), "src/Components/Architecture/cliCommandFlow.tsx"),
       "utf8"
@@ -131,12 +142,14 @@ describe("v5.3.0 documentation constants alignment", () => {
       "utf8"
     );
 
-    expect(cliFlow).toContain("All 18 registered commands");
-    expect(overview).toContain("Registers all 18 commands");
+    expect(cliFlow).toContain("All 19 registered commands");
+    expect(overview).toContain("Registers all 19 commands");
+    expect(overview).toContain("reachability");
     expect(overview).toContain("unused");
     expect(limitations).not.toContain("knip + JS fallback");
     expect(howItWorks).toContain("oxc-parser");
     expect(howItWorks).toContain("provenance.verifier.js");
+    expect(howItWorks).toContain("vulnerable-symbols.json");
     expect(vsSocket).toContain("source-scanner.js");
   });
 

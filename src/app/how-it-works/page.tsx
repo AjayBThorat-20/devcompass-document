@@ -13,7 +13,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "How It Works",
   description:
-    "How DevCompass screens packages pre-install, serves MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
+    "How DevCompass screens packages pre-install, serves 7 MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, AST function reachability, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
   path: "/how-it-works",
 });
 
@@ -22,13 +22,19 @@ const checks = [
     name: "Pre-Install Protection & MCP Server",
     source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + .tgz source) · devcompass mcp",
     detail:
-      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 6 stdio JSON-RPC 2.0 tools.",
+      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 7 stdio JSON-RPC 2.0 tools.",
   },
   {
     name: "Vulnerabilities & Exploit Risk",
     source: "Whole-tree OSV + CISA KEV + FIRST EPSS + npm audit (npm) + NVD (optional)",
     detail:
       "Parses package-lock.json (v2/v3 + workspaces), pnpm-lock.yaml, yarn.lock, or text bun.lock locally and batch-queries every installed version against OSV. Runs `npm audit` on npm projects (HIGH/CRITICAL), enriches CVEs with CISA KEV active-exploitation status and FIRST EPSS scores, and optionally fetches NIST NVD CVSS vectors.",
+  },
+  {
+    name: "Vulnerability & Function Reachability",
+    source: "devcompass reachability · devcompass why --reach · analyze --reachable-only (oxc-parser AST)",
+    detail:
+      "Builds an inter-procedural source import and call-graph with `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability as `reachable`, `imported-not-called`, `unreachable`, `dynamically-uncertain`, or `unmapped` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
   },
   {
     name: "Supply-Chain, Provenance & Source Malware",

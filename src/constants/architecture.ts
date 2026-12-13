@@ -43,10 +43,10 @@ export const analyzePipelineSteps: PipelineStep[] = [
   },
   {
     icon: FaCompressArrowsAlt,
-    title: "Merge, enrich context & apply ignores",
-    meta: "core/services/issue-collector.js + issue-context.js",
+    title: "Merge, enrich graph/reachability & apply ignores",
+    meta: "core/services/issue-collector.js + issue-context.js + features/reachability/",
     description:
-      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides, and applies valid ignore rules.",
+      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, applies ignore rules, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides, and enriches CVEs via oxc-parser AST source import & vulnerable-function reachability.",
   },
   {
     icon: FaHeartbeat,

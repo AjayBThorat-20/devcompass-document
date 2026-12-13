@@ -43,8 +43,9 @@ export default function WhyDevcompass() {
           </React.Fragment>
         ))}
         {" "}each cover part of this too. DevCompass&apos;s pitch is vetting packages before install,
-        serving tools over MCP, catching CVEs and supply-chain malware, enforcing licenses,
-        finding dead code and unused deps, and running verified fixes together in one local CLI.
+        serving tools over MCP, proving CVE function reachability with VEX/caller traces, catching
+        supply-chain malware, enforcing licenses, finding dead code and unused deps, and running
+        verified fixes together in one local CLI.
       </p>
     </div>
   );

@@ -27,10 +27,10 @@ export default function Image() {
           </div>
         </div>
         <div style={{ fontSize: 40, color: "#a3a3a3", marginTop: 32, display: "flex" }}>
-          Documentation (v5.3.0)
+          Documentation (v5.4.0)
         </div>
         <div style={{ fontSize: 28, color: "#7a7a7a", marginTop: 28, maxWidth: 960, display: "flex" }}>
-          Pre-install vetting, stdio MCP server, OSV/KEV/EPSS CVEs, supply-chain checks, licenses, SBOM/SARIF, and verified auto-fix.
+          Pre-install vetting, CVE call-graph reachability, stdio MCP server, OSV/KEV/EPSS, supply-chain checks, licenses, SBOM/SARIF, and verified auto-fix.
         </div>
       </div>
     ),

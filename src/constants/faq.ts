@@ -8,7 +8,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is DevCompass?",
     answer:
-      "DevCompass is a free, open-source (MIT) CLI, stdio MCP server (`devcompass mcp`), GitHub Action, and Node.js API for npm, pnpm, yarn, and bun projects (including monorepo workspaces). It screens candidate packages pre-install (`devcompass check`), scans dead code & dead symbols (`devcompass unused`), and audits dependency trees for OSV CVEs, CISA KEV & FIRST EPSS exploit risk, in-memory `.tgz` malware, cryptographic Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
+      "DevCompass is a free, open-source (MIT) CLI, stdio MCP server (`devcompass mcp`), GitHub Action, and Node.js API for npm, pnpm, yarn, and bun projects (including monorepo workspaces). It screens candidate packages pre-install (`devcompass check`), proves CVE & vulnerable-function reachability (`devcompass reachability`), scans dead code & dead symbols (`devcompass unused`), and audits dependency trees for OSV CVEs, CISA KEV & FIRST EPSS exploit risk, in-memory `.tgz` malware, cryptographic Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX+VEX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
   },
   {
     question: "Does DevCompass support pnpm, yarn, bun, and monorepos?",
@@ -18,7 +18,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What's a good alternative or complement to `npm audit` and Dependabot?",
     answer:
-      "DevCompass complements `npm audit` and Dependabot: it vets packages pre-install (`devcompass check`), exposes 6 MCP tools to AI agents (`devcompass mcp`), queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts, `.tgz` JS source, and Sigstore DSSE provenance, enforces SPDX license policies (`--fail-on-license`), scans complete unused code (`devcompass unused`), exports SARIF / CycloneDX 1.5 / SPDX 2.3, supports `.devcompass-baseline.json` baselines, traces paths (`devcompass why`), and runs test-verified auto-fix with rollback.",
+      "DevCompass complements `npm audit` and Dependabot: it vets packages pre-install (`devcompass check`), proves source & function-level CVE reachability (`devcompass reachability`, `--reachable-only`), exposes 7 MCP tools to AI agents (`devcompass mcp`), queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts, `.tgz` JS source, and Sigstore DSSE provenance, enforces SPDX license policies (`--fail-on-license`), scans complete unused code (`devcompass unused`), exports SARIF (`codeFlows`) / CycloneDX 1.5 (+ VEX) / SPDX 2.3, supports `.devcompass-baseline.json` baselines, traces paths (`devcompass why --reach`), and runs test-verified auto-fix with rollback.",
   },
   {
     question: "Is DevCompass free?",
@@ -43,7 +43,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How do CI policy gates, baselines, and `devcompass.config.json` work?",
     answer:
-      "Gate CI deterministically with `--fail-on <critical|high|medium|low|kev>`, `--fail-on-license <SPDX-ids>`, `--fail-on-unknown-license`, `--fail-on-invalid-license`, `--only-direct`, `--baseline` (reads `.devcompass-baseline.json` created by `devcompass baseline save`), and `--fail-on-incomplete` (exit code 2). Or save rules in `devcompass.config.json` (`failOn`, `policy`, per-check toggles like `checks[\"unused-code\"]`, and expiring `ignore` entries with a required `reason`). Pair with `devcompass unused --fail-on-unused --format sarif` for dead-code CI gates, or use `uses: AjayBThorat-20/devcompass@v5` in GitHub Actions for single-scan SARIF upload and sticky PR summary comments.",
+      "Gate CI deterministically with `--fail-on <critical|high|medium|low|kev>`, `--reachable-only`, `--fail-on-license <SPDX-ids>`, `--fail-on-unknown-license`, `--fail-on-invalid-license`, `--only-direct`, `--baseline` (reads `.devcompass-baseline.json` created by `devcompass baseline save`), and `--fail-on-incomplete` (exit code 2). Or save rules in `devcompass.config.json` (`failOn`, `policy`, per-check toggles like `checks[\"unused-code\"]`, and expiring `ignore` entries with a required `reason`). Pair with `devcompass unused --fail-on-unused --format sarif` or `devcompass reachability --fail-on-reachable`, or use `uses: AjayBThorat-20/devcompass@v5` in GitHub Actions for single-scan SARIF upload and sticky PR summary comments.",
     links: [{ label: "CI Guide", href: "/ci-guide" }],
   },
   {

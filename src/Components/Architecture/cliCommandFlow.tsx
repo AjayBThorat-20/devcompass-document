@@ -6,7 +6,7 @@ export default function CliCommandFlow() {
   return (
     <section id="cli-commands" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">CLI Command Pattern</h2>
-      <p className="mt-2 text-muted-foreground">All 18 registered commands (including <code>check</code>, <code>unused</code>, <code>mcp</code>, <code>why</code>, and <code>baseline</code>) follow the same lazy-dispatch pattern.</p>
+      <p className="mt-2 text-muted-foreground">All 19 registered commands (including <code>check</code>, <code>reachability</code>, <code>unused</code>, <code>mcp</code>, <code>why</code>, and <code>baseline</code>) follow the same lazy-dispatch pattern.</p>
 
       <div className="mt-6">
         <FlowChain

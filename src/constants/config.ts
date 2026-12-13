@@ -13,7 +13,7 @@ export const globalFiles: FileLocation[] = [
 ];
 
 export const projectFiles: FileLocation[] = [
-  { path: "<project>/devcompass.config.json", description: "Project-level policy config (`failOn`, strict `policy` flags `failOnUnknownLicense`/`failOnInvalidLicense`, per-check `checks.<id>.enabled`, and expiring `ignore` rules with required `reason` — validated against schema/config-v1.json)" },
+  { path: "<project>/devcompass.config.json", description: "Project-level policy config (`failOn`, strict `policy` flags `failOnUnknownLicense`/`failOnInvalidLicense`/`reachableOnly`, per-check `checks.<id>.enabled`, and expiring `ignore` rules with required `reason` — validated against schema/config-v1.json)" },
   { path: "<project>/.devcompass-baseline.json", description: "Accepted baseline findings created by `devcompass baseline save` for `--baseline` differential CI gating" },
   { path: "<project>/.devcompass-backups/", description: "Automatic backups of package.json + lockfile before every `fix`, plus `fix-sessions/` undo trails for `--migrate-syntax`" },
   { path: "<project>/.devcompass/", description: "Optional graph/report output directory (created only by `graph` or explicit file exports; `analyze` is read-only on your project)" },
@@ -28,7 +28,8 @@ export const sampleProjectConfigLines: string[] = [
   "  },",
   '  "policy": {',
   '    "failOnUnknownLicense": true,',
-  '    "failOnInvalidLicense": true',
+  '    "failOnInvalidLicense": true,',
+  '    "reachableOnly": true',
   "  },",
   '  "checks": {',
   '    "unused-code": { "enabled": true },',
@@ -51,6 +52,7 @@ export const dataFiles: FileLocation[] = [
   { path: "data/knip-config.json", description: "Unused-code and unused-dependency scan rules and ignore patterns" },
   { path: "data/tracked-repos.json", description: "GitHub repositories monitored by ecosystem/predictive checks" },
   { path: "data/popular-packages.json", description: "Popular package registry dataset for typosquatting and slopsquatting checks" },
+  { path: "data/vulnerable-symbols.json", description: "Curated GHSA/CVE exported function & subpath rules for reachability tracing" },
   { path: "data/quality-alternatives.json", description: "Deprecated package replacement recommendations" },
   { path: "data/gpl-alternatives.json", description: "Permissive alternatives for copyleft packages" },
 ];

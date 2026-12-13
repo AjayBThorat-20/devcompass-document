@@ -34,19 +34,20 @@ export const featureGroups: FeatureGroup[] = [
     icon: FaFileExport,
     title: "CI Policy Gates, Baselines & Compliance Exports",
     points: [
-      "Deterministic severity & recursive SPDX license policy gates (--fail-on critical|high|medium|low|kev, --fail-on-license, --fail-on-unknown-license, --fail-on-invalid-license, --only-direct, --fail-on-incomplete) with structured exit codes 0, 1, 2, 3",
-      "Differential triage via devcompass baseline save (.devcompass-baseline.json) and project-level devcompass.config.json (failOn, strict license policy flags, per-check toggles, and expiring ignores with required reason)",
-      "Standards-compliant exports: OASIS SARIF v2.1.0 (`analyze` lockfile lines + `unused` file/line/col dead-symbol locations & suppressions), CycloneDX 1.5 SBOM with PURLs + VEX analysis, SPDX 2.3 JSON, JSON (schemaVersion: 1), and single-scan Markdown PR summaries (--summary-file)",
+      "Deterministic severity, reachability & recursive SPDX license policy gates (--fail-on critical|high|medium|low|kev, --reachable-only, --fail-on-license, --fail-on-unknown-license, --fail-on-invalid-license, --only-direct, --fail-on-incomplete) with structured exit codes 0, 1, 2, 3",
+      "Differential triage via devcompass baseline save (.devcompass-baseline.json) and project-level devcompass.config.json (failOn, strict license & reachableOnly policy flags, per-check toggles, and expiring ignores with required reason)",
+      "Standards-compliant exports: OASIS SARIF v2.1.0 (`analyze` lockfile lines + source reachability `codeFlows` + `unused` file/line/col locations & suppressions), CycloneDX 1.5 SBOM with PURLs + VEX analysis (`exploitable` / `code_not_reachable`), SPDX 2.3 JSON, JSON (schemaVersion: 1), and single-scan Markdown PR summaries (--summary-file)",
       "Dedicated dead-code CI gating (`devcompass unused --fail-on-unused`, `--max-unused N`, `--production`, `--ignore-tests`) alongside opt-in `analyze --unused-code` / `checks[\"unused-code\"].enabled`",
-      "Official GitHub Action (AjayBThorat-20/devcompass@v5) runs a single scan to upload SARIF to Code Scanning and post sticky PR summary comments",
+      "Official GitHub Action (AjayBThorat-20/devcompass@v5) runs a single scan with `reachable-only`, SARIF upload to Code Scanning, and sticky PR summary comments",
       "Zero writes to the scanned project directory during analyze — caches live strictly under ~/.devcompass/cache/ (or $DEVCOMPASS_HOME)",
     ],
   },
   {
     id: "visualization",
     icon: FaProjectDiagram,
-    title: "Dead Code, Path Tracing & Visualization",
+    title: "Reachability, Dead Code & Graph Visualization",
     points: [
+      "Vulnerability & function reachability (`devcompass reachability` / `reach`, `devcompass why --reach`) maps `oxc-parser` AST source import & call graphs across entrypoints, workspaces, and bounded `node_modules` hops (`function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, `unknown`) using OSV `ecosystem_specific` + `data/vulnerable-symbols.json`",
       "Complete unused code & dead-symbol analysis (`devcompass unused` / `deadcode`, `analyze --unused-code`) pairs `knip` with `oxc-parser` AST (`knip+oxc` & `oxc-fallback`) across JS, TS, JSX, TSX, ESM, CommonJS, and workspaces — finding unused files, exports, unexported dead functions/classes, TS types/interfaces/enums, duplicate exports, unused deps, unlisted imports, and unresolved relative paths",
       "`devcompass why <package>` traces every installed copy and parent dependency chain across npm, pnpm, yarn, and bun lockfiles",
       "5 interactive layouts: Tree, Force, Radial, Conflict, and Analytics — built around a vendored offline D3 v7 bundle",
@@ -82,7 +83,7 @@ export const featureGroups: FeatureGroup[] = [
     icon: FaRobot,
     title: "MCP Server & Optional AI Insights",
     points: [
-      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 6 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_unused_code`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
+      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 7 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_unused_code`, `devcompass_reachability`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
       "4 optional LLM providers — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
       "Interactive `devcompass ai chat`, one-off `ai ask`, `ai recommend`, and `ai alternatives`",
       "Sends only summarized dependency metadata — never source code, file paths, or credentials",
@@ -100,7 +101,8 @@ export interface ComparisonRow {
 
 export const comparisonRows: ComparisonRow[] = [
   { capability: "Vulnerability scanning", npmAudit: "Yes (GitHub Advisory DB, full tree)", dependabot: "Yes", devcompass: "Yes (OSV across npm/pnpm/yarn/bun + workspaces, npm audit, NVD CVSS)" },
-  { capability: "Pre-install check & MCP server", npmAudit: "No", dependabot: "No", devcompass: "Yes (devcompass check + devcompass mcp)" },
+  { capability: "Vulnerability reachability & VEX", npmAudit: "No", dependabot: "No", devcompass: "Yes (AST call-site graph + function tracing, SARIF codeFlows & VEX)" },
+  { capability: "Pre-install check & MCP server", npmAudit: "No", dependabot: "No", devcompass: "Yes (devcompass check + 7-tool devcompass mcp)" },
   { capability: "Exploit-risk prioritization (KEV / EPSS)", npmAudit: "No", dependabot: "No", devcompass: "Yes (CISA KEV + FIRST EPSS)" },
   { capability: "Supply-chain & install-script checks", npmAudit: "No", dependabot: "No", devcompass: "Yes (lifecycle scripts, typosquat, provenance, size jumps)" },
   { capability: "License compliance & CI policy gates", npmAudit: "Audit levels only", dependabot: "No", devcompass: "Yes (--fail-on, --fail-on-license, --baseline, devcompass.config.json)" },

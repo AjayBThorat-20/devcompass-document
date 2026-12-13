@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs osv-scanner",
   description:
-    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS ecosystems with a fast Go binary; DevCompass adds JS lockfile/workspace reachability, pre-install vetting, MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
+    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS ecosystems with a fast Go binary; DevCompass adds JS AST CVE reachability & VEX, pre-install vetting, 7-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
   path: "/vs-osv-scanner",
 });
 
@@ -50,10 +50,11 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           If you&apos;re in a JavaScript/TypeScript codebase and want more than CVE matching in one
-          tool — pre-install vetting (<code>devcompass check</code>), a stdio MCP server (
+          tool — pre-install vetting (<code>devcompass check</code>), a 7-tool stdio MCP server (
           <code>devcompass mcp</code>), CISA KEV &amp; FIRST EPSS exploit prioritization,
-          reachability tags (<code>direct</code>/<code>devOnly</code>/<code>buildOnly</code>/
-          <code>unused</code>) + <code>devcompass why</code>, install-script / <code>.tgz</code>{" "}
+          AST function-level CVE reachability &amp; VEX (<code>devcompass reachability</code>,
+          <code>analyze --reachable-only</code>, plus <code>direct</code>/<code>devOnly</code>/
+          <code>buildOnly</code>/<code>unused</code> tags) + <code>devcompass why --reach</code>, install-script / <code>.tgz</code>{" "}
           malware / DSSE provenance inspection, complete dead-code scanning (
           <code>devcompass unused</code>), SPDX license gates (<code>--fail-on-license</code>),
           baseline triage, and test-verified auto-fix with rollback (

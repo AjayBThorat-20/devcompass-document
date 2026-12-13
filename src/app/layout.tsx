@@ -28,9 +28,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devcompass.ajaythor
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-const title = "DevCompass Docs | Pre-install, MCP, Dead-Code & Dependency Security CLI";
+const title = "DevCompass Docs | Pre-install, MCP, Reachability & Dependency Security CLI";
 const description =
-  "Documentation for DevCompass — an open-source CLI, zero-dependency stdio MCP server, GitHub Action, and Node.js API for pre-install package vetting (`devcompass check`), complete unused-code analysis (`devcompass unused`), and multi-PM audits across OSV CVEs, CISA KEV & EPSS, `.tgz` malware, Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX/SPDX SBOMs, and verified auto-fix.";
+  "Documentation for DevCompass — an open-source CLI, zero-dependency stdio MCP server (7 tools), GitHub Action, and Node.js API for pre-install package vetting (`devcompass check`), AST CVE reachability (`devcompass reachability`), complete unused-code analysis (`devcompass unused`), and multi-PM audits across OSV CVEs, CISA KEV & EPSS, `.tgz` malware, Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX VEX/SPDX SBOMs, and verified auto-fix.";
 
 export const metadata: Metadata = {
   title,
@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     "dependency health checker",
     "pre-install package security",
     "MCP server dependency security",
+    "vulnerability reachability",
+    "CVE reachability oxc-parser",
+    "CycloneDX VEX",
     "npm audit alternative",
     "pnpm yarn bun security",
     "OSV CISA KEV EPSS",
@@ -107,7 +110,7 @@ export default function RootLayout({
     name: "DevCompass",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cross-platform (Node.js)",
-    softwareVersion: "5.3.0",
+    softwareVersion: "5.4.0",
     description,
     url: siteUrl,
     downloadUrl: "https://www.npmjs.com/package/devcompass",

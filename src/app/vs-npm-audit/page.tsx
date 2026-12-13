@@ -12,7 +12,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs npm audit",
   description:
-    "How DevCompass compares to npm audit: both catch known vulnerabilities, while DevCompass adds pre-install vetting, an MCP server, DSSE provenance & .tgz malware checks, license gates, complete unused-code detection, historical trends, and verified rollback auto-fix.",
+    "How DevCompass compares to npm audit: both catch known vulnerabilities, while DevCompass adds pre-install vetting, a 7-tool MCP server, AST CVE reachability, DSSE provenance & .tgz malware checks, license gates, complete unused-code detection, historical trends, and verified rollback auto-fix.",
   path: "/vs-npm-audit",
 });
 
@@ -59,7 +59,8 @@ export default function Page() {
           that it adds:
         </p>
         <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li><strong className="text-foreground">Pre-install gating &amp; stdio MCP server</strong> — screen candidate packages with <code>devcompass check</code> (blocking 404 slopsquatting, malicious install hooks, or unverified provenance before <code>npm install</code>) or expose 6 tools over <code>devcompass mcp</code>.</li>
+          <li><strong className="text-foreground">Pre-install gating &amp; stdio MCP server</strong> — screen candidate packages with <code>devcompass check</code> (blocking 404 slopsquatting, malicious install hooks, or unverified provenance before <code>npm install</code>) or expose 7 tools over <code>devcompass mcp</code>.</li>
+          <li><strong className="text-foreground">AST vulnerability reachability &amp; path tracing</strong> — prove whether your source code imports and calls vulnerable functions with <code>devcompass reachability</code> (via <code>oxc-parser</code> + OSV/curated symbol maps), gate CI on reachable CVEs (<code>--reachable-only</code>), and trace chains with <code>devcompass why --reach</code>.</li>
           <li><strong className="text-foreground">Supply-chain, provenance &amp; source malware inspection</strong> — catches suspicious lifecycle hooks and in-memory <code>.tgz</code> JS helpers, unpinned <code>http://</code>/<code>git://</code> deps, download-verified typosquats/slopsquats, cryptographic Sigstore DSSE provenance mismatches &amp; downgrades, maintainer transfers, and size jumps.</li>
           <li><strong className="text-foreground">License gates, baselines &amp; SARIF/SBOM</strong> — enforce SPDX license rules (<code>--fail-on-license</code>, <code>--fail-on-unknown-license</code>, <code>--fail-on-invalid-license</code>), baseline existing issues (<code>--baseline</code>), and export SARIF v2.1.0, CycloneDX 1.5 (+ VEX), or SPDX 2.3.</li>
           <li><strong className="text-foreground">Complete dead-code detection &amp; path tracing</strong> — scans unused files, exports, unexported functions, TS types, and packages (<code>devcompass unused</code> via <code>knip</code> + <code>oxc-parser</code> AST) and traces transitive chains with <code>devcompass why &lt;pkg&gt;</code>.</li>

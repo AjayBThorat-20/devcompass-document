@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, containers, and IaC; DevCompass is a free open-source npm/pnpm/yarn/bun CLI, MCP server & Action with pre-install gating, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, containers, and IaC; DevCompass is a free open-source npm/pnpm/yarn/bun CLI, 7-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
   path: "/vs-snyk",
 });
 
@@ -49,8 +49,9 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           If you want a free, zero-account tool for JavaScript/TypeScript repositories that gives you
-          pre-install screening (<code>devcompass check</code>), a stdio MCP server (
-          <code>devcompass mcp</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
+          pre-install screening (<code>devcompass check</code>), a 7-tool stdio MCP server (
+          <code>devcompass mcp</code>), AST CVE reachability &amp; CycloneDX VEX (
+          <code>devcompass reachability</code>, <code>--reachable-only</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
           &amp; Sigstore DSSE provenance inspection, customizable SPDX license policy gates (
           <code>--fail-on-license</code> and <code>devcompass.config.json</code>), baseline triage,
           SARIF/CycloneDX/SPDX exports, complete dead-code &amp; unused-dependency checks (

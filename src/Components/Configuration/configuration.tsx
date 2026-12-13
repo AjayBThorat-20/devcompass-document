@@ -21,9 +21,9 @@ export default function Configuration() {
       <section id="project-config" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Project Config (devcompass.config.json)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Save project-level CI defaults, strict license policy flags, per-check toggles
-          (like opt-in <code>checks[&quot;unused-code&quot;]</code> or <code>ecosystem</code>), and
-          documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
+          Save project-level CI defaults, strict license policy &amp; reachability flags (<code>reachableOnly</code>),
+          per-check toggles (like opt-in <code>checks[&quot;unused-code&quot;]</code> or <code>ecosystem</code>),
+          and documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
           ISO <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}
           <code>devcompass baseline save</code> (<code>.devcompass-baseline.json</code>) to gate
           only on newly introduced findings.

@@ -4,12 +4,20 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.4.0",
+    changes: [
+      "Vulnerability & function-level reachability analysis (`devcompass reachability` / alias `reach`, `src/features/reachability/`): builds an inter-procedural AST import and call-graph using `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` and OSV `ecosystem_specific.imports`/`functions`, and classifies CVEs as `reachable`, `imported-not-called`, `unreachable`, `dynamically-uncertain`, or `unmapped` across workspaces",
+      "Reachability-aware CLI, policy gate, SBOM/SARIF & MCP integration: added `--reachable-only` / `--no-reachability` on `analyze`, `--reach` on `why`, `policy.reachableOnly` in `devcompass.config.json` & `schema/config-v1.json`, `reachable-only` in `action.yml`, SARIF `codeFlows` caller traces, CycloneDX 1.5 VEX (`exploitable` / `code_not_reachable`), 7th MCP tool `devcompass_reachability`, and `analyzeReachability` + `buildSourceImportGraph` API exports",
+      "Verification: passed 440 unit tests across 21 suites (91.31% line coverage), 22 aggressive contract checks, and 238 JS / 10 JSON lint checks",
+    ],
+  },
   {
     version: "5.3.0",
     changes: [
@@ -79,7 +87,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

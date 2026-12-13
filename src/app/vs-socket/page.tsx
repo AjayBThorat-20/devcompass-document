@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Socket",
   description:
-    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, MCP server, and Action combining in-memory .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
+    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 7-tool MCP server, and Action combining AST CVE reachability, in-memory .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
   path: "/vs-socket",
 });
 
@@ -57,7 +57,8 @@ export default function Page() {
           (<code>devcompass mcp</code>), pre-install gate (<code>devcompass check</code>), and
           GitHub Action that run completely locally or in CI with known CVEs (OSV + CISA KEV + EPSS),
           <code>.tgz</code> &amp; install-hook malware checks, cryptographic DSSE provenance
-          verification, SPDX license policies, complete dead-code intelligence (
+          verification, AST vulnerability reachability (<code>devcompass reachability</code> &amp;
+          CycloneDX VEX), SPDX license policies, complete dead-code intelligence (
           <code>devcompass unused</code>), SARIF/CycloneDX/SPDX export, interactive D3 graphs, and
           test-verified auto-fix in one tool. Pairing Socket with DevCompass gives managed cloud
           monitoring plus local pre-install, MCP, compliance, and remediation workflows.

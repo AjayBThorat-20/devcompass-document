@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs knip",
   description:
-    "How DevCompass v5.3.0 works alongside knip: `devcompass unused` embeds knip + `oxc-parser` AST dead-function scanning in one CLI alongside CVE, provenance, and license security.",
+    "How DevCompass works alongside knip: `devcompass unused` embeds knip + `oxc-parser` AST dead-function scanning (alongside `devcompass reachability` AST call-graph analysis), CVE, provenance, and license security.",
   path: "/vs-knip",
 });
 
@@ -47,7 +47,7 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Use <code>devcompass unused</code> (or <code>devcompass analyze --unused-code</code>) when you want{" "}
-          <strong>both</strong> cross-module dead files/exports/types (via embedded knip), unexported private function detection (via <code>oxc-parser</code>), and pre-install/CVE/provenance/license security in one CLI, MCP server, or SARIF CI gate. See{" "}
+          <strong>both</strong> cross-module dead files/exports/types (via embedded knip), unexported private function detection (via <code>oxc-parser</code>), AST CVE call-graph reachability (<code>devcompass reachability</code>), and pre-install/CVE/provenance/license security in one CLI, MCP server, or SARIF CI gate. See{" "}
           <Link href="/features#limitations" className="link-underline font-semibold text-primary">Limitations</Link>.
         </p>
         <p className="mt-4 text-muted-foreground">
