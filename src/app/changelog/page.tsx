@@ -4,12 +4,21 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.1.0",
+    changes: [
+      "Pre-install package protection (`devcompass check <packages...>` / alias `preinstall`): screens candidate npm packages before installation for 404 slopsquatting hints, malicious install scripts, unpinned `http://`/`git://` URLs, OSV CVEs + CISA KEV/EPSS, download-verified typosquats, maintainer transfers, tarball size spikes, missing npm provenance, and `devcompass.config.json` license rules — gating `--install` across `npm`, `pnpm`, `yarn`, and `bun`",
+      "Zero-dependency stdio MCP server (`devcompass mcp` & `--print-config`): implements JSON-RPC 2.0 (`2025-03-26` & `2024-11-05`) exposing 5 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources (`analysis-result-v1`, `config-v1`) with strict stdout framing",
+      "Programmatic API & TypeScript declarations (`src/index.js`, `types/index.d.ts`): exported `checkPackage`, `checkPackages`, and `createMcpServer` alongside strict pre-install & MCP types",
+      "Verification suite expanded to 425 unit tests across 18 suites (91.86% line coverage) plus 22 aggressive checks",
+    ],
+  },
   {
     version: "5.0.2",
     changes: [
@@ -53,7 +62,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

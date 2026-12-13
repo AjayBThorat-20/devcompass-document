@@ -44,6 +44,47 @@ export const commandGroups: CommandGroup[] = [
     gifAlt: "devcompass analyze finding real CVEs in a sample project",
   },
   {
+    id: "check",
+    category: "Core Analysis",
+    name: "check",
+    title: "Pre-install Package Protection",
+    description:
+      "Inspect candidate npm package specs BEFORE installing (alias: `preinstall`) — detecting 404 slopsquatting, malicious install hooks, OSV CVEs + KEV/EPSS, typosquats, provenance, maintainer transfers, and license policy violations.",
+    examples: [
+      "devcompass check express lodash",
+      "devcompass check @scope/pkg@^2.0.0 --strict",
+      "devcompass check express --install --dry-run",
+      "devcompass check express --install --save-dev",
+      "devcompass check my-pkg --fail-on high --fail-on-license GPL-3.0 --fail-on-unknown-license",
+      "devcompass preinstall suspicious-pkg --json",
+    ],
+    notes: [
+      "Blocks missing 404 packages (package-not-found slopsquatting), malicious preinstall/install/postinstall/prepare hooks, http:// / git:// URLs, KEV/critical/high CVEs, verified typosquats, and blocked licenses BEFORE package managers execute scripts",
+      "Non-blocking metadata signals (benign install scripts, deprecation, size jumps, maintainer transfers, newly published without provenance) emit warnings unless --strict is passed",
+      "Exit codes: 0 allow/warn, 1 blocked (or warning under --strict), 2 incomplete lookup with --fail-on-incomplete, 3 invalid spec/flags",
+      "With --install, executes npm, pnpm, yarn, or bun only when exitCode is 0",
+    ],
+  },
+  {
+    id: "mcp",
+    category: "AI",
+    name: "mcp",
+    title: "MCP Server for AI Coding Agents",
+    description:
+      "Run a zero-dependency Model Context Protocol (MCP) JSON-RPC 2.0 stdio server exposing pre-install checks, audits, path tracing, fix plans, config inspection, and JSON schemas.",
+    examples: [
+      "devcompass mcp --print-config",
+      "devcompass mcp",
+      "npx -y devcompass mcp",
+    ],
+    notes: [
+      "Exposes 5 tools: devcompass_check_package, devcompass_analyze, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
+      "Exposes 2 read-only resources: devcompass://schema/analysis-result-v1 and devcompass://schema/config-v1",
+      "Supports MCP protocol versions 2025-03-26 and 2024-11-05 over newline-delimited or Content-Length stdio framing with stdout isolated exclusively for JSON-RPC frames",
+      "--print-config outputs ready-to-paste `mcpServers` JSON for Claude Code, Cursor, VS Code Copilot, and Codex",
+    ],
+  },
+  {
     id: "why",
     category: "Core Analysis",
     name: "why",

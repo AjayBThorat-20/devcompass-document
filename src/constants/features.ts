@@ -19,9 +19,10 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: "security",
     icon: FaShieldAlt,
-    title: "Security, Supply-Chain & Exploit Detection",
+    title: "Security, Pre-install & Supply-Chain",
     points: [
       "Whole-tree vulnerability scanning via OSV across package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock, and monorepo workspaces — plus npm audit HIGH/CRITICAL checks",
+      "Pre-install screening (`devcompass check <pkg> [--install]`) blocks 404 slopsquatting, malicious install scripts, KEV/critical/high CVEs, typosquats, http:// / git:// URLs, and license violations before `npm install` runs",
       "CISA KEV and FIRST EPSS enrichment prioritizes actively exploited CVEs above theoretical severity",
       "Optional NIST NVD API enrichment resolves CVSS severity scores across aliased CVE/GHSA advisories",
       "Static supply-chain inspection (`security-local` works offline; `security` adds registry signals) flags malicious install hooks (preinstall/install/postinstall/prepare), unpinned http:// or git:// sources, download-verified typosquatting, maintainer handoffs, tarball size spikes, and missing npm provenance",
@@ -77,9 +78,10 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: "ai",
     icon: FaRobot,
-    title: "Optional AI-Powered Insights",
+    title: "MCP Server & Optional AI Insights",
     points: [
-      "4 providers supported — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
+      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 5 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
+      "4 optional LLM providers — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
       "Interactive `devcompass ai chat`, one-off `ai ask`, `ai recommend`, and `ai alternatives`",
       "Sends only summarized dependency metadata — never source code, file paths, or credentials",
       "Free local option via Ollama keeps AI analysis 100% offline on your machine",
@@ -96,6 +98,7 @@ export interface ComparisonRow {
 
 export const comparisonRows: ComparisonRow[] = [
   { capability: "Vulnerability scanning", npmAudit: "Yes (GitHub Advisory DB, full tree)", dependabot: "Yes", devcompass: "Yes (OSV across npm/pnpm/yarn/bun + workspaces, npm audit, NVD CVSS)" },
+  { capability: "Pre-install check & MCP server", npmAudit: "No", dependabot: "No", devcompass: "Yes (devcompass check + devcompass mcp)" },
   { capability: "Exploit-risk prioritization (KEV / EPSS)", npmAudit: "No", dependabot: "No", devcompass: "Yes (CISA KEV + FIRST EPSS)" },
   { capability: "Supply-chain & install-script checks", npmAudit: "No", dependabot: "No", devcompass: "Yes (lifecycle scripts, typosquat, provenance, size jumps)" },
   { capability: "License compliance & CI policy gates", npmAudit: "Audit levels only", dependabot: "No", devcompass: "Yes (--fail-on, --fail-on-license, --baseline, devcompass.config.json)" },

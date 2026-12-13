@@ -5,11 +5,13 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v5.0.0 documentation constants alignment", () => {
-  it("documents all 15 DevCompass v5 CLI commands including why and baseline", () => {
+describe("v5.1.0 documentation constants alignment", () => {
+  it("documents all 17 DevCompass v5.1 CLI commands including check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
       "analyze",
+      "check",
+      "mcp",
       "why",
       "baseline",
       "cve",
@@ -27,7 +29,7 @@ describe("v5.0.0 documentation constants alignment", () => {
     ]) {
       expect(names).toContain(expected);
     }
-    expect(names).toHaveLength(15);
+    expect(names).toHaveLength(17);
   });
 
   it("documents 6 feature groups including policy gates, SARIF/SBOM exports, and multi-PM support", () => {
@@ -69,20 +71,26 @@ describe("v5.0.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.0.2", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.1.0", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.0.2");
+    expect(llms).toContain("v5.1.0");
+    expect(llms).toContain("`check`");
+    expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("419");
+    expect(llms).toContain("425");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
     const analyzeCmd = commandGroups.find((c) => c.name === "analyze");
+    const checkCmd = commandGroups.find((c) => c.name === "check");
+    const mcpCmd = commandGroups.find((c) => c.name === "mcp");
     const fixCmd = commandGroups.find((c) => c.name === "fix");
     expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-unknown-license");
     expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-invalid-license");
     expect(analyzeCmd?.examples.join("\n")).toContain("--summary-file");
+    expect(checkCmd?.examples.join("\n")).toContain("--install");
+    expect(mcpCmd?.examples.join("\n")).toContain("--print-config");
     expect(fixCmd?.examples.join("\n")).toContain("--allow-external-ai");
 
     const parsedSample = JSON.parse(sampleProjectConfigLines.join("\n"));

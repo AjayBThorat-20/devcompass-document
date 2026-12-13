@@ -47,6 +47,15 @@ export const faqItems: FaqItem[] = [
     links: [{ label: "CI Guide", href: "/ci-guide" }],
   },
   {
+    question: "How does DevCompass screen packages before install or inside AI agents (MCP)?",
+    answer:
+      "Run `devcompass check <packages...>` (or `devcompass check <pkg> --install`) to inspect registry metadata, 404 slopsquatting hints, lifecycle install scripts, OSV + KEV/EPSS advisories, typosquats, and license policies before any package manager installs or executes scripts. AI coding agents (Claude Code, Cursor, Copilot, Codex) can invoke the same engine directly through the zero-dependency stdio MCP server (`devcompass mcp`; generate setup JSON with `devcompass mcp --print-config`).",
+    links: [
+      { label: "check Command", href: "/cli-reference#check" },
+      { label: "mcp Command", href: "/cli-reference#mcp" },
+    ],
+  },
+  {
     question: "What are DevCompass's current limitations?",
     answer:
       "Binary `bun.lockb` and legacy npm `lockfileVersion: 1` files cannot be expanded into full trees and fall back to direct dependencies (marking the scan `incomplete`). Unused-dependency (`knip` + JS scan), typosquat, and lifecycle-script checks are heuristics — verify before removing packages. Network access is needed for OSV/NVD/KEV/EPSS/registry lookups (use `--offline` for local-only license & unused checks), and opt-in `--ecosystem` checks use GitHub's API (60 req/hr without `GITHUB_TOKEN`).",
