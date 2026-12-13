@@ -13,11 +13,17 @@ const toc = [
 export const metadata = pageMetadata({
   title: "How It Works",
   description:
-    "How DevCompass checks multi-PM lockfiles across OSV, CISA KEV, FIRST EPSS, supply-chain hooks, licenses, and knip; the asymptotic v5.0.0 health score; fix risk levels; and privacy guarantees.",
+    "How DevCompass screens packages pre-install, serves MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
   path: "/how-it-works",
 });
 
 const checks = [
+  {
+    name: "Pre-Install Protection & MCP Server",
+    source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + .tgz source) · devcompass mcp",
+    detail:
+      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 6 stdio JSON-RPC 2.0 tools.",
+  },
   {
     name: "Vulnerabilities & Exploit Risk",
     source: "Whole-tree OSV + CISA KEV + FIRST EPSS + npm audit (npm) + NVD (optional)",
@@ -25,22 +31,22 @@ const checks = [
       "Parses package-lock.json (v2/v3 + workspaces), pnpm-lock.yaml, yarn.lock, or text bun.lock locally and batch-queries every installed version against OSV. Runs `npm audit` on npm projects (HIGH/CRITICAL), enriches CVEs with CISA KEV active-exploitation status and FIRST EPSS scores, and optionally fetches NIST NVD CVSS vectors.",
   },
   {
-    name: "Supply-Chain & Lifecycle Scripts",
-    source: "Local lockfiles + source scan + npm registry telemetry",
+    name: "Supply-Chain, Provenance & Source Malware",
+    source: "Offline security-local + .tgz source-scanner.js + provenance.verifier.js + slopsquatting.detector.js",
     detail:
-      "Inspects install hooks (preinstall/install/postinstall/prepare) for shell pipes, eval/network calls, and credential reads; flags http:// or git:// dependency URLs, download-verified typosquatting look-alikes, missing npm dist.attestations provenance, recent publisher transfers, and unpacked tarball size jumps.",
+      "Inspects install hooks (`preinstall`/`install`/`postinstall`/`prepare`) and referenced JS files offline for shell pipes, credential exfiltration, C2 webhooks, and obfuscated eval; cryptographically verifies Sigstore DSSE/Fulcio/Rekor provenance bundles, SHA-512 tarball digests, attested repository URLs, and provenance downgrades; and flags download-verified typosquats, AI slopsquatting/confusion, maintainer transfers, and tarball size jumps.",
   },
   {
     name: "License Compliance",
-    source: "Local node_modules metadata + npm registry SPDX metadata",
+    source: "Local lockfiles/node_modules + npm registry SPDX metadata",
     detail:
       "Uses a recursive SPDX AST parser (`AND`, `OR`, `WITH`, and parentheses) across installed dependencies against restricted/copyleft license sets and enforces strict gates via `--fail-on-license`, `--fail-on-unknown-license`, and `--fail-on-invalid-license`.",
   },
   {
-    name: "Unused Dependencies",
-    source: "Local — knip library + pure-JS fallback scan",
+    name: "Complete Unused Code & Dependencies",
+    source: "Local — knip + oxc-parser AST (`knip+oxc` & zero-subprocess `oxc-fallback`)",
     detail:
-      "Heuristic static-import and config-file analysis. Dynamic imports, CLI-only tools, and framework plugins can produce false positives — never uninstalled automatically without explicit `--remove-unused`.",
+      "Runs via `devcompass unused` (`deadcode`) or opt-in `analyze --unused-code` across JS, TS, JSX, TSX, ESM, CJS, and workspaces to report unused files, exports, unexported dead functions/classes, TypeScript types/interfaces/enums, duplicate exports, unused dependencies, unlisted imports, and unresolved paths — mapping symbols to file/line/col SARIF locations without auto-uninstalling unless `--remove-unused` is passed.",
   },
   {
     name: "Outdated Packages",
@@ -79,7 +85,7 @@ export default function Page() {
     <DocsShell
       path="/how-it-works"
       title="How It Works"
-      description="How DevCompass collects multi-ecosystem signals, computes its v5.0.0 asymptotic health score, classifies auto-fixes, and protects your source privacy."
+      description="How DevCompass collects multi-ecosystem signals, computes its v5.x asymptotic health score, classifies auto-fixes, and protects your source privacy."
       toc={toc}
     >
       <section id="checks" className="scroll-mt-20">
@@ -98,7 +104,7 @@ export default function Page() {
       </section>
 
       <section id="health-score" className="scroll-mt-20">
-        <h2 className="text-xl font-bold text-foreground md:text-2xl">Health Score Formula (v5.0.0)</h2>
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">Health Score Formula (v5.x)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Traced from <code>core/services/health-calculator.js</code>: scores start at{" "}
           <code>10.0</code> using an asymptotic category-cap model so large projects with many

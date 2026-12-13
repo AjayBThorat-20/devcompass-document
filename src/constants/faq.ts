@@ -8,22 +8,22 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is DevCompass?",
     answer:
-      "DevCompass is a free, open-source (MIT) CLI, GitHub Action, and Node.js API for auditing npm, pnpm, yarn, and bun project dependencies (including monorepo workspaces). It combines whole-tree OSV CVEs, CISA KEV & FIRST EPSS exploit prioritization, install-script & registry supply-chain inspection, license compliance, unused-dependency detection, SARIF/CycloneDX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
+      "DevCompass is a free, open-source (MIT) CLI, stdio MCP server (`devcompass mcp`), GitHub Action, and Node.js API for npm, pnpm, yarn, and bun projects (including monorepo workspaces). It screens candidate packages pre-install (`devcompass check`), scans dead code & dead symbols (`devcompass unused`), and audits dependency trees for OSV CVEs, CISA KEV & FIRST EPSS exploit risk, in-memory `.tgz` malware, cryptographic Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
   },
   {
     question: "Does DevCompass support pnpm, yarn, bun, and monorepos?",
     answer:
-      "Yes. v5.0.0 natively parses `package-lock.json` (v2/v3), `pnpm-lock.yaml` (v5–v9), `yarn.lock` (Classic v1 & Berry), and text `bun.lock` JSONC — plus npm/yarn `workspaces` and `pnpm-workspace.yaml` — without requiring package-manager CLIs on PATH during scanning. Automated `fix`, `fix undo`, and `backup` also execute natively through `npm`, `pnpm`, `yarn`, or `bun`. Binary `bun.lockb` and npm v1 lockfiles report an incomplete graph and fall back cleanly to direct dependencies.",
+      "Yes. DevCompass natively parses `package-lock.json` (v2/v3), `pnpm-lock.yaml` (v5–v9), `yarn.lock` (Classic v1 & Berry), and text `bun.lock` JSONC — plus npm/yarn `workspaces` and `pnpm-workspace.yaml` — without requiring package-manager CLIs on PATH during scanning (`analyze`, `unused`, `why`, `graph`). Pre-install `check --install`, `fix`, `fix undo`, and `backup` also execute natively through `npm`, `pnpm`, `yarn`, or `bun`. Binary `bun.lockb` and npm v1 lockfiles report an incomplete graph and fall back cleanly to direct dependencies.",
   },
   {
     question: "What's a good alternative or complement to `npm audit` and Dependabot?",
     answer:
-      "DevCompass complements `npm audit` and Dependabot: it queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts and npm provenance, checks SPDX license policies (`--fail-on-license`), exports SARIF / CycloneDX 1.5 / SPDX 2.3, supports `.devcompass-baseline.json` differential triage, traces dependency paths (`devcompass why`), and runs test-verified auto-fix with rollback (`devcompass fix --verify`).",
+      "DevCompass complements `npm audit` and Dependabot: it vets packages pre-install (`devcompass check`), exposes 6 MCP tools to AI agents (`devcompass mcp`), queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts, `.tgz` JS source, and Sigstore DSSE provenance, enforces SPDX license policies (`--fail-on-license`), scans complete unused code (`devcompass unused`), exports SARIF / CycloneDX 1.5 / SPDX 2.3, supports `.devcompass-baseline.json` baselines, traces paths (`devcompass why`), and runs test-verified auto-fix with rollback.",
   },
   {
     question: "Is DevCompass free?",
     answer:
-      "Yes — 100% free and MIT-licensed. Vulnerability scanning (OSV, CISA KEV, FIRST EPSS), license/outdated/unused checks, SARIF/SBOM exports, graphs, history, and auto-fix all run with zero account or subscription. Optional NVD rate-limit boost uses a free NVD key, and optional AI features stay free with local Ollama or use your own OpenAI/Anthropic/Google key.",
+      "Yes — 100% free and MIT-licensed. Pre-install vetting, the stdio MCP server, OSV/KEV/EPSS CVE scanning, license/outdated/unused-code checks, SARIF/SBOM exports, graphs, history, and auto-fix all run with zero account or subscription. Optional NVD rate-limit boost uses a free NVD key, and optional AI features stay free with local Ollama or use your own OpenAI/Anthropic/Google key.",
   },
   {
     question: "What vulnerability and supply-chain data sources does DevCompass use?",
@@ -43,7 +43,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How do CI policy gates, baselines, and `devcompass.config.json` work?",
     answer:
-      "Gate CI deterministically with `--fail-on <critical|high|medium|low|kev>`, `--fail-on-license <SPDX-ids>`, `--only-direct`, `--baseline` (reads `.devcompass-baseline.json` created by `devcompass baseline save`), and `--fail-on-incomplete` (exit code 2). Or save rules in `devcompass.config.json`, including per-check toggles and expiring `ignore` entries with a required `reason`. For GitHub Actions, `uses: AjayBThorat-20/devcompass@v5` runs scans, uploads SARIF to GitHub Code Scanning, and can post sticky PR summary comments.",
+      "Gate CI deterministically with `--fail-on <critical|high|medium|low|kev>`, `--fail-on-license <SPDX-ids>`, `--fail-on-unknown-license`, `--fail-on-invalid-license`, `--only-direct`, `--baseline` (reads `.devcompass-baseline.json` created by `devcompass baseline save`), and `--fail-on-incomplete` (exit code 2). Or save rules in `devcompass.config.json` (`failOn`, `policy`, per-check toggles like `checks[\"unused-code\"]`, and expiring `ignore` entries with a required `reason`). Pair with `devcompass unused --fail-on-unused --format sarif` for dead-code CI gates, or use `uses: AjayBThorat-20/devcompass@v5` in GitHub Actions for single-scan SARIF upload and sticky PR summary comments.",
     links: [{ label: "CI Guide", href: "/ci-guide" }],
   },
   {

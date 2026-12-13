@@ -38,8 +38,8 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Run enabled collectors concurrently",
     meta: "features/analyze/collectors/index.js — Promise.allSettled",
     description:
-      "Dispatches collectors through one registry returning normalized CollectorResult status objects, obeying --offline (`security-local`, `license`, `unused`) and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem & Predictive remain opt-in (--ecosystem).",
-    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Ecosystem*", "Predictive*"],
+      "Dispatches 10 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, and opt-in `unused-code`, plus offline lockfile license gates) and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem/Predictive (--ecosystem) and Unused Code (--unused-code) remain opt-in.",
+    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Unused Code**", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,

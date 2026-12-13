@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "Features",
   description:
-    "Vulnerability, license, unused and outdated checks for npm projects, and how each one actually works — including current limitations.",
+    "Pre-install package screening, stdio MCP server, OSV/KEV/EPSS CVE scanning, DSSE provenance & source malware detection, SPDX license gates, complete unused-code analysis (knip + oxc-parser AST), SARIF/SBOM exports, and verified auto-fix across npm, pnpm, yarn, and bun.",
   path: "/features",
 });
 

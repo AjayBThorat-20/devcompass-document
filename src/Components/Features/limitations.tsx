@@ -5,8 +5,8 @@ import { FaExclamationTriangle } from "react-icons/fa";
 const limitations = [
   "Whole-tree lockfile parsing covers npm (package-lock.json v2/v3 + workspaces), pnpm (pnpm-lock.yaml v5–v9 + pnpm-workspace.yaml), yarn (Classic v1 & Berry), and text bun.lock. Binary bun.lockb and npm lockfileVersion 1 fall back to direct dependencies and mark the scan incomplete.",
   "`npm audit` (filtered to HIGH and CRITICAL) runs on npm projects; non-npm managers rely on whole-tree OSV, KEV, EPSS, NVD, and supply-chain checks.",
-  "Unused-dependency (`knip` + JS fallback), typosquat, and lifecycle-script checks are heuristics — confirm nothing loads a package dynamically before removing it.",
-  "Vulnerability and metadata lookups require network access (OSV, NVD, CISA KEV, FIRST EPSS, npm registry). Use `--offline` for local-only license and unused checks; `--no-cache` bypasses `~/.devcompass/cache`.",
+  "Unused-code (`devcompass unused` via `knip` + `oxc-parser` AST or `--no-knip` fallback), typosquat/slopsquat, and lifecycle-script checks are heuristics — confirm nothing loads a file or package dynamically before removing it.",
+  "Vulnerability, provenance, and metadata lookups require network access (OSV, NVD, CISA KEV, FIRST EPSS, npm registry, `.tgz` tarball fetch). Use `--offline` for local-only `security-local`, lockfile `--fail-on-license`, `unused`, and opt-in `unused-code` checks; `--no-cache` bypasses `~/.devcompass/cache`.",
   "Opt-in `--ecosystem` / predictive checks query GitHub's API and are capped at 60 requests/hour without `GITHUB_TOKEN` — set it via environment variable or `devcompass config`. Stored keys on disk are locally obfuscated, so prefer CI env vars.",
 ];
 

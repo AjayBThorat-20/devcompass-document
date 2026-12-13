@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, containers, and IaC; DevCompass is a free, open-source npm/pnpm/yarn/bun CLI & Action with KEV/EPSS, configurable license gates, SBOM/SARIF, and test-verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, containers, and IaC; DevCompass is a free open-source npm/pnpm/yarn/bun CLI, MCP server & Action with pre-install gating, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
   path: "/vs-snyk",
 });
 
@@ -48,12 +48,15 @@ export default function Page() {
       <section id="when-devcompass" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          If you want a free, zero-account tool for JavaScript/TypeScript repositories that still
-          gives you CISA KEV + EPSS prioritization, customizable SPDX license policy gates (
+          If you want a free, zero-account tool for JavaScript/TypeScript repositories that gives you
+          pre-install screening (<code>devcompass check</code>), a stdio MCP server (
+          <code>devcompass mcp</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
+          &amp; Sigstore DSSE provenance inspection, customizable SPDX license policy gates (
           <code>--fail-on-license</code> and <code>devcompass.config.json</code>), baseline triage,
-          SARIF/CycloneDX/SPDX exports, unused-dependency checks, historical health trends, and{" "}
-          <code>devcompass fix --overrides --verify</code> rollback — DevCompass covers all of it
-          without subscriptions or sending code off-machine.
+          SARIF/CycloneDX/SPDX exports, complete dead-code &amp; unused-dependency checks (
+          <code>devcompass unused</code> via <code>knip</code> + <code>oxc-parser</code>),
+          historical health trends, and <code>devcompass fix --overrides --verify</code> rollback
+          — DevCompass covers all of it without subscriptions or sending code off-machine.
         </p>
         <p className="mt-4 text-muted-foreground">
           See the full{" "}

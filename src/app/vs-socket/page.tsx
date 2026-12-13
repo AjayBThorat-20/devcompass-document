@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Socket",
   description:
-    "How DevCompass compares to Socket: Socket provides deep AST/runtime behavioral threat scoring across ecosystems; DevCompass combines lightweight install-script & provenance checks with OSV/KEV/EPSS CVEs, licenses, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, MCP server, and Action combining in-memory .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
   path: "/vs-socket",
 });
 
@@ -20,19 +20,23 @@ export default function Page() {
     <DocsShell
       path="/vs-socket"
       title="DevCompass vs Socket"
-      description="Deep commercial behavioral threat intelligence vs. a free local CLI combining CVEs, supply-chain checks, licenses, and auto-fix."
+      description="Hosted commercial threat-research platform vs. a free local CLI, MCP server, and Action for JS/TS dependencies."
       toc={toc}
     >
       <section id="overview" className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">
           <p className="text-foreground leading-relaxed">
             <a href="https://socket.dev" className="link-underline text-primary" target="_blank" rel="noopener noreferrer">Socket</a>{" "}
-            specializes in deep AST &amp; behavioral supply-chain threat intelligence. DevCompass v5
-            includes lightweight static supply-chain checks (inspecting{" "}
-            <code>preinstall</code>/<code>install</code>/<code>postinstall</code>/<code>prepare</code>{" "}
-            hooks, unpinned <code>http://</code> or <code>git://</code> sources, download-verified
-            typosquats, npm provenance attestations, maintainer transfers, and tarball size spikes)
-            alongside whole-tree OSV/KEV/EPSS CVEs, licenses, unused checks, and auto-fix.
+            specializes in hosted behavioral supply-chain intelligence and human-curated malware
+            alerts across languages. DevCompass adds local &amp; pre-install supply-chain inspection
+            — including <code>preinstall</code>/<code>install</code>/<code>postinstall</code>/
+            <code>prepare</code> hooks, in-memory POSIX <code>.tgz</code> + JS helper source
+            inspection (<code>source-scanner.js</code> &amp; <code>check --inspect-source</code>),
+            cryptographic Sigstore DSSE/Fulcio/Rekor provenance &amp; downgrade verification,
+            AI slopsquatting / dependency-confusion detection, unpinned{" "}
+            <code>http://</code>/<code>git://</code> sources, download-verified typosquats, and
+            tarball size spikes — alongside whole-tree OSV/KEV/EPSS CVEs, licenses, dead code,
+            and test-verified auto-fix.
           </p>
         </div>
       </section>
@@ -40,21 +44,23 @@ export default function Page() {
       <section id="what-it-does-better" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What Socket does better</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li><strong className="text-foreground">Deep AST &amp; capability analysis across all package files</strong> — detects obfuscated payloads, dynamic network/filesystem/shell APIs across transitive package source trees before advisories exist.</li>
-          <li><strong className="text-foreground">Hosted PR diff &amp; maintainer alerting</strong> — continuous monitoring and inline PR review annotations hosted across multiple ecosystems (Python, Go, Rust, npm, etc.).</li>
-          <li><strong className="text-foreground">Dedicated threat research &amp; malware response team</strong> — actively curates zero-day registry malware campaigns in real time.</li>
+          <li><strong className="text-foreground">Broad capability scoring across full transitive source trees &amp; non-JS ecosystems</strong> — scores capabilities across PyPI, Go, Rust, Ruby, and npm via continuous cloud analysis without pulling archives locally.</li>
+          <li><strong className="text-foreground">Hosted PR diff &amp; org-wide dashboards</strong> — managed GitHub App alerts, policy workflows, and historical telemetry across repositories.</li>
+          <li><strong className="text-foreground">Dedicated threat research &amp; malware response team</strong> — actively curates zero-day registry campaigns and publishes advisories in real time.</li>
         </ul>
       </section>
 
       <section id="when-devcompass" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          DevCompass is a great fit when you want a zero-account, MIT-licensed CLI and GitHub Action
-          you run anywhere (locally or in CI) that covers known CVEs (with CISA KEV + EPSS ranking),
-          suspicious install-hook/provenance flags, SPDX license policies, unused dependencies,
-          SARIF/CycloneDX/SPDX export, interactive D3 graphs, and test-verified auto-fix in one
-          place. Pairing Socket with DevCompass gives both deep AST behavioral telemetry and local
-          remediation + compliance checks.
+          DevCompass is a strong fit when you want a zero-account, MIT-licensed CLI, stdio MCP server
+          (<code>devcompass mcp</code>), pre-install gate (<code>devcompass check</code>), and
+          GitHub Action that run completely locally or in CI with known CVEs (OSV + CISA KEV + EPSS),
+          <code>.tgz</code> &amp; install-hook malware checks, cryptographic DSSE provenance
+          verification, SPDX license policies, complete dead-code intelligence (
+          <code>devcompass unused</code>), SARIF/CycloneDX/SPDX export, interactive D3 graphs, and
+          test-verified auto-fix in one tool. Pairing Socket with DevCompass gives managed cloud
+          monitoring plus local pre-install, MCP, compliance, and remediation workflows.
         </p>
         <p className="mt-4 text-muted-foreground">
           See the full{" "}

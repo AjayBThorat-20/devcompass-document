@@ -28,9 +28,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devcompass.ajaythor
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-const title = "DevCompass Docs | Dependency Security, SBOM & Auto-Fix CLI";
+const title = "DevCompass Docs | Pre-install, MCP, Dead-Code & Dependency Security CLI";
 const description =
-  "Documentation for DevCompass — an open-source CLI, GitHub Action, and Node.js API for auditing npm, pnpm, yarn, and bun dependencies across OSV CVEs, CISA KEV & EPSS, supply-chain risks, licenses, unused packages, SARIF/CycloneDX/SPDX exports, and verified auto-fix.";
+  "Documentation for DevCompass — an open-source CLI, zero-dependency stdio MCP server, GitHub Action, and Node.js API for pre-install package vetting (`devcompass check`), complete unused-code analysis (`devcompass unused`), and multi-PM audits across OSV CVEs, CISA KEV & EPSS, `.tgz` malware, Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX/SPDX SBOMs, and verified auto-fix.";
 
 export const metadata: Metadata = {
   title,
@@ -38,13 +38,19 @@ export const metadata: Metadata = {
   keywords: [
     "DevCompass",
     "dependency health checker",
+    "pre-install package security",
+    "MCP server dependency security",
     "npm audit alternative",
     "pnpm yarn bun security",
     "OSV CISA KEV EPSS",
+    "Sigstore DSSE provenance",
+    "slopsquatting detection",
+    "unused code oxc-parser knip",
     "SARIF CycloneDX SPDX SBOM",
     "supply chain security",
     "license compliance",
     "dependency graph",
+    "verified auto-fix",
     "Node.js security",
   ],
   authors: [{ name: "Ajay Thorat", url: "https://ajaythorat.com" }],
@@ -101,6 +107,7 @@ export default function RootLayout({
     name: "DevCompass",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cross-platform (Node.js)",
+    softwareVersion: "5.3.0",
     description,
     url: siteUrl,
     downloadUrl: "https://www.npmjs.com/package/devcompass",

@@ -13,11 +13,22 @@ export default function QuickStart() {
       <div className="mt-8 grid md:grid-cols-2 gap-6">
         <div className="space-y-3">
           <p className="text-sm font-semibold text-foreground">1. Try it — no install</p>
-          <CodeBlock lines={["npx devcompass analyze"]} />
+          <CodeBlock
+            lines={[
+              "npx devcompass analyze",
+              "npx devcompass check express --inspect-source",
+              "npx devcompass unused",
+            ]}
+          />
         </div>
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">2. Pin it for your team and CI</p>
-          <CodeBlock lines={["npm install --save-dev devcompass"]} />
+          <p className="text-sm font-semibold text-foreground">2. Pin it for your team, CI &amp; AI agents</p>
+          <CodeBlock
+            lines={[
+              "npm install --save-dev devcompass",
+              "npx devcompass mcp --print-config",
+            ]}
+          />
         </div>
       </div>
 

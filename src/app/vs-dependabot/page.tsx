@@ -12,7 +12,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Dependabot",
   description:
-    "How DevCompass compares to Dependabot: Dependabot opens PRs inside GitHub for outdated/vulnerable dependencies; DevCompass is a local CLI with no GitHub integration required, plus license-conflict detection, unused-dependency detection, and historical health trends.",
+    "How DevCompass compares to Dependabot: Dependabot opens PRs inside GitHub for outdated/vulnerable dependencies; DevCompass is a local CLI, stdio MCP server & Action with pre-install vetting, DSSE provenance & malware checks, SPDX licenses, complete dead-code detection, and historical health trends.",
   path: "/vs-dependabot",
 });
 
@@ -50,9 +50,10 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What DevCompass adds</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
           <li><strong className="text-foreground">Works anywhere across npm, pnpm, yarn, and bun</strong> — run locally offline/on-demand, in any CI system (including GitHub Action <code>AjayBThorat-20/devcompass@v5</code> with SARIF &amp; PR summaries), without requiring PR automation.</li>
-          <li><strong className="text-foreground">Exploit-risk ranking &amp; supply-chain checks</strong> — prioritizes actively exploited CVEs via CISA KEV + FIRST EPSS and inspects install scripts, provenance, maintainer transfers, and typosquats.</li>
+          <li><strong className="text-foreground">Pre-install gating &amp; stdio MCP server</strong> — screen packages before install with <code>devcompass check</code> or connect AI coding agents via <code>devcompass mcp</code>.</li>
+          <li><strong className="text-foreground">Exploit-risk ranking &amp; supply-chain inspection</strong> — prioritizes actively exploited CVEs via CISA KEV + FIRST EPSS and inspects install scripts, in-memory <code>.tgz</code> source, cryptographic Sigstore DSSE provenance + downgrades, AI slopsquatting, maintainer transfers, and typosquats.</li>
           <li><strong className="text-foreground">SPDX license gates, baselines &amp; SBOM exports</strong> — enforce <code>--fail-on-license</code>, adopt gates via <code>.devcompass-baseline.json</code> / <code>devcompass.config.json</code>, and emit SARIF v2.1.0, CycloneDX 1.5 (+ VEX), or SPDX 2.3.</li>
-          <li><strong className="text-foreground">Unused detection, path tracing &amp; offline D3 graphs</strong> — surface unused deps, run <code>devcompass why</code> on transitive paths, and explore interactive visualizations locally.</li>
+          <li><strong className="text-foreground">Complete dead-code detection, path tracing &amp; offline D3 graphs</strong> — find dead files, exports, functions, TS types, and unused deps (<code>devcompass unused</code> via <code>knip</code> + <code>oxc-parser</code>), run <code>devcompass why</code> on transitive paths, and explore interactive visualizations locally.</li>
           <li><strong className="text-foreground">Local test-verified remediation</strong> — run <code>devcompass fix --overrides --verify</code> to patch transitive CVEs and roll back automatically if tests fail.</li>
         </ul>
 
@@ -78,8 +79,8 @@ export default function Page() {
         </div>
 
         <p className="mt-6 text-muted-foreground">
-          Many teams run both: Dependabot for its GitHub-native PR automation, and
-          DevCompass for license/unused-dependency checks, health trends, and ad hoc
+          Many teams run both: Dependabot for its GitHub-native PR automation, and DevCompass for
+          pre-install vetting, MCP tooling, license/dead-code checks, health trends, and ad hoc
           local scans. See the full{" "}
           <Link href="/features" className="link-underline font-semibold text-primary">
             Features

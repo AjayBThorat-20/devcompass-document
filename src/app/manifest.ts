@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'DevCompass Docs',
     short_name: 'DevCompass',
-    description: 'Documentation for DevCompass - dependency health checker with CVE scanning, AI insights, and safe auto-fix.',
+    description: 'Documentation for DevCompass - pre-install vetting, MCP server, CVE/provenance checks, complete dead-code analysis, SBOMs, and verified auto-fix.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

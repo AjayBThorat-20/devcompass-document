@@ -40,7 +40,7 @@ export default function AnalyzePipeline() {
         </TimelineRail>
       </div>
 
-      <p className="mt-2 text-xs text-muted-foreground">* skipped when running silent or with --ci</p>
+      <p className="mt-2 text-xs text-muted-foreground">* opt-in via --ecosystem (skipped under --offline / disabled by default) · ** opt-in via --unused-code</p>
     </section>
   );
 }

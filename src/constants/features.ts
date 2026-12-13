@@ -36,7 +36,8 @@ export const featureGroups: FeatureGroup[] = [
     points: [
       "Deterministic severity & recursive SPDX license policy gates (--fail-on critical|high|medium|low|kev, --fail-on-license, --fail-on-unknown-license, --fail-on-invalid-license, --only-direct, --fail-on-incomplete) with structured exit codes 0, 1, 2, 3",
       "Differential triage via devcompass baseline save (.devcompass-baseline.json) and project-level devcompass.config.json (failOn, strict license policy flags, per-check toggles, and expiring ignores with required reason)",
-      "Standards-compliant exports: OASIS SARIF v2.1.0 (lockfile lines + suppressions), CycloneDX 1.5 SBOM with PURLs + VEX analysis, SPDX 2.3 JSON, JSON (schemaVersion: 1), and single-scan Markdown PR summaries (--summary-file)",
+      "Standards-compliant exports: OASIS SARIF v2.1.0 (`analyze` lockfile lines + `unused` file/line/col dead-symbol locations & suppressions), CycloneDX 1.5 SBOM with PURLs + VEX analysis, SPDX 2.3 JSON, JSON (schemaVersion: 1), and single-scan Markdown PR summaries (--summary-file)",
+      "Dedicated dead-code CI gating (`devcompass unused --fail-on-unused`, `--max-unused N`, `--production`, `--ignore-tests`) alongside opt-in `analyze --unused-code` / `checks[\"unused-code\"].enabled`",
       "Official GitHub Action (AjayBThorat-20/devcompass@v5) runs a single scan to upload SARIF to Code Scanning and post sticky PR summary comments",
       "Zero writes to the scanned project directory during analyze — caches live strictly under ~/.devcompass/cache/ (or $DEVCOMPASS_HOME)",
     ],
@@ -44,8 +45,9 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: "visualization",
     icon: FaProjectDiagram,
-    title: "Dependency Tracing & Interactive Visualization",
+    title: "Dead Code, Path Tracing & Visualization",
     points: [
+      "Complete unused code & dead-symbol analysis (`devcompass unused` / `deadcode`, `analyze --unused-code`) pairs `knip` with `oxc-parser` AST (`knip+oxc` & `oxc-fallback`) across JS, TS, JSX, TSX, ESM, CommonJS, and workspaces — finding unused files, exports, unexported dead functions/classes, TS types/interfaces/enums, duplicate exports, unused deps, unlisted imports, and unresolved relative paths",
       "`devcompass why <package>` traces every installed copy and parent dependency chain across npm, pnpm, yarn, and bun lockfiles",
       "5 interactive layouts: Tree, Force, Radial, Conflict, and Analytics — built around a vendored offline D3 v7 bundle",
       "Real-time dashboard filtering — vulnerable, outdated, deprecated, unused, conflict — plus depth control, search, zoom, and pan",

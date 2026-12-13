@@ -21,9 +21,10 @@ export default function Configuration() {
       <section id="project-config" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Project Config (devcompass.config.json)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Save project-level CI defaults, per-check toggles, and documented{" "}
-          <code>ignore</code> suppressions (with required <code>reason</code> and optional ISO{" "}
-          <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}
+          Save project-level CI defaults, strict license policy flags, per-check toggles
+          (like opt-in <code>checks[&quot;unused-code&quot;]</code> or <code>ecosystem</code>), and
+          documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
+          ISO <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}
           <code>devcompass baseline save</code> (<code>.devcompass-baseline.json</code>) to gate
           only on newly introduced findings.
         </p>
@@ -63,7 +64,8 @@ export default function Configuration() {
         <p className="mt-2 text-muted-foreground">
           Environment variables (<code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code>,{" "}
           <code>NVD_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>,{" "}
-          <code>GEMINI_API_KEY</code>) always take precedence over local SQLite storage in CI.
+          <code>GEMINI_API_KEY</code>) always take precedence over local SQLite storage in CI. For AI
+          coding agents, generate MCP setup JSON with <code>devcompass mcp --print-config</code>.
         </p>
         <div className="mt-6">
           <CodeBlock

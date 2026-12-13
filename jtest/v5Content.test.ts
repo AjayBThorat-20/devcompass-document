@@ -102,10 +102,42 @@ describe("v5.3.0 documentation constants alignment", () => {
 
     const parsedSample = JSON.parse(sampleProjectConfigLines.join("\n"));
     expect(parsedSample.failOn.severity).toBe("high");
+    expect(parsedSample.checks?.["unused-code"]?.enabled).toBe(true);
     expect(parsedSample.policy).toEqual({
       failOnUnknownLicense: true,
       failOnInvalidLicense: true,
     });
+  });
+
+  it("keeps architecture, how-it-works, troubleshooting, and comparison pages free of stale pre-v5.3 claims", () => {
+    const cliFlow = fs.readFileSync(
+      path.join(process.cwd(), "src/Components/Architecture/cliCommandFlow.tsx"),
+      "utf8"
+    );
+    const overview = fs.readFileSync(
+      path.join(process.cwd(), "src/Components/Architecture/overview.tsx"),
+      "utf8"
+    );
+    const limitations = fs.readFileSync(
+      path.join(process.cwd(), "src/Components/Features/limitations.tsx"),
+      "utf8"
+    );
+    const howItWorks = fs.readFileSync(
+      path.join(process.cwd(), "src/app/how-it-works/page.tsx"),
+      "utf8"
+    );
+    const vsSocket = fs.readFileSync(
+      path.join(process.cwd(), "src/app/vs-socket/page.tsx"),
+      "utf8"
+    );
+
+    expect(cliFlow).toContain("All 18 registered commands");
+    expect(overview).toContain("Registers all 18 commands");
+    expect(overview).toContain("unused");
+    expect(limitations).not.toContain("knip + JS fallback");
+    expect(howItWorks).toContain("oxc-parser");
+    expect(howItWorks).toContain("provenance.verifier.js");
+    expect(vsSocket).toContain("source-scanner.js");
   });
 
   it("uses offline SVG assets instead of remote Twemoji fetches in OG and icon routes", () => {

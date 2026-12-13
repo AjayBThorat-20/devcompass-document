@@ -31,6 +31,7 @@ export const sampleProjectConfigLines: string[] = [
   '    "failOnInvalidLicense": true',
   "  },",
   '  "checks": {',
+  '    "unused-code": { "enabled": true },',
   '    "ecosystem": { "enabled": true }',
   "  },",
   '  "ignore": [',
@@ -47,9 +48,9 @@ export const sampleProjectConfigLines: string[] = [
 // contributor reference shown on /architecture.
 export const dataFiles: FileLocation[] = [
   { path: "data/license-risks.json", description: "SPDX copyleft & restricted license classification tables" },
-  { path: "data/knip-config.json", description: "Unused-dependency scan rules and ignore patterns" },
+  { path: "data/knip-config.json", description: "Unused-code and unused-dependency scan rules and ignore patterns" },
   { path: "data/tracked-repos.json", description: "GitHub repositories monitored by ecosystem/predictive checks" },
-  { path: "data/popular-packages.json", description: "Popular package registry dataset for typosquatting checks" },
+  { path: "data/popular-packages.json", description: "Popular package registry dataset for typosquatting and slopsquatting checks" },
   { path: "data/quality-alternatives.json", description: "Deprecated package replacement recommendations" },
   { path: "data/gpl-alternatives.json", description: "Permissive alternatives for copyleft packages" },
 ];
@@ -61,7 +62,7 @@ export interface HealthTier {
   description: string;
 }
 
-// Matches HealthCalculator.getHealthLabel() and asymptotic caps in v5.0.0:
+// Matches HealthCalculator.getHealthLabel() and asymptotic caps (since v5.0.0):
 // CRITICAL / CISA KEV findings cap the score at 3.9; HIGH caps at 5.9.
 export const healthTiers: HealthTier[] = [
   { icon: "🟢", range: "9.0 – 10.0", label: "Excellent", description: "Outstanding health — clean or negligible minor issues" },

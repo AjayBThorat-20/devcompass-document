@@ -12,7 +12,7 @@ const toc = categories.map((category) => ({
 export const metadata = pageMetadata({
   title: "CLI Reference",
   description:
-    "Complete command reference for DevCompass: check (pre-install), mcp, analyze, why, baseline, cve, fix, graph, snapshot, compare, history, timeline, backup, ai, llm, config, and clean.",
+    "Complete 18-command CLI reference for DevCompass: check (pre-install), unused (deadcode), mcp, analyze, why, baseline, cve, fix, graph, snapshot, compare, history, timeline, backup, ai, llm, config, and clean.",
   path: "/cli-reference",
 });
 

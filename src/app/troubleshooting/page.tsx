@@ -58,10 +58,12 @@ export default function Page() {
       <section id="offline" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Offline Use &amp; Caching</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          OSV, NVD, CISA KEV, FIRST EPSS, and npm registry checks require network access. Pass{" "}
-          <code>--offline</code> to skip every network collector cleanly and run only local
-          static supply-chain script checks (<code>security-local</code>), installed-license checks,
-          and unused-dependency (<code>knip</code> + JS scan) checks — note that{" "}
+          OSV, NVD, CISA KEV, FIRST EPSS, `.tgz` tarball inspection (`check --inspect-source`),
+          and npm registry checks require network access. Pass <code>--offline</code> to skip every
+          network collector cleanly and run only local static supply-chain &amp; JS source checks (
+          <code>security-local</code>), lockfile/installed SPDX license gating (
+          <code>--fail-on-license</code>), and unused-code / unused-dependency (<code>knip</code> +{" "}
+          <code>oxc-parser</code> AST / <code>oxc-fallback</code>) checks — note that{" "}
           <code>--fail-on-incomplete</code> will exit <code>2</code> under <code>--offline</code>{" "}
           so CI never mistakes skipped network scans for clean passes. Pass <code>--no-cache</code>{" "}
           to bypass reading and writing <code>~/.devcompass/cache/</code>, or set{" "}

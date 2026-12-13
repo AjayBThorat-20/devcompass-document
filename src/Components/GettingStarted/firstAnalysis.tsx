@@ -14,17 +14,26 @@ export default function FirstAnalysis() {
       <div className="mt-6">
         <CodeBlock
           lines={[
+            "# Screen candidate packages BEFORE installing",
+            "devcompass check express lodash --inspect-source --install",
+            "",
             "# Top critical issues and health score",
             "devcompass analyze",
             "",
-            "# Full report with direct/transitive reachability context",
-            "devcompass analyze --deep",
+            "# Full report with direct/transitive reachability context & dead-code scan",
+            "devcompass analyze --deep --unused-code",
+            "",
+            "# Standalone dead-code scan (files, exports, functions, TS types, deps)",
+            "devcompass unused",
             "",
             "# Trace why a transitive package is in your lockfile tree",
             "devcompass why qs",
             "",
             "# Gate CI on severity/KEV or save an accepted baseline first",
             "devcompass baseline save && devcompass analyze --baseline --fail-on high",
+            "",
+            "# Print MCP server config for Claude Code / Cursor / VS Code Copilot",
+            "devcompass mcp --print-config",
             "",
             "# Generate offline D3 dependency graph",
             "devcompass graph --open",
@@ -34,7 +43,7 @@ export default function FirstAnalysis() {
 
       <div className="mt-8">
         <p className="text-sm font-semibold text-foreground mb-4">
-          Health score bands (v5.0.0 asymptotic model)
+          Health score bands (v5.x asymptotic model)
         </p>
         <div className="panel p-2 md:p-4">
           {healthTiers.map((tier) => (

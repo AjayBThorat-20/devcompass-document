@@ -16,7 +16,7 @@ export default function Overview() {
             {
               label: "bin/devcompass.js",
               meta: "entry point",
-              description: "Registers all 17 commands (and `require('devcompass')` exposes the programmatic API via src/index.js + types/index.d.ts).",
+              description: "Registers all 18 commands (and `require('devcompass')` exposes the programmatic API via src/index.js + types/index.d.ts).",
             },
             {
               label: "CLI commands",
@@ -26,7 +26,7 @@ export default function Overview() {
             {
               label: "Feature modules",
               meta: "src/features/<name>/",
-              description: "One directory per feature: analyze, preinstall, mcp, baseline, fix, cve, history, graph, ai, config, backup, clean, security, quality, alerts.",
+              description: "One directory per feature: analyze, preinstall, unused, mcp, fix, cve, history, graph, ai, config, backup, clean, security, quality, alerts (baseline & policy-gate live in src/core/services/).",
             },
           ]}
         />

@@ -14,7 +14,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "CI Guide",
   description:
-    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v5), --fail-on / --baseline / --format sarif & SBOM exports, and structured exit codes 0, 1, 2, 3.",
+    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v5), analyze/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
   path: "/ci-guide",
 });
 
@@ -57,11 +57,12 @@ const githubActionsYaml = [
   "        with:",
   "          node-version: 22",
   "      - run: npm ci",
-  "      - name: Policy Gate + SARIF + CycloneDX SBOM",
+  "      - name: Policy Gate + SARIF + Dead Code + CycloneDX SBOM",
   "        env:",
   "          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
   "        run: |",
   "          npx devcompass analyze --fail-on high --baseline --fail-on-incomplete --format sarif > devcompass.sarif",
+  "          npx devcompass unused --fail-on-unused --ignore-tests --format sarif > unused.sarif",
   "          npx devcompass analyze --format cyclonedx --no-history > bom.cdx.json",
   "      - name: Upload SARIF to Code Scanning",
   "        if: always()",
@@ -134,17 +135,19 @@ export default function Page() {
       <section id="exit-codes" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Exit Codes</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          <code>devcompass analyze</code> returns four deterministic exit codes so pipelines can
-          separate policy violations from network gaps or configuration errors:
+          <code>devcompass analyze</code>, <code>devcompass check</code>, and{" "}
+          <code>devcompass unused</code> share four deterministic exit codes so pipelines can
+          separate policy, blocked-package, or dead-code failures from network gaps or config
+          errors:
         </p>
         <div className="mt-4 panel divide-y divide-border">
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">0</code>
-            <span className="text-sm text-muted-foreground">Pass — no policy-violating findings (or health score at/above threshold under <code>--ci</code>).</span>
+            <span className="text-sm text-muted-foreground">Pass — clean / within threshold (<code>analyze</code>), allow/warn (<code>check</code>), or within <code>--max-unused</code> (<code>unused</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">1</code>
-            <span className="text-sm text-muted-foreground">Policy violation — finding matched <code>--fail-on</code>, <code>--fail-on-license</code>, <code>--fail-on-unknown-license</code>, <code>--fail-on-invalid-license</code>, or <code>devcompass.config.json</code> policy (or below <code>--ci --threshold</code>).</span>
+            <span className="text-sm text-muted-foreground">Policy or gate failure — matched <code>--fail-on</code>/license/threshold (<code>analyze</code>), blocked package or <code>--strict</code> warning (<code>check</code>), or exceeded dead-code limit under <code>--fail-on-unused</code> / <code>--max-unused</code> (<code>unused</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">2</code>

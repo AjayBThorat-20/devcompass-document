@@ -55,7 +55,7 @@ function SecurityDeepDive() {
         <ol className="space-y-2 text-sm text-foreground/90 list-decimal list-inside">
           <li>Builds a whole-tree dependency graph from <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, or text <code>bun.lock</code> (plus monorepo workspaces)</li>
           <li>Queries every installed package version in batched requests against the OSV database</li>
-          <li>Runs <code>npm audit</code> on npm projects (keeping HIGH/CRITICAL findings) and inspects install scripts &amp; npm provenance signals</li>
+          <li>Runs <code>npm audit</code> on npm projects (HIGH/CRITICAL), scans local &amp; in-memory <code>.tgz</code> install-hook JS source, verifies Sigstore DSSE provenance + repo URLs &amp; downgrades, and checks AI slopsquatting / typosquats</li>
           <li>Enriches CVEs with CISA KEV exploited status, FIRST EPSS probabilities, and optional NIST NVD CVSS vectors</li>
           <li>Caches results locally under <code>~/.devcompass/cache/</code> for 24 hours (skip with <code>--no-cache</code>)</li>
         </ol>
