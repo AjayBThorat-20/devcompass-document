@@ -5,21 +5,23 @@ export default function TestingCoverage() {
     <section id="testing" className="scroll-mt-20">
       <h2 className="text-xl font-bold text-foreground md:text-2xl">Testing, Lint &amp; Coverage</h2>
       <p className="mt-2 text-muted-foreground leading-relaxed">
-        <code className="font-mono text-foreground">npm test</code> runs all <code>395</code> unit
-        tests across <code>test/unit/</code> via Node&apos;s built-in test runner.{" "}
+        <code className="font-mono text-foreground">npm test</code> runs all <code>419</code> unit
+        tests across <code>17</code> suites via Node&apos;s built-in test runner.{" "}
         <code className="font-mono text-foreground">npm run test:coverage</code> runs the same suite
         under{" "}
         <a href="https://github.com/bcoe/c8" target="_blank" rel="noopener noreferrer" className="link-underline text-primary">
           c8
         </a>{" "}
         with an <strong>85%</strong> line-coverage gate enforced in CI (currently{" "}
-        <strong>90.98%</strong> line coverage).{" "}
+        <strong>92.13%</strong> line coverage).{" "}
         <code className="font-mono text-foreground">npm run lint</code> runs zero-dependency syntax,
         JSON, LF, and safety checks via <code className="font-mono text-foreground">scripts/lint.js</code>,{" "}
         <code className="font-mono text-foreground">npm run test:aggressive</code> executes{" "}
-        <code>22</code> fuzzing, policy-gate, SARIF/SBOM, traversal, and concurrency stress checks,
-        and <code className="font-mono text-foreground">npm run test:integration</code> drives full CLI
-        fixture scenarios.
+        <code>22</code> fuzzing, policy-gate, SARIF/SBOM, traversal, and concurrency stress checks,{" "}
+        <code className="font-mono text-foreground">npm run benchmark</code> runs reproducible
+        2,000-node offline lockfile/policy/SBOM benchmarks, and{" "}
+        <code className="font-mono text-foreground">npm run test:integration</code> drives full CLI
+        fixture scenarios with isolated temporary <code className="font-mono text-foreground">DEVCOMPASS_HOME</code> storage.
       </p>
     </section>
   );

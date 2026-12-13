@@ -34,7 +34,7 @@ const checks = [
     name: "License Compliance",
     source: "Local node_modules metadata + npm registry SPDX metadata",
     detail:
-      "Evaluates SPDX expressions (`OR` vs `AND` accurately) across installed dependencies against restricted/copyleft license sets and enforces customizable policies via `--fail-on-license`.",
+      "Uses a recursive SPDX AST parser (`AND`, `OR`, `WITH`, and parentheses) across installed dependencies against restricted/copyleft license sets and enforces strict gates via `--fail-on-license`, `--fail-on-unknown-license`, and `--fail-on-invalid-license`.",
   },
   {
     name: "Unused Dependencies",
@@ -160,7 +160,11 @@ export default function Page() {
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Optional AI commands send summarized dependency metadata (never source code, paths, or
           credentials) to your configured provider, or stay 100% local via Ollama (
-          <code>devcompass llm add --provider local</code>).
+          <code>devcompass llm add --provider local</code>). During{" "}
+          <code>devcompass fix --migrate-syntax</code>, external AI uploads require explicit
+          interactive approval or <code>--allow-external-ai</code> (never implied by{" "}
+          <code>--yes</code>), skip files matching credential patterns, and validate rewrites with{" "}
+          <code>oxc-parser</code>.
         </p>
       </section>
     </DocsShell>

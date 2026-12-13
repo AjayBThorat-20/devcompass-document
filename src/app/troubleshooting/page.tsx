@@ -60,7 +60,8 @@ export default function Page() {
         <p className="mt-2 text-muted-foreground leading-relaxed">
           OSV, NVD, CISA KEV, FIRST EPSS, and npm registry checks require network access. Pass{" "}
           <code>--offline</code> to skip every network collector cleanly and run only local
-          installed-license and unused-dependency (<code>knip</code> + JS scan) checks — note that{" "}
+          static supply-chain script checks (<code>security-local</code>), installed-license checks,
+          and unused-dependency (<code>knip</code> + JS scan) checks — note that{" "}
           <code>--fail-on-incomplete</code> will exit <code>2</code> under <code>--offline</code>{" "}
           so CI never mistakes skipped network scans for clean passes. Pass <code>--no-cache</code>{" "}
           to bypass reading and writing <code>~/.devcompass/cache/</code>, or set{" "}

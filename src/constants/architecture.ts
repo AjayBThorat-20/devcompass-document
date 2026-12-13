@@ -24,7 +24,7 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Load project config & package.json",
     meta: "core/config/project-config.js + shared/utils/file-cache.js",
     description:
-      "Reads package.json via mtime-cached reads and validates optional devcompass.config.json (failOn, check toggles, expiring ignore rules).",
+      "Reads package.json via mtime-cached reads and validates optional devcompass.config.json (failOn, strict policy license settings, check toggles, expiring ignore rules).",
   },
   {
     icon: FaProjectDiagram,
@@ -38,8 +38,8 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Run enabled collectors concurrently",
     meta: "features/analyze/collectors/index.js — Promise.allSettled",
     description:
-      "Dispatches collectors through one registry obeying --offline and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem & Predictive remain opt-in (--ecosystem).",
-    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security/Scripts", "Outdated", "Unused", "Ecosystem*", "Predictive*"],
+      "Dispatches collectors through one registry returning normalized CollectorResult status objects, obeying --offline (`security-local`, `license`, `unused`) and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem & Predictive remain opt-in (--ecosystem).",
+    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,
@@ -74,6 +74,6 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Evaluate policy gate & exit code",
     meta: "core/services/policy-gate.js — --fail-on / --fail-on-license / --baseline / --ci",
     description:
-      "Applies optional .devcompass-baseline.json filtering and sets process.exitCode: 0 (pass), 1 (policy or --ci threshold failure), 2 (incomplete scan with --fail-on-incomplete), or 3 (fatal/config error).",
+      "Evaluates severity/KEV thresholds and recursive SPDX AND/OR/WITH license policies (including --fail-on-unknown-license / --fail-on-invalid-license), filters optional .devcompass-baseline.json entries, and sets process.exitCode: 0, 1, 2, or 3.",
   },
 ];

@@ -13,7 +13,7 @@ export const globalFiles: FileLocation[] = [
 ];
 
 export const projectFiles: FileLocation[] = [
-  { path: "<project>/devcompass.config.json", description: "Project-level policy config (`failOn`, `onlyDirect`, per-check `checks.<id>.enabled`, and expiring `ignore` rules with required `reason` — validated against schema/config-v1.json)" },
+  { path: "<project>/devcompass.config.json", description: "Project-level policy config (`failOn`, strict `policy` flags `failOnUnknownLicense`/`failOnInvalidLicense`, per-check `checks.<id>.enabled`, and expiring `ignore` rules with required `reason` — validated against schema/config-v1.json)" },
   { path: "<project>/.devcompass-baseline.json", description: "Accepted baseline findings created by `devcompass baseline save` for `--baseline` differential CI gating" },
   { path: "<project>/.devcompass-backups/", description: "Automatic backups of package.json + lockfile before every `fix`, plus `fix-sessions/` undo trails for `--migrate-syntax`" },
   { path: "<project>/.devcompass/", description: "Optional graph/report output directory (created only by `graph` or explicit file exports; `analyze` is read-only on your project)" },
@@ -22,8 +22,14 @@ export const projectFiles: FileLocation[] = [
 export const sampleProjectConfigLines: string[] = [
   "{",
   '  "$schema": "https://raw.githubusercontent.com/AjayBThorat-20/devcompass/main/schema/config-v1.json",',
-  '  "failOn": "high",',
-  '  "onlyDirect": false,',
+  '  "failOn": {',
+  '    "severity": "high",',
+  '    "licenses": ["AGPL-3.0-only"]',
+  "  },",
+  '  "policy": {',
+  '    "failOnUnknownLicense": true,',
+  '    "failOnInvalidLicense": true',
+  "  },",
   '  "checks": {',
   '    "ecosystem": { "enabled": true }',
   "  },",

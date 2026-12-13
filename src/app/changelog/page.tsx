@@ -4,12 +4,29 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.0.2",
+    changes: [
+      "Incomplete post-fix CVE verification now sets `status: 'security_verification_incomplete'`, `verified: false`, `applicationVerified: true`, `securityVerified: false`, and `exitCode: 2` instead of reporting `verified: true`",
+      "`FixPlanner` preserves and merges `advisoryIds` and `sourceIssueIds` in `collapseUpdates()` so post-fix security verification checks all consolidated advisories",
+      "Added `--fail-on-unknown-license` and `--fail-on-invalid-license` flags on `devcompass analyze` plus `policy` settings in `devcompass.config.json` / `schema/config-v1.json`, alongside strict SPDX id validation in `spdx.js`",
+      "Separated `--allow-external-ai` opt-in on `devcompass fix` from `-y/--yes` consent, declared `oxc-parser` directly in `package.json`, isolated `DEVCOMPASS_HOME` across integration bash suites, and enabled blocking `integration-smoke` CI",
+      "Test & benchmark verification: 419 unit tests across 17 suites (92.13% line coverage), 22 aggressive contract checks, and reproducible `npm run benchmark` suite",
+    ],
+  },
+  {
+    version: "5.0.1",
+    changes: [
+      "Normalized `CollectorResult` status contract so failed collectors propagate incomplete scan state rather than appearing silently clean, and parsed nested SPDX `AND`/`OR`/`WITH` expressions recursively",
+      "Added offline `security-local` collector, single-scan `--summary-file` flag for `action.yml`, prerelease-preserving CVE fix selection, reverse-BFS `why` indexing, and blocking Windows Node 22/24 CI",
+    ],
+  },
   {
     version: "5.0.0",
     changes: [
@@ -36,7 +53,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

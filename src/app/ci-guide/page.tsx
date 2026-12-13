@@ -98,7 +98,7 @@ export default function Page() {
       <section id="github-action" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Official GitHub Action</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Use <code>AjayBThorat-20/devcompass@v5</code> for zero-boilerplate SARIF upload to
+          Use <code>AjayBThorat-20/devcompass@v5</code> for single-scan SARIF upload (<code>--summary-file</code>) to
           GitHub Code Scanning and sticky PR summary comments.
         </p>
         <div className="mt-4">
@@ -144,7 +144,7 @@ export default function Page() {
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">1</code>
-            <span className="text-sm text-muted-foreground">Policy violation — finding matched <code>--fail-on</code>, <code>--fail-on-license</code>, or <code>devcompass.config.json</code> <code>failOn</code> (or below <code>--ci --threshold</code>).</span>
+            <span className="text-sm text-muted-foreground">Policy violation — finding matched <code>--fail-on</code>, <code>--fail-on-license</code>, <code>--fail-on-unknown-license</code>, <code>--fail-on-invalid-license</code>, or <code>devcompass.config.json</code> policy (or below <code>--ci --threshold</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">2</code>

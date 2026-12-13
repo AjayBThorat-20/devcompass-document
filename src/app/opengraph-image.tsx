@@ -27,7 +27,7 @@ export default function Image() {
           </div>
         </div>
         <div style={{ fontSize: 40, color: "#a3a3a3", marginTop: 32, display: "flex" }}>
-          Documentation (v5.0.0)
+          Documentation (v5.0.2)
         </div>
         <div style={{ fontSize: 28, color: "#7a7a7a", marginTop: 28, maxWidth: 960, display: "flex" }}>
           OSV/KEV/EPSS CVEs, supply-chain checks, licenses, SBOM/SARIF exports, and verified auto-fix for npm, pnpm, yarn, and bun.

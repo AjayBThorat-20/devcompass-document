@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { commandGroups } from "@/constants/commands";
 import { featureGroups } from "@/constants/features";
-import { globalFiles, projectFiles, dataFiles, healthTiers } from "@/constants/config";
+import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
 describe("v5.0.0 documentation constants alignment", () => {
@@ -69,13 +69,28 @@ describe("v5.0.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt and docsNav synced to v5.0.0", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.0.2", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.0.0");
+    expect(llms).toContain("v5.0.2");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
+    expect(llms).toContain("419");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
+
+    const analyzeCmd = commandGroups.find((c) => c.name === "analyze");
+    const fixCmd = commandGroups.find((c) => c.name === "fix");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-unknown-license");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-invalid-license");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--summary-file");
+    expect(fixCmd?.examples.join("\n")).toContain("--allow-external-ai");
+
+    const parsedSample = JSON.parse(sampleProjectConfigLines.join("\n"));
+    expect(parsedSample.failOn.severity).toBe("high");
+    expect(parsedSample.policy).toEqual({
+      failOnUnknownLicense: true,
+      failOnInvalidLicense: true,
+    });
   });
 
   it("uses offline SVG assets instead of remote Twemoji fetches in OG and icon routes", () => {
