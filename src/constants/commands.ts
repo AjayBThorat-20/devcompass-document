@@ -21,6 +21,7 @@ export const commandGroups: CommandGroup[] = [
     examples: [
       "devcompass analyze",
       "devcompass analyze --deep",
+      "devcompass analyze --unused-code",
       "devcompass analyze --fail-on high --baseline --fail-on-incomplete",
       "devcompass analyze --fail-on-license GPL-3.0,AGPL-3.0 --only-direct",
       "devcompass analyze --fail-on-unknown-license --fail-on-invalid-license",
@@ -38,7 +39,7 @@ export const commandGroups: CommandGroup[] = [
       "--fail-on-unknown-license and --fail-on-invalid-license reject missing/UNLICENSED/custom licenses and malformed SPDX expressions (also configurable under policy in devcompass.config.json)",
       "--summary-file writes Markdown summary alongside primary output (e.g. SARIF) in a single scan; --offline still runs local security-local, license, and unused checks",
       "Exit codes: 0 pass, 1 policy/threshold failure, 2 incomplete scan (--fail-on-incomplete), 3 fatal/config error",
-      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default)",
+      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning",
     ],
     gif: "/gifs/demo-analyze.gif",
     gifAlt: "devcompass analyze finding real CVEs in a sample project",
@@ -79,10 +80,32 @@ export const commandGroups: CommandGroup[] = [
       "npx -y devcompass mcp",
     ],
     notes: [
-      "Exposes 5 tools: devcompass_check_package, devcompass_analyze, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
+      "Exposes 6 tools: devcompass_check_package, devcompass_analyze, devcompass_unused_code, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
       "Exposes 2 read-only resources: devcompass://schema/analysis-result-v1 and devcompass://schema/config-v1",
       "Supports MCP protocol versions 2025-03-26 and 2024-11-05 over newline-delimited or Content-Length stdio framing with stdout isolated exclusively for JSON-RPC frames",
       "--print-config outputs ready-to-paste `mcpServers` JSON for Claude Code, Cursor, VS Code Copilot, and Codex",
+    ],
+  },
+  {
+    id: "unused",
+    category: "Core Analysis",
+    name: "unused",
+    title: "Complete Unused Code Analysis",
+    description:
+      "Hybrid Knip + `oxc-parser` AST scanner (alias: `deadcode`) detecting unused source files, unused exports, dead unexported functions/classes, unused TypeScript types/interfaces/enums, duplicate exports, unused dependencies, unlisted imports, and unresolved relative paths.",
+    examples: [
+      "devcompass unused",
+      "devcompass unused --type files,exports,functions,types",
+      "devcompass unused --production --ignore-tests",
+      "devcompass unused --format sarif > unused.sarif",
+      "devcompass unused --fail-on-unused --json",
+      "devcompass deadcode --max-unused 0",
+    ],
+    notes: [
+      "Runs `knip+oxc` by default across JS, TS, JSX, TSX, ESM, CommonJS, and workspaces, with zero-subprocess `--no-knip` `oxc-fallback` mode",
+      "`oxc-parser` detects dead unexported helper functions/classes (including recursive self-calls and shadowed parameter exclusions) that module-export analyzers miss",
+      "SARIF 2.1.0 output maps dead symbols directly to `file:line:col` locations; FixPlanner never runs `npm uninstall` on dead files or code symbols",
+      "Exit codes: 0 clean (or within --max-unused), 1 unused items exceeded limit (--fail-on-unused / --max-unused), 2 incomplete fallback with --fail-on-incomplete, 3 invalid flags",
     ],
   },
   {

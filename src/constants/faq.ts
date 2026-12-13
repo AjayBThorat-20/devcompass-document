@@ -58,7 +58,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What are DevCompass's current limitations?",
     answer:
-      "Binary `bun.lockb` and legacy npm `lockfileVersion: 1` files cannot be expanded into full trees and fall back to direct dependencies (marking the scan `incomplete`). Unused-dependency (`knip` + JS scan), typosquat, and lifecycle-script checks are heuristics — verify before removing packages. Network access is needed for OSV/NVD/KEV/EPSS/registry lookups (use `--offline` for local-only license & unused checks), and opt-in `--ecosystem` checks use GitHub's API (60 req/hr without `GITHUB_TOKEN`).",
+      "Binary `bun.lockb` and legacy npm `lockfileVersion: 1` files cannot be expanded into full trees and fall back to direct dependencies (marking the scan `incomplete`). Unused-code (`devcompass unused` / `knip` + `oxc-parser` AST across files, exports, unexported functions, TS types, and dependencies), typosquat, and lifecycle-script checks are heuristics — verify before removing files or packages. Network access is needed for OSV/NVD/KEV/EPSS/registry lookups (use `--offline` for local-only license, `security-local`, and unused-code checks), and opt-in `--ecosystem` checks use GitHub's API (60 req/hr without `GITHUB_TOKEN`).",
     links: [
       { label: "Full limitations list", href: "/features#limitations" },
       { label: "Troubleshooting", href: "/troubleshooting" },

@@ -80,7 +80,7 @@ export const featureGroups: FeatureGroup[] = [
     icon: FaRobot,
     title: "MCP Server & Optional AI Insights",
     points: [
-      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 5 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
+      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 6 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_unused_code`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
       "4 optional LLM providers — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
       "Interactive `devcompass ai chat`, one-off `ai ask`, `ai recommend`, and `ai alternatives`",
       "Sends only summarized dependency metadata — never source code, file paths, or credentials",
@@ -103,7 +103,7 @@ export const comparisonRows: ComparisonRow[] = [
   { capability: "Supply-chain & install-script checks", npmAudit: "No", dependabot: "No", devcompass: "Yes (lifecycle scripts, typosquat, provenance, size jumps)" },
   { capability: "License compliance & CI policy gates", npmAudit: "Audit levels only", dependabot: "No", devcompass: "Yes (--fail-on, --fail-on-license, --baseline, devcompass.config.json)" },
   { capability: "SARIF, CycloneDX & SPDX exports", npmAudit: "No", dependabot: "GitHub Alerts only", devcompass: "Yes (SARIF v2.1.0, CycloneDX 1.5 + VEX, SPDX 2.3)" },
-  { capability: "Unused dependency detection (heuristic)", npmAudit: "No", dependabot: "No", devcompass: "Yes (knip + JS fallback)" },
+  { capability: "Complete unused code & dead symbols", npmAudit: "No", dependabot: "No", devcompass: "Yes (`knip` + `oxc-parser` AST: files, exports, functions, TS types, unlisted/unresolved)" },
   { capability: "Verified auto-fix w/ rollback", npmAudit: "Partial (audit fix)", dependabot: "PR-based", devcompass: "Yes (--overrides, --verify test rollback, --migrate-syntax, backups)" },
 ];
 

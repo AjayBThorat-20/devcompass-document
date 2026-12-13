@@ -4,12 +4,20 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.3.0",
+    changes: [
+      "Complete unused code & dead-symbol analysis (`devcompass unused` / alias `deadcode`, `src/features/unused/`): pairs `knip` cross-module reachability with `oxc-parser` AST scanning (`knip+oxc` + zero-subprocess `oxc-fallback`) across JS, TS, JSX, TSX, ESM, CJS, and monorepo workspaces to flag unused files (`unused-file`), exports (`unused-export`), dead unexported functions/classes (`unused-function`), TypeScript types/interfaces/enums (`unused-type`, `unused-enum-member`), duplicate exports (`duplicate-export`), unused packages (`unused`), unlisted third-party imports (`unlisted-dependency`), and broken relative paths (`unresolved-import`)",
+      "Opt-in `analyze --unused-code` & schema wiring: registered `unused-code` in `collectors/index.js` + `schema/config-v1.json`, extended `sarif.renderer.js` with file/line/col `physicalLocation` regions, added 6th MCP tool `devcompass_unused_code`, exported `analyzeUnusedCode` in `src/index.js` + `types/index.d.ts`, and guarded `FixPlanner` so dead code never triggers `npm uninstall`",
+      "Verification & dead-code cleanup: removed dead `normalizeLicense` helper caught by `oxc-parser`, unified Knip helpers across `knip.runner.js` and `unused-deps.collector.js`, and passed 436 unit tests across 20 suites (91.51% line coverage), 22 aggressive checks, and 231 linted JS files",
+    ],
+  },
   {
     version: "5.2.0",
     changes: [
@@ -71,7 +79,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">
