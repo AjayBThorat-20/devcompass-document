@@ -5,8 +5,8 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v5.4.1 documentation constants alignment", () => {
-  it("documents all 19 DevCompass v5.4 CLI commands including reachability, unused, check, mcp, why, and baseline", () => {
+describe("v5.5.0 documentation constants alignment", () => {
+  it("documents all 19 DevCompass v5.5 CLI commands including reachability, unused, check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
       "analyze",
@@ -76,16 +76,17 @@ describe("v5.4.1 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.4.1", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.5.0", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.4.1");
+    expect(llms).toContain("v5.5.0");
     expect(llms).toContain("`check`");
     expect(llms).toContain("`reachability`");
     expect(llms).toContain("`unused`");
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("441");
+    expect(llms).toContain("447");
+    expect(llms).toContain("--incremental");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
@@ -101,9 +102,12 @@ describe("v5.4.1 documentation constants alignment", () => {
     expect(analyzeCmd?.examples.join("\n")).toContain("--summary-file");
     expect(analyzeCmd?.examples.join("\n")).toContain("--unused-code");
     expect(analyzeCmd?.examples.join("\n")).toContain("--reachable-only");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--incremental");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--cache-ttl");
     expect(reachCmd?.examples.join("\n")).toContain("--fail-on-reachable");
     expect(whyCmd?.examples.join("\n")).toContain("--reach");
     expect(unusedCmd?.examples.join("\n")).toContain("--format sarif");
+    expect(unusedCmd?.examples.join("\n")).toContain("--no-cache");
     expect(unusedCmd?.examples.join("\n")).toContain("--fail-on-unused");
     expect(checkCmd?.examples.join("\n")).toContain("--install");
     expect(checkCmd?.examples.join("\n")).toContain("--inspect-source");
@@ -117,6 +121,10 @@ describe("v5.4.1 documentation constants alignment", () => {
       failOnUnknownLicense: true,
       failOnInvalidLicense: true,
       reachableOnly: true,
+    });
+    expect(parsedSample.cache).toEqual({
+      incremental: true,
+      ttlSeconds: 3600,
     });
   });
 

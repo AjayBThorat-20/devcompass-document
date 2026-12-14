@@ -26,7 +26,7 @@ export const featureGroups: FeatureGroup[] = [
       "CISA KEV and FIRST EPSS enrichment prioritizes actively exploited CVEs above theoretical severity",
       "Optional NIST NVD API enrichment resolves CVSS severity scores across aliased CVE/GHSA advisories",
       "Static source & supply-chain inspection (`security-local` works offline including `node` install helpers, obfuscated eval, C2 webhooks & credential exfil; `security` adds registry signals) verifies Fulcio X.509/DSSE provenance, repo match, provenance downgrades, typosquat/slopsquat patterns, internal confusion, maintainer handoffs, and tarball size spikes",
-      "24-hour local cache with --no-cache bypass and --offline mode; prefers environment variables (NVD_API_KEY, GITHUB_TOKEN) over local obfuscated storage",
+      "Incremental scanning (`--incremental`, `--cache-ttl`) & content-addressed `oxc-parser` AST cache (`~/.devcompass/cache/ast/`) with `--no-cache` bypass, `--offline` mode, batch SQLite CVE lookups, and SPDX AST memoization; prefers env vars (NVD_API_KEY, GITHUB_TOKEN) over local obfuscated storage",
     ],
   },
   {

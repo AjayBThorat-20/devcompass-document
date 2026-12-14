@@ -29,16 +29,16 @@ export const analyzePipelineSteps: PipelineStep[] = [
   {
     icon: FaProjectDiagram,
     title: "Build multi-lockfile & workspace dependency graph",
-    meta: "core/graph/index.js + lockfiles.js + workspaces.js",
+    meta: "core/graph/index.js + core/services/incremental-cache.js",
     description:
-      "Parses package-lock.json (v2/v3), pnpm-lock.yaml (v5–v9), yarn.lock (Classic & Berry), and bun.lock alongside workspace manifests without external CLIs.",
+      "Parses package-lock.json (v2/v3), pnpm-lock.yaml (v5–v9), yarn.lock (Classic & Berry), and bun.lock alongside workspace manifests without external CLIs, reusing dehydrated graph caches on matching --incremental lockfile signatures.",
   },
   {
     icon: FaTasks,
     title: "Run enabled collectors concurrently",
-    meta: "features/analyze/collectors/index.js — Promise.allSettled",
+    meta: "core/services/incremental-cache.js + features/analyze/collectors/index.js",
     description:
-      "Dispatches 10 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, and opt-in `unused-code`, plus offline lockfile license gates) and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem/Predictive (--ecosystem) and Unused Code (--unused-code) remain opt-in.",
+      "Dispatches 10 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, and opt-in `unused-code`, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem/Predictive (--ecosystem) and Unused Code (--unused-code) remain opt-in.",
     collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Unused Code**", "Ecosystem*", "Predictive*"],
   },
   {
@@ -58,9 +58,9 @@ export const analyzePipelineSteps: PipelineStep[] = [
   {
     icon: FaSave,
     title: "Cache & render output format",
-    meta: "shared/utils/analysis-cache.js + renderers/",
+    meta: "shared/utils/ast-cache.js + analysis-cache.js + renderers/",
     description:
-      "Writes cache only under ~/.devcompass/cache/ (skipped on --no-cache). Renders console, json (schemaVersion: 1), sarif, markdown, cyclonedx/sbom, or spdx.",
+      "Writes analysis, incremental state, and per-file oxc-parser AST caches strictly under ~/.devcompass/cache/ (skipped on --no-cache). Renders console, json (schemaVersion: 1), sarif, markdown, cyclonedx/sbom, or spdx.",
   },
   {
     icon: FaHistory,

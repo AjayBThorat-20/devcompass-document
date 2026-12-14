@@ -40,7 +40,7 @@ export default function Overview() {
             {
               label: "shared/",
               meta: "the infrastructure",
-              description: "Built-in fetch http-client, LRU/disk registry cache, backup/rollback managers, obfuscated storage, run-npm (cross-spawn), and WAL SQLite helpers.",
+              description: "Built-in fetch http-client, content-addressed oxc-parser AST cache (ast-cache.js), LRU/disk registry cache, backup/rollback managers, obfuscated storage, run-npm (cross-spawn), and WAL + batch transaction SQLite helpers.",
             },
           ]}
         />

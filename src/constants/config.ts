@@ -8,7 +8,7 @@ export const globalFiles: FileLocation[] = [
   { path: "~/.devcompass/cve.db", description: "CVE lookup cache SQLite database" },
   { path: "~/.devcompass/ai.db", description: "AI conversation history, spend tracking & provider settings" },
   { path: "~/.devcompass/config.db", description: "Global CLI token/config SQLite database" },
-  { path: "~/.devcompass/cache/", description: "24h analysis cache, npm registry packuments, and CISA KEV catalog (override root with $DEVCOMPASS_HOME; bypass with --no-cache)" },
+  { path: "~/.devcompass/cache/", description: "Incremental scan state, per-file oxc-parser AST cache (ast/), SQLite CVE cache (devcompass.db), npm registry packuments, and CISA KEV catalog (override root with $DEVCOMPASS_HOME; tune with --cache-ttl or bypass with --no-cache)" },
   { path: "~/.devcompass/.encryption-salt", description: "Per-install salt for local token obfuscation (prefer CI env vars for tokens)" },
 ];
 
@@ -34,6 +34,10 @@ export const sampleProjectConfigLines: string[] = [
   '  "checks": {',
   '    "unused-code": { "enabled": true },',
   '    "ecosystem": { "enabled": true }',
+  "  },",
+  '  "cache": {',
+  '    "incremental": true,',
+  '    "ttlSeconds": 3600',
   "  },",
   '  "ignore": [',
   "    {",

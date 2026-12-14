@@ -40,6 +40,7 @@ const officialActionYaml = [
   "          reachable-only: 'true'     # fail-on considers reachable CVEs when AST evidence is clear",
   "          baseline: 'true'           # ignore already-accepted .devcompass-baseline.json",
   "          fail-on-incomplete: 'true' # exit 2 if a scan couldn't complete",
+  "          incremental: 'true'        # reuse cached graph/AST/collector state across runs",
   "          sarif: 'true'",
   "          pr-comment: 'true'",
 ];

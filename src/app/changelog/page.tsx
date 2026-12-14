@@ -4,12 +4,20 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.5.0",
+    changes: [
+      "Incremental scanning engine (`--incremental`, `--no-incremental`, `--cache-ttl <seconds>`, `src/core/services/incremental-cache.js`): hashes `package.json` and lockfiles + source trees to reuse unchanged dependency graphs (`dehydrateGraph`/`hydrateCachedGraph`) and TTL-bounded collector outputs, and diffs installed packages (`diffPackageMaps`) so only added/changed versions trigger OSV CVE queries (`targetPackages`)",
+      "Content-addressed per-file `oxc-parser` AST cache (`src/shared/utils/ast-cache.js`): caches single-pass AST exports, call sites, and module specifiers in `~/.devcompass/cache/ast/<projectHash>.json` (atomic writes, 5,000-entry LRU bound, shared across `source-graph.builder.js`, `reachability.analyzer.js`, `ast-code.scanner.js`, and `unused.analyzer.js`)",
+      "Batch SQLite CVE cache & SPDX memoization (`cacheManager.getMany`/`setMany`, `src/core/utils/spdx.js`, `policy-gate.js`): single-transaction batch OSV cache lookups/writes, bounded SPDX AST parse LRU cache, per-run license verdict memoization, `cache.incremental`/`cache.ttlSeconds` in `devcompass.config.json` (`schema/config-v1.json`), MCP & Action support, and expanded cold-vs-warm `npm run benchmark` suite",
+    ],
+  },
   {
     version: "5.4.1",
     changes: [
@@ -94,7 +102,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

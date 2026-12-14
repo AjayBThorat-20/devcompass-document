@@ -16,6 +16,7 @@ export default function QuickStart() {
           <CodeBlock
             lines={[
               "npx devcompass analyze",
+              "npx devcompass analyze --incremental",
               "npx devcompass check express --inspect-source",
               "npx devcompass reachability",
               "npx devcompass unused",

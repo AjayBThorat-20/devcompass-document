@@ -23,6 +23,7 @@ export default function Configuration() {
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Save project-level CI defaults, strict license policy &amp; reachability flags (<code>reachableOnly</code>),
           per-check toggles (like opt-in <code>checks[&quot;unused-code&quot;]</code> or <code>ecosystem</code>),
+          <code>cache</code> incremental/TTL defaults (<code>incremental</code>, <code>ttlSeconds</code>),
           and documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
           ISO <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}
           <code>devcompass baseline save</code> (<code>.devcompass-baseline.json</code>) to gate
