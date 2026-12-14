@@ -22,6 +22,7 @@ export const commandGroups: CommandGroup[] = [
       "devcompass analyze",
       "devcompass analyze --deep",
       "devcompass analyze --unused-code",
+      "devcompass analyze --container",
       "devcompass analyze --incremental --cache-ttl 3600",
       "devcompass analyze --fail-on high --reachable-only --baseline --fail-on-incomplete",
       "devcompass analyze --fail-on-license GPL-3.0,AGPL-3.0 --only-direct",
@@ -41,7 +42,7 @@ export const commandGroups: CommandGroup[] = [
       "--fail-on-unknown-license and --fail-on-invalid-license reject missing/UNLICENSED/custom licenses and malformed SPDX expressions (also configurable under policy in devcompass.config.json)",
       "--summary-file writes Markdown summary alongside primary output (e.g. SARIF) in a single scan; --offline still runs local security-local, license, and unused checks",
       "Exit codes: 0 pass, 1 policy/threshold failure, 2 incomplete scan (--fail-on-incomplete), 3 fatal/config error",
-      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning; --no-reachability skips AST import-graph enrichment",
+      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning; --container / --image / --container-tarball opts into Dockerfile, Compose & OS package CVE scanning; --no-reachability skips AST import-graph enrichment",
     ],
     gif: "/gifs/demo-analyze.gif",
     gifAlt: "devcompass analyze finding real CVEs in a sample project",
@@ -82,7 +83,7 @@ export const commandGroups: CommandGroup[] = [
       "npx -y devcompass mcp",
     ],
     notes: [
-      "Exposes 7 tools: devcompass_check_package, devcompass_analyze, devcompass_unused_code, devcompass_reachability, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
+      "Exposes 8 tools: devcompass_check_package, devcompass_analyze, devcompass_container, devcompass_unused_code, devcompass_reachability, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
       "Exposes 2 read-only resources: devcompass://schema/analysis-result-v1 and devcompass://schema/config-v1",
       "Supports MCP protocol versions 2025-03-26 and 2024-11-05 over newline-delimited or Content-Length stdio framing with stdout isolated exclusively for JSON-RPC frames",
       "--print-config outputs ready-to-paste `mcpServers` JSON for Claude Code, Cursor, VS Code Copilot, and Codex",
@@ -108,6 +109,27 @@ export const commandGroups: CommandGroup[] = [
       "`oxc-parser` detects dead unexported helper functions/classes (including recursive self-calls and shadowed parameter exclusions) that module-export analyzers miss",
       "SARIF 2.1.0 output maps dead symbols directly to `file:line:col` locations; FixPlanner never runs `npm uninstall` on dead files or code symbols",
       "Exit codes: 0 clean (or within --max-unused), 1 unused items exceeded limit (--fail-on-unused / --max-unused), 2 incomplete fallback with --fail-on-incomplete, 3 invalid flags",
+    ],
+  },
+  {
+    id: "container",
+    category: "Core Analysis",
+    name: "container",
+    title: "Container & OS Package Security",
+    description:
+      "Audit Dockerfiles/Containerfiles, `.dockerignore`, Compose YAML, Docker `save` / OCI image tarballs (`.tar`/`.tar.gz`), unpacked rootfs directories, and local Docker/Podman images (alias: `docker`) for misconfigurations, redacted secrets, and Linux OS CVEs (OSV + CISA KEV/EPSS).",
+    examples: [
+      "devcompass container",
+      "devcompass container --tarball ./image.tar.gz --format sarif > container.sarif",
+      "devcompass container --image my-api:latest --fail-on critical",
+      "devcompass container ./image.tar --format cyclonedx > container-bom.json",
+      "devcompass container --offline --fail-on-incomplete --json",
+    ],
+    notes: [
+      "Audits multi-stage Dockerfiles (`# escape=`, final/inherited non-root `USER` ignoring `scratch`/`distroless:nonroot`/`chainguard`, `<redacted>` secrets, digest pinning, `NODE_TLS_REJECT_UNAUTHORIZED=0`, cleartext `http://`, `curl|sh`, `sudo`, `--unsafe-perm`, ports, caches, `HEALTHCHECK`, `.dockerignore`) and Compose (`privileged`, `docker.sock`, host namespaces, `cap_add`)",
+      "Streams `.tar`/`.tar.gz` image layers in O(1) memory with `.wh.*` whiteouts, bundled `node_modules` discovery, safe local `docker`/`podman save`, and Alpine APK + Debian/Ubuntu/Distroless DPKG OSV queries (`pkg:apk/...`, `pkg:deb/...`)",
+      "FixPlanner isolates container findings from npm packages and never attempts automated npm upgrades (`action: 'review'`)",
+      "Exit codes: 0 pass, 1 policy violation (`--fail-on`), 2 incomplete OS CVE lookup (`--fail-on-incomplete` / offline miss), 3 invalid flags or format",
     ],
   },
   {

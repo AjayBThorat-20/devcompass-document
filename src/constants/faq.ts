@@ -8,7 +8,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is DevCompass?",
     answer:
-      "DevCompass is a free, open-source (MIT) CLI, stdio MCP server (`devcompass mcp`), GitHub Action, and Node.js API for npm, pnpm, yarn, and bun projects (including monorepo workspaces). It screens candidate packages pre-install (`devcompass check`), proves CVE & vulnerable-function reachability (`devcompass reachability`), scans dead code & dead symbols (`devcompass unused`), and audits dependency trees for OSV CVEs, CISA KEV & FIRST EPSS exploit risk, in-memory `.tgz` malware, cryptographic Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX+VEX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
+      "DevCompass is a free, open-source (MIT) CLI, stdio MCP server (`devcompass mcp`), GitHub Action, and Node.js API for npm, pnpm, yarn, and bun projects (including monorepo workspaces) plus Docker/OCI containers. It audits Dockerfiles, Compose manifests, image tarballs & Linux OS packages (`devcompass container`), screens candidate packages pre-install (`devcompass check`), proves CVE & vulnerable-function reachability (`devcompass reachability`), scans dead code & dead symbols (`devcompass unused`), and audits dependency trees for OSV CVEs, CISA KEV & FIRST EPSS exploit risk, in-memory `.tgz` malware, cryptographic Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX+VEX/SPDX exports, historical health tracking, and test-verified auto-fix (`devcompass fix --verify`). Run `npx devcompass analyze` to try it.",
   },
   {
     question: "Does DevCompass support pnpm, yarn, bun, and monorepos?",
@@ -18,7 +18,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What's a good alternative or complement to `npm audit` and Dependabot?",
     answer:
-      "DevCompass complements `npm audit` and Dependabot: it vets packages pre-install (`devcompass check`), proves source & function-level CVE reachability (`devcompass reachability`, `--reachable-only`), exposes 7 MCP tools to AI agents (`devcompass mcp`), queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts, `.tgz` JS source, and Sigstore DSSE provenance, enforces SPDX license policies (`--fail-on-license`), scans complete unused code (`devcompass unused`), exports SARIF (`codeFlows`) / CycloneDX 1.5 (+ VEX) / SPDX 2.3, supports `.devcompass-baseline.json` baselines, traces paths (`devcompass why --reach`), and runs test-verified auto-fix with rollback.",
+      "DevCompass complements `npm audit` and Dependabot: it audits containers & Linux OS packages (`devcompass container`), vets packages pre-install (`devcompass check`), proves source & function-level CVE reachability (`devcompass reachability`, `--reachable-only`), exposes 8 MCP tools to AI agents (`devcompass mcp`), queries whole-tree OSV (alongside `npm audit` HIGH/CRITICAL and optional NVD CVSS enrichment), ranks known-exploited CVEs using CISA KEV and FIRST EPSS, inspects install scripts, `.tgz` JS source, and Sigstore DSSE provenance, enforces SPDX license policies (`--fail-on-license`), scans complete unused code (`devcompass unused`), exports SARIF (`codeFlows`) / CycloneDX 1.5 (+ VEX) / SPDX 2.3, supports `.devcompass-baseline.json` baselines, traces paths (`devcompass why --reach`), and runs test-verified auto-fix with rollback.",
   },
   {
     question: "Is DevCompass free?",

@@ -21,7 +21,8 @@ export const featureGroups: FeatureGroup[] = [
     icon: FaShieldAlt,
     title: "Security, Pre-install & Supply-Chain",
     points: [
-      "Whole-tree vulnerability scanning via OSV across package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock, and monorepo workspaces — plus npm audit HIGH/CRITICAL checks",
+      "Whole-tree vulnerability scanning via OSV across package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock, and monorepo workspaces — plus container OS packages (Alpine APK, Debian/Ubuntu/Distroless DPKG) and npm audit HIGH/CRITICAL checks",
+      "Container & OS package security (`devcompass container` / `analyze --container`) audits multi-stage Dockerfiles, `.dockerignore`, Compose manifests, streaming `.tar`/`.tar.gz` Docker & OCI image archives (with `.wh.*` whiteouts), rootfs trees, and local `docker`/`podman` images with `<redacted>` secret masking and KEV/EPSS-enriched OS CVEs",
       "Pre-install screening (`devcompass check <pkg> [--inspect-source --install]`) blocks 404 slopsquatting, hidden `.tgz` malware & install-hook JS helpers, cryptographic DSSE provenance mismatches & downgrades, KEV/critical/high CVEs, typosquats, compound 0-day droppers, http:// / git:// URLs, and license violations before `npm install` runs",
       "CISA KEV and FIRST EPSS enrichment prioritizes actively exploited CVEs above theoretical severity",
       "Optional NIST NVD API enrichment resolves CVSS severity scores across aliased CVE/GHSA advisories",
@@ -83,7 +84,7 @@ export const featureGroups: FeatureGroup[] = [
     icon: FaRobot,
     title: "MCP Server & Optional AI Insights",
     points: [
-      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 7 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_unused_code`, `devcompass_reachability`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
+      "Zero-dependency stdio MCP server (`devcompass mcp` / `--print-config`) gives AI coding agents 8 tools (`devcompass_check_package`, `devcompass_analyze`, `devcompass_container`, `devcompass_unused_code`, `devcompass_reachability`, `devcompass_why`, `devcompass_fix_plan`, `devcompass_check_config`) and 2 schema resources",
       "4 optional LLM providers — OpenAI, Anthropic, Google Gemini, or local Ollama (plus OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY env vars)",
       "Interactive `devcompass ai chat`, one-off `ai ask`, `ai recommend`, and `ai alternatives`",
       "Sends only summarized dependency metadata — never source code, file paths, or credentials",
@@ -102,7 +103,8 @@ export interface ComparisonRow {
 export const comparisonRows: ComparisonRow[] = [
   { capability: "Vulnerability scanning", npmAudit: "Yes (GitHub Advisory DB, full tree)", dependabot: "Yes", devcompass: "Yes (OSV across npm/pnpm/yarn/bun + workspaces, npm audit, NVD CVSS)" },
   { capability: "Vulnerability reachability & VEX", npmAudit: "No", dependabot: "No", devcompass: "Yes (AST call-site graph + function tracing, SARIF codeFlows & VEX)" },
-  { capability: "Pre-install check & MCP server", npmAudit: "No", dependabot: "No", devcompass: "Yes (devcompass check + 7-tool devcompass mcp)" },
+  { capability: "Pre-install check & MCP server", npmAudit: "No", dependabot: "No", devcompass: "Yes (devcompass check + 8-tool devcompass mcp)" },
+  { capability: "Container & Linux OS CVE scanning", npmAudit: "No", dependabot: "Dockerfile base bumps", devcompass: "Yes (Dockerfiles, Compose, OCI/Docker .tar.gz, APK/DPKG OSV + KEV/EPSS)" },
   { capability: "Exploit-risk prioritization (KEV / EPSS)", npmAudit: "No", dependabot: "No", devcompass: "Yes (CISA KEV + FIRST EPSS)" },
   { capability: "Supply-chain & install-script checks", npmAudit: "No", dependabot: "No", devcompass: "Yes (lifecycle scripts, typosquat, provenance, size jumps)" },
   { capability: "License compliance & CI policy gates", npmAudit: "Audit levels only", dependabot: "No", devcompass: "Yes (--fail-on, --fail-on-license, --baseline, devcompass.config.json)" },

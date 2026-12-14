@@ -41,6 +41,7 @@ const officialActionYaml = [
   "          baseline: 'true'           # ignore already-accepted .devcompass-baseline.json",
   "          fail-on-incomplete: 'true' # exit 2 if a scan couldn't complete",
   "          incremental: 'true'        # reuse cached graph/AST/collector state across runs",
+  "          container: 'false'         # set 'true' to also audit Dockerfiles, Compose, & images",
   "          sarif: 'true'",
   "          pr-comment: 'true'",
 ];

@@ -17,6 +17,7 @@ export default function QuickStart() {
             lines={[
               "npx devcompass analyze",
               "npx devcompass analyze --incremental",
+              "npx devcompass container",
               "npx devcompass check express --inspect-source",
               "npx devcompass reachability",
               "npx devcompass unused",

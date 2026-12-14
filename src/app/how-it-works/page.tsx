@@ -13,7 +13,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "How It Works",
   description:
-    "How DevCompass screens packages pre-install, serves 7 MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, AST function reachability, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
+    "How DevCompass scans containers/OS packages, screens packages pre-install, serves 8 MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, AST function reachability, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
   path: "/how-it-works",
 });
 
@@ -22,7 +22,13 @@ const checks = [
     name: "Pre-Install Protection & MCP Server",
     source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + .tgz source) · devcompass mcp",
     detail:
-      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 7 stdio JSON-RPC 2.0 tools.",
+      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 8 stdio JSON-RPC 2.0 tools.",
+  },
+  {
+    name: "Container & OS Package Security",
+    source: "devcompass container · analyze --container (Dockerfile + Compose + streaming tar/OCI + OSV APK/DPKG)",
+    detail:
+      "Audits multi-stage Dockerfiles, `.dockerignore`, and Compose manifests offline; streams `.tar`/`.tar.gz` Docker `save` & OCI image layers in O(1) memory with `.wh.*` whiteouts, bundled `node_modules` discovery, and safe `docker`/`podman save` integration; and parses Alpine APK and Debian/Ubuntu/Distroless DPKG databases into multi-ecosystem OSV + CISA KEV/EPSS queries (with `<redacted>` secret masking).",
   },
   {
     name: "Vulnerabilities & Exploit Risk",

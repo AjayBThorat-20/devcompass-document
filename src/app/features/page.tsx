@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "Features",
   description:
-    "Pre-install package screening, 7-tool stdio MCP server, OSV/KEV/EPSS CVE scanning, AST vulnerability reachability & CycloneDX VEX, incremental scanning & per-file AST caching, DSSE provenance & source malware detection, SPDX license gates, complete unused-code analysis (knip + oxc-parser AST), SARIF/SBOM exports, and verified auto-fix across npm, pnpm, yarn, and bun.",
+    "Container & OS package security (`devcompass container`), pre-install package screening, 8-tool stdio MCP server, OSV/KEV/EPSS CVE scanning, AST vulnerability reachability & CycloneDX VEX, incremental scanning & per-file AST caching, DSSE provenance & source malware detection, SPDX license gates, complete unused-code analysis (knip + oxc-parser AST), SARIF/SBOM exports, and verified auto-fix across npm, pnpm, yarn, and bun.",
   path: "/features",
 });
 

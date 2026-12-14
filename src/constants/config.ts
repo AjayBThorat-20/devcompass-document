@@ -32,6 +32,7 @@ export const sampleProjectConfigLines: string[] = [
   '    "reachableOnly": true',
   "  },",
   '  "checks": {',
+  '    "container": { "enabled": true },',
   '    "unused-code": { "enabled": true },',
   '    "ecosystem": { "enabled": true }',
   "  },",

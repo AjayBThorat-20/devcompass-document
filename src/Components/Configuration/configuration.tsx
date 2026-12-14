@@ -22,7 +22,7 @@ export default function Configuration() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Project Config (devcompass.config.json)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Save project-level CI defaults, strict license policy &amp; reachability flags (<code>reachableOnly</code>),
-          per-check toggles (like opt-in <code>checks[&quot;unused-code&quot;]</code> or <code>ecosystem</code>),
+          per-check toggles (like opt-in <code>checks.container</code>, <code>checks[&quot;unused-code&quot;]</code>, or <code>ecosystem</code>),
           <code>cache</code> incremental/TTL defaults (<code>incremental</code>, <code>ttlSeconds</code>),
           and documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
           ISO <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}

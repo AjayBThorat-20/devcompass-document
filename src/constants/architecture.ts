@@ -38,8 +38,8 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Run enabled collectors concurrently",
     meta: "core/services/incremental-cache.js + features/analyze/collectors/index.js",
     description:
-      "Dispatches 10 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, and opt-in `unused-code`, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Ecosystem/Predictive (--ecosystem) and Unused Code (--unused-code) remain opt-in.",
-    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Unused Code**", "Ecosystem*", "Predictive*"],
+      "Dispatches 11 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, opt-in `unused-code`, local `container` configs/tarballs, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Container (--container), Ecosystem/Predictive (--ecosystem), and Unused Code (--unused-code) remain opt-in.",
+    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Container**", "Unused Code**", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,

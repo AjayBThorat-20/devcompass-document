@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs osv-scanner",
   description:
-    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS ecosystems with a fast Go binary; DevCompass adds JS AST CVE reachability & VEX, pre-install vetting, 7-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
+    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS language ecosystems with a fast Go binary; DevCompass adds container/Dockerfile & Alpine/Debian OS CVEs, JS AST CVE reachability & VEX, pre-install vetting, 8-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
   path: "/vs-osv-scanner",
 });
 
@@ -50,7 +50,8 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           If you&apos;re in a JavaScript/TypeScript codebase and want more than CVE matching in one
-          tool — pre-install vetting (<code>devcompass check</code>), a 7-tool stdio MCP server (
+          tool — container &amp; OS CVE auditing (<code>devcompass container</code>), pre-install
+          vetting (<code>devcompass check</code>), an 8-tool stdio MCP server (
           <code>devcompass mcp</code>), CISA KEV &amp; FIRST EPSS exploit prioritization,
           AST function-level CVE reachability &amp; VEX (<code>devcompass reachability</code>,
           <code>analyze --reachable-only</code>, plus <code>direct</code>/<code>devOnly</code>/

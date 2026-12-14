@@ -4,12 +4,20 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "5.6.0",
+    changes: [
+      "Container Security engine (`devcompass container [target]` / alias `docker`, `src/features/container/`): audits multi-stage Dockerfiles/Containerfiles (`# escape=` + line continuations, final/inherited non-root `USER`, redacted `<redacted>` secrets, digest pinning, TLS/HTTP/pipe-shell/cache/port/healthcheck rules, `.dockerignore` coverage) and Compose YAML (`privileged: true`, `docker.sock`, host namespaces, `cap_add`, inline secrets) without external binaries",
+      "Zero-dependency streaming tar/OCI/rootfs & Linux OS CVE scanning (`image.tar.js`, `os-packages.parser.js`, `osv.client.js`): streams Docker `save` & OCI archives (`.tar`/`.tar.gz`) with `.wh.*` whiteouts, bundled `node_modules` discovery, safe local `docker`/`podman save`, Alpine APK & Debian/Ubuntu/Distroless DPKG PURLs (`pkg:apk/...`, `pkg:deb/...`), Debian source-package OSV deduplication + KEV/EPSS enrichment, and SARIF 2.1.0 / CycloneDX 1.5 (`operating-system` components) / SPDX 2.3 / Markdown export",
+      "Unified integration & verification: opt-in `container` collector (`analyze --container`, `--image`, `--container-tarball`, `checks.container`), IssueCollector OS/npm isolation, `FixPlanner` manual-review guard, 8th MCP tool `devcompass_container`, `action.yml` container inputs, `analyzeContainer` public export, container benchmarks (`15.41 ms` config / `38.26 ms` streaming tarball), 453 unit tests across 23 suites (91.15% line coverage), 24 aggressive checks, and 248 JS / 10 JSON lint checks",
+    ],
+  },
   {
     version: "5.5.0",
     changes: [
@@ -102,7 +110,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, containers, and IaC; DevCompass is a free open-source npm/pnpm/yarn/bun CLI, 7-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source npm/pnpm/yarn/bun + container CLI, 8-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
   path: "/vs-snyk",
 });
 
@@ -40,7 +40,7 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What Snyk does better</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
           <li><strong className="text-foreground">Proprietary curated vulnerability DB &amp; reachability</strong> — Snyk&apos;s security research team maintains proprietary advisories and cross-language call-graph reachability analysis.</li>
-          <li><strong className="text-foreground">SAST, Containers &amp; IaC</strong> — scans first-party application code, Docker images, Terraform/Kubernetes configs, and dozens of non-JS languages.</li>
+          <li><strong className="text-foreground">SAST, Cloud IaC &amp; Non-JS Languages</strong> — scans first-party application SAST patterns, Terraform/Kubernetes manifests beyond Compose, and dozens of non-JS ecosystems (Python, Go, Java, .NET).</li>
           <li><strong className="text-foreground">Enterprise SaaS dashboard &amp; org governance</strong> — centralized multi-repo dashboards, Jira integration, and continuous monitoring alerts.</li>
         </ul>
       </section>
@@ -49,7 +49,8 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           If you want a free, zero-account tool for JavaScript/TypeScript repositories that gives you
-          pre-install screening (<code>devcompass check</code>), a 7-tool stdio MCP server (
+          pre-install screening (<code>devcompass check</code>), container &amp; Linux OS CVE
+          auditing (<code>devcompass container</code>), an 8-tool stdio MCP server (
           <code>devcompass mcp</code>), AST CVE reachability &amp; CycloneDX VEX (
           <code>devcompass reachability</code>, <code>--reachable-only</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
           &amp; Sigstore DSSE provenance inspection, customizable SPDX license policy gates (

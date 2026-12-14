@@ -5,11 +5,12 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v5.5.0 documentation constants alignment", () => {
-  it("documents all 19 DevCompass v5.5 CLI commands including reachability, unused, check, mcp, why, and baseline", () => {
+describe("v5.6.0 documentation constants alignment", () => {
+  it("documents all 20 DevCompass v5.6 CLI commands including container, reachability, unused, check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
       "analyze",
+      "container",
       "check",
       "reachability",
       "unused",
@@ -31,7 +32,7 @@ describe("v5.5.0 documentation constants alignment", () => {
     ]) {
       expect(names).toContain(expected);
     }
-    expect(names).toHaveLength(19);
+    expect(names).toHaveLength(20);
   });
 
   it("documents 6 feature groups including reachability, policy gates, SARIF/SBOM exports, and multi-PM support", () => {
@@ -76,21 +77,24 @@ describe("v5.5.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.5.0", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v5.6.0", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v5.5.0");
+    expect(llms).toContain("v5.6.0");
     expect(llms).toContain("`check`");
+    expect(llms).toContain("`container`");
     expect(llms).toContain("`reachability`");
     expect(llms).toContain("`unused`");
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("447");
+    expect(llms).toContain("453");
+    expect(llms).toContain("8 tools");
     expect(llms).toContain("--incremental");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
     const analyzeCmd = commandGroups.find((c) => c.name === "analyze");
+    const containerCmd = commandGroups.find((c) => c.name === "container");
     const reachCmd = commandGroups.find((c) => c.name === "reachability");
     const whyCmd = commandGroups.find((c) => c.name === "why");
     const unusedCmd = commandGroups.find((c) => c.name === "unused");
@@ -101,9 +105,12 @@ describe("v5.5.0 documentation constants alignment", () => {
     expect(analyzeCmd?.examples.join("\n")).toContain("--fail-on-invalid-license");
     expect(analyzeCmd?.examples.join("\n")).toContain("--summary-file");
     expect(analyzeCmd?.examples.join("\n")).toContain("--unused-code");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--container");
     expect(analyzeCmd?.examples.join("\n")).toContain("--reachable-only");
     expect(analyzeCmd?.examples.join("\n")).toContain("--incremental");
     expect(analyzeCmd?.examples.join("\n")).toContain("--cache-ttl");
+    expect(containerCmd?.examples.join("\n")).toContain("--tarball");
+    expect(containerCmd?.examples.join("\n")).toContain("--image");
     expect(reachCmd?.examples.join("\n")).toContain("--fail-on-reachable");
     expect(whyCmd?.examples.join("\n")).toContain("--reach");
     expect(unusedCmd?.examples.join("\n")).toContain("--format sarif");
@@ -150,8 +157,9 @@ describe("v5.5.0 documentation constants alignment", () => {
       "utf8"
     );
 
-    expect(cliFlow).toContain("All 19 registered commands");
-    expect(overview).toContain("Registers all 19 commands");
+    expect(cliFlow).toContain("All 20 registered commands");
+    expect(overview).toContain("Registers all 20 commands");
+    expect(overview).toContain("container");
     expect(overview).toContain("reachability");
     expect(overview).toContain("unused");
     expect(limitations).not.toContain("knip + JS fallback");
