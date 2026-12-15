@@ -14,7 +14,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "CI Guide",
   description:
-    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v5), analyze/reachability/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
+    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v6.0.0), analyze/polyglot/container/reachability/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
   path: "/ci-guide",
 });
 
@@ -33,7 +33,7 @@ const officialActionYaml = [
   "    runs-on: ubuntu-latest",
   "    steps:",
   "      - uses: actions/checkout@v7",
-  "      - uses: AjayBThorat-20/devcompass@v5",
+  "      - uses: AjayBThorat-20/devcompass@v6.0.0",
   "        with:",
   "          fail-on: high              # critical | high | medium | low | kev",
   "          fail-on-license: GPL-3.0,AGPL-3.0",
@@ -42,6 +42,8 @@ const officialActionYaml = [
   "          fail-on-incomplete: 'true' # exit 2 if a scan couldn't complete",
   "          incremental: 'true'        # reuse cached graph/AST/collector state across runs",
   "          container: 'false'         # set 'true' to also audit Dockerfiles, Compose, & images",
+  "          polyglot: 'false'          # set 'true' to also audit Python, Go, Rust & Java ecosystems",
+  "          langs: ''                  # optional comma-separated language filter (e.g. python,rust)",
   "          sarif: 'true'",
   "          pr-comment: 'true'",
 ];
@@ -103,7 +105,7 @@ export default function Page() {
       <section id="github-action" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Official GitHub Action</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Use <code>AjayBThorat-20/devcompass@v5</code> for single-scan SARIF upload (<code>--summary-file</code>) to
+          Use <code>AjayBThorat-20/devcompass@v6.0.0</code> for single-scan SARIF upload (<code>--summary-file</code>) to
           GitHub Code Scanning and sticky PR summary comments.
         </p>
         <div className="mt-4">

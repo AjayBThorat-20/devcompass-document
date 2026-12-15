@@ -27,7 +27,7 @@ export default function Installation() {
       </div>
       <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
         For CI in particular, a pinned <code>devDependency</code> or the official GitHub Action (
-        <code>uses: AjayBThorat-20/devcompass@v5</code>) ensures every run uses a predictable
+        <code>uses: AjayBThorat-20/devcompass@v6.0.0</code>) ensures every run uses a predictable
         version.
       </p>
     </section>

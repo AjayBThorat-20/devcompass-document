@@ -4,12 +4,20 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "6.0.0",
+    changes: [
+      "Extensible Multi-Language Ecosystem Platform (`devcompass polyglot [target]` / aliases `lang`, `ecosystems`, `src/features/ecosystems/`): standardizes `detect`/`parse` via custom adapter registry (`registerEcosystemAdapter` / `listEcosystemAdapters`), parsing Python (`poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt` with `-r` includes, `pyproject.toml`, `.venv` licenses), Go (`go.mod` `replace` + `// indirect`, `go.sum`, `go.work`), Rust (`Cargo.lock` v1–v4 + `Cargo.toml` workspaces), and Java (multi-module `pom.xml` `${...}` + `<dependencyManagement>` + `<scope>test</scope>`, `gradle.lockfile`, `build.gradle`/`.kts`, `libs.versions.toml`)",
+      "Unified polyglot orchestration, `analyze` integration & real-world Next.js/TS hardening: batch-queries OSV (`PyPI`, `Go`, `crates.io`, `Maven`) + KEV/EPSS, adds opt-in `polyglot` collector (`analyze --polyglot`, `--langs`, automatic non-JS repo fallback when `package.json` is absent), traces paths with `why --lang`, guards `metadata.kind === 'ecosystem'` as manual `'review'` in `FixPlanner` + `reachability`, adds 9th MCP tool `devcompass_polyglot`, bumps `action.yml` to `@v6.0.0` (`polyglot`, `langs`), plus adds `tsconfig`/`jsconfig` `@/*` alias & Next.js App/Pages Router/`'use server'` reachability, Knip `--production` `!` entry markers, streaming >16 MB `.tgz` source inspection, and preserved OSV+NpmAudit summaries",
+      "Verification & benchmarks: `analyzeEcosystems`/`whyEcosystem`/`registerEcosystemAdapter` public exports, `detect+parseEcosystems(400 Py/Rs/Go): 5.47 ms` (`3.75 ms` container configs, `8.85 ms` 200-pkg container tar, `21.16 ms` 2,000-node JS graph, `492.06 -> 15.79 ms` incremental scan on Node `v24.23.0`), `462` unit tests across `25` suites (`90.03%` line coverage), `26` aggressive checks, and `258` JS / `10` JSON lint checks",
+    ],
+  },
   {
     version: "5.6.0",
     changes: [
@@ -110,7 +118,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

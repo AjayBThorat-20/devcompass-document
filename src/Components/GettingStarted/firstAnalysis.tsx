@@ -30,6 +30,10 @@ export default function FirstAnalysis() {
             "devcompass container",
             "devcompass analyze --container --fail-on high",
             "",
+            "# Scan Python, Go, Rust & Java lockfiles (+ non-JS repos natively)",
+            "devcompass polyglot",
+            "devcompass analyze --polyglot --langs python,rust --fail-on high",
+            "",
             "# Trace whether CVEs or vulnerable exports are actually called in source",
             "devcompass reachability",
             "devcompass analyze --fail-on high --reachable-only",
@@ -54,7 +58,7 @@ export default function FirstAnalysis() {
 
       <div className="mt-8">
         <p className="text-sm font-semibold text-foreground mb-4">
-          Health score bands (v5.x asymptotic model)
+          Health score bands (asymptotic model)
         </p>
         <div className="panel p-2 md:p-4">
           {healthTiers.map((tier) => (

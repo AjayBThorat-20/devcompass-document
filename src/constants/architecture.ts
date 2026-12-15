@@ -38,15 +38,15 @@ export const analyzePipelineSteps: PipelineStep[] = [
     title: "Run enabled collectors concurrently",
     meta: "core/services/incremental-cache.js + features/analyze/collectors/index.js",
     description:
-      "Dispatches 11 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, opt-in `unused-code`, local `container` configs/tarballs, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Container (--container), Ecosystem/Predictive (--ecosystem), and Unused Code (--unused-code) remain opt-in.",
-    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Container**", "Unused Code**", "Ecosystem*", "Predictive*"],
+      "Dispatches 12 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, opt-in `unused-code`, local `container` configs/tarballs, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Polyglot (--polyglot), Container (--container), Ecosystem/Predictive (--ecosystem), and Unused Code (--unused-code) remain opt-in (with pure non-JS repos auto-falling back to `analyzeEcosystems()`).",
+    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Container**", "Polyglot**", "Unused Code**", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,
     title: "Merge, enrich graph/reachability & apply ignores",
     meta: "core/services/issue-collector.js + issue-context.js + features/reachability/",
     description:
-      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, applies ignore rules, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides, and enriches CVEs via oxc-parser AST source import & vulnerable-function reachability.",
+      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, applies ignore rules, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides (preserving metadata.kind for container & ecosystem isolation), and enriches CVEs via oxc-parser AST source import & vulnerable-function reachability across tsconfig/jsconfig `@/*` aliases and Next.js App/Pages Router entries.",
   },
   {
     icon: FaHeartbeat,

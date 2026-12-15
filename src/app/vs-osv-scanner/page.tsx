@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs osv-scanner",
   description:
-    "How DevCompass compares to Google's osv-scanner: osv-scanner covers polyglot non-JS language ecosystems with a fast Go binary; DevCompass adds container/Dockerfile & Alpine/Debian OS CVEs, JS AST CVE reachability & VEX, pre-install vetting, 8-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
+    "How DevCompass compares to Google's osv-scanner: osv-scanner is a fast compiled Go binary covering broad ecosystems and pre-built SBOM inputs; DevCompass adds Python/Go/Rust/Java + JS/TS + container/OS CVEs, JS AST CVE reachability & VEX, pre-install vetting, a 9-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
   path: "/vs-osv-scanner",
 });
 
@@ -30,7 +30,8 @@ export default function Page() {
             is Google&apos;s official Go binary for the OSV database across many programming
             languages. DevCompass also queries OSV across{" "}
             <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>,
-            and text <code>bun.lock</code> (plus CycloneDX 1.5 / SPDX 2.3 / SARIF v2.1.0 export),
+            and text <code>bun.lock</code>, Python, Go, Rust, and Java lockfiles, and Linux APK/DPKG
+            containers (with CycloneDX 1.5 / SPDX 2.3 / SARIF v2.1.0 export),
             while layering JS-specific reachability, exploit-risk, compliance, and auto-fix workflows
             on top.
           </p>
@@ -40,18 +41,18 @@ export default function Page() {
       <section id="what-it-does-better" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What osv-scanner does better</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li><strong className="text-foreground">Polyglot multi-ecosystem coverage</strong> — one binary scans PyPI, Go, crates.io, Maven, RubyGems, Debian/Alpine containers, and more; DevCompass is focused specifically on JS/TS (npm, pnpm, yarn, bun).</li>
+          <li><strong className="text-foreground">Broader long-tail ecosystem coverage</strong> — scans RubyGems, NuGet, Packagist, Pub, Hex, and more out of the box alongside Python, Go, Rust, Java, and npm.</li>
           <li><strong className="text-foreground">Compiled Go throughput &amp; SBOM ingestion</strong> — optimized native binary built by the OSV maintainers that can also scan arbitrary pre-generated SBOM inputs directly.</li>
-          <li><strong className="text-foreground">Guided container / OS advisory databases</strong> — built-in OS package vulnerability support outside Node.js projects.</li>
+          <li><strong className="text-foreground">Guided container / OS advisory databases</strong> — native binary OS layer and image scanning without custom adapters.</li>
         </ul>
       </section>
 
       <section id="when-devcompass" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          If you&apos;re in a JavaScript/TypeScript codebase and want more than CVE matching in one
-          tool — container &amp; OS CVE auditing (<code>devcompass container</code>), pre-install
-          vetting (<code>devcompass check</code>), an 8-tool stdio MCP server (
+          If you want unified JS/TS, Python/Go/Rust/Java (`devcompass polyglot`), and container &amp; OS
+          CVE auditing (<code>devcompass container</code>) plus more than CVE matching in one tool —
+          pre-install vetting (<code>devcompass check</code>), a 9-tool stdio MCP server (
           <code>devcompass mcp</code>), CISA KEV &amp; FIRST EPSS exploit prioritization,
           AST function-level CVE reachability &amp; VEX (<code>devcompass reachability</code>,
           <code>analyze --reachable-only</code>, plus <code>direct</code>/<code>devOnly</code>/

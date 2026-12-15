@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Socket",
   description:
-    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 8-tool MCP server, and Action combining container security, AST CVE reachability, in-memory .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
+    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 9-tool MCP server, and Action combining Python/Go/Rust/Java ecosystems, container security, AST CVE reachability, streaming .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
   path: "/vs-socket",
 });
 
@@ -20,7 +20,7 @@ export default function Page() {
     <DocsShell
       path="/vs-socket"
       title="DevCompass vs Socket"
-      description="Hosted commercial threat-research platform vs. a free local CLI, MCP server, and Action for JS/TS dependencies."
+      description="Hosted commercial threat-research platform vs. a free local CLI, MCP server, and Action for JS/TS, polyglot & container dependencies."
       toc={toc}
     >
       <section id="overview" className="scroll-mt-20">

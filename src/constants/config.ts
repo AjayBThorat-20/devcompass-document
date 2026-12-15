@@ -33,6 +33,7 @@ export const sampleProjectConfigLines: string[] = [
   "  },",
   '  "checks": {',
   '    "container": { "enabled": true },',
+  '    "polyglot": { "enabled": true },',
   '    "unused-code": { "enabled": true },',
   '    "ecosystem": { "enabled": true }',
   "  },",

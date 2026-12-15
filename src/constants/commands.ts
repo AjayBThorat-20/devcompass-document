@@ -17,10 +17,11 @@ export const commandGroups: CommandGroup[] = [
     name: "analyze",
     title: "Analyze Project Dependencies",
     description:
-      "Multi-lockfile dependency analysis across npm, pnpm, yarn, bun, and monorepo workspaces — covering OSV CVEs, KEV/EPSS exploit risk, supply-chain signals, licenses, unused packages, and outdated updates.",
+      "Multi-lockfile & polyglot dependency analysis across npm, pnpm, yarn, bun, workspaces, containers, and Python/Go/Rust/Java — covering OSV CVEs, KEV/EPSS exploit risk, supply-chain signals, licenses, unused packages, and outdated updates.",
     examples: [
       "devcompass analyze",
       "devcompass analyze --deep",
+      "devcompass analyze --polyglot --langs python,go",
       "devcompass analyze --unused-code",
       "devcompass analyze --container",
       "devcompass analyze --incremental --cache-ttl 3600",
@@ -42,7 +43,7 @@ export const commandGroups: CommandGroup[] = [
       "--fail-on-unknown-license and --fail-on-invalid-license reject missing/UNLICENSED/custom licenses and malformed SPDX expressions (also configurable under policy in devcompass.config.json)",
       "--summary-file writes Markdown summary alongside primary output (e.g. SARIF) in a single scan; --offline still runs local security-local, license, and unused checks",
       "Exit codes: 0 pass, 1 policy/threshold failure, 2 incomplete scan (--fail-on-incomplete), 3 fatal/config error",
-      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning; --container / --image / --container-tarball opts into Dockerfile, Compose & OS package CVE scanning; --no-reachability skips AST import-graph enrichment",
+      "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning; --container / --image / --container-tarball opts into Dockerfile, Compose & OS package CVE scanning; --polyglot / --langs opts into Python/Go/Rust/Java scanning alongside JS (and non-JS repos with no package.json run polyglot analysis automatically); --no-reachability skips AST import-graph enrichment",
     ],
     gif: "/gifs/demo-analyze.gif",
     gifAlt: "devcompass analyze finding real CVEs in a sample project",
@@ -83,7 +84,7 @@ export const commandGroups: CommandGroup[] = [
       "npx -y devcompass mcp",
     ],
     notes: [
-      "Exposes 8 tools: devcompass_check_package, devcompass_analyze, devcompass_container, devcompass_unused_code, devcompass_reachability, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
+      "Exposes 9 tools: devcompass_check_package, devcompass_analyze, devcompass_container, devcompass_polyglot, devcompass_unused_code, devcompass_reachability, devcompass_why, devcompass_fix_plan, and devcompass_check_config",
       "Exposes 2 read-only resources: devcompass://schema/analysis-result-v1 and devcompass://schema/config-v1",
       "Supports MCP protocol versions 2025-03-26 and 2024-11-05 over newline-delimited or Content-Length stdio framing with stdout isolated exclusively for JSON-RPC frames",
       "--print-config outputs ready-to-paste `mcpServers` JSON for Claude Code, Cursor, VS Code Copilot, and Codex",
@@ -133,6 +134,27 @@ export const commandGroups: CommandGroup[] = [
     ],
   },
   {
+    id: "polyglot",
+    category: "Core Analysis",
+    name: "polyglot",
+    title: "Multi-Language Ecosystem Security",
+    description:
+      "Scan Python, Go, Rust, Java, and user-registered custom adapters (aliases: `lang`, `ecosystems`) across lockfiles and manifests into OSV PyPI/Go/crates.io/Maven + CISA KEV/EPSS advisories, path traces, baselines, SARIF, and SBOMs.",
+    examples: [
+      "devcompass polyglot",
+      "devcompass polyglot --lang python,rust --fail-on high --format sarif > polyglot.sarif",
+      "devcompass polyglot --format cyclonedx > polyglot-bom.json",
+      "devcompass lang ./services/api --only-direct --baseline --fail-on-incomplete",
+    ],
+    notes: [
+      "Python (`PyPI`, `pkg:pypi/...`): parses `poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt` (`-r` includes), `pyproject.toml`, PEP 503 names, and `.venv`/`venv` `METADATA` licenses",
+      "Go (`Go`, `pkg:golang/...`): parses `go.mod` (`replace` + `// indirect`), `go.sum`, and `go.work` workspaces; Rust (`crates.io`, `pkg:cargo/...`): parses `Cargo.lock` v1–v4 and `Cargo.toml` workspaces",
+      "Java (`Maven`, `pkg:maven/...`): parses multi-module `pom.xml` (`${...}` interpolation + `<dependencyManagement>` + `<scope>test</scope>`), `gradle.lockfile`, `build.gradle`/`.kts`, and `libs.versions.toml`",
+      "Extensible at runtime via `registerEcosystemAdapter(adapter)` and guarded as manual `review` in `FixPlanner` (plus `--reachable-only` never drops polyglot CVEs as unimported JS)",
+      "Exit codes: 0 pass, 1 policy violation (`--fail-on` / `--fail-on-license`), 2 incomplete CVE lookup (`--fail-on-incomplete`), 3 unknown language or invalid flags",
+    ],
+  },
+  {
     id: "reachability",
     category: "Core Analysis",
     name: "reachability",
@@ -157,14 +179,15 @@ export const commandGroups: CommandGroup[] = [
     name: "why",
     title: "Trace Dependency & Source Paths",
     description:
-      "Show every installed version of a package and every path from the project root that pulled it into your lockfile dependency tree — plus optional live source call paths.",
+      "Show every installed version of a package and every path from the project root that pulled it into your lockfile dependency tree (across JS/TS and Python/Go/Rust/Java) — plus optional live source call paths.",
     examples: [
       "devcompass why qs",
       "devcompass why lodash --reach",
+      "devcompass why smallvec --lang rust",
       "devcompass why lodash --path ./apps/web",
     ],
     notes: [
-      "Supports package-lock.json (v2/v3 + npm workspaces), pnpm-lock.yaml (v5-v9), yarn.lock (Classic & Berry), and text bun.lock",
+      "Supports package-lock.json (v2/v3 + npm workspaces), pnpm-lock.yaml (v5-v9), yarn.lock (Classic & Berry), text bun.lock, plus Python, Go, Rust, and Java graphs (`--lang <ecosystem>`)",
       "Pass `--reach` to display source import files, call chains, and invoked symbol locations alongside lockfile dependency paths",
     ],
   },

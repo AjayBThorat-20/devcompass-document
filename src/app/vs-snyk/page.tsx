@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source npm/pnpm/yarn/bun + container CLI, 8-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source JS/TS, Python/Go/Rust/Java & container CLI, 9-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
   path: "/vs-snyk",
 });
 
@@ -20,7 +20,7 @@ export default function Page() {
     <DocsShell
       path="/vs-snyk"
       title="DevCompass vs Snyk"
-      description="Commercial enterprise security platform vs. a free, local open-source JS/TS CLI & Action."
+      description="Commercial enterprise security platform vs. a free, local open-source polyglot, container & JS/TS CLI & Action."
       toc={toc}
     >
       <section id="overview" className="scroll-mt-20">
@@ -40,7 +40,7 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">What Snyk does better</h2>
         <ul className="mt-4 space-y-2 text-muted-foreground">
           <li><strong className="text-foreground">Proprietary curated vulnerability DB &amp; reachability</strong> — Snyk&apos;s security research team maintains proprietary advisories and cross-language call-graph reachability analysis.</li>
-          <li><strong className="text-foreground">SAST, Cloud IaC &amp; Non-JS Languages</strong> — scans first-party application SAST patterns, Terraform/Kubernetes manifests beyond Compose, and dozens of non-JS ecosystems (Python, Go, Java, .NET).</li>
+          <li><strong className="text-foreground">SAST, Cloud IaC &amp; Long-Tail Languages</strong> — scans first-party application SAST patterns, Terraform/Kubernetes manifests beyond Compose, and additional ecosystems (.NET, Ruby, PHP, Swift) alongside Python, Go, Rust, Java, and JS.</li>
           <li><strong className="text-foreground">Enterprise SaaS dashboard &amp; org governance</strong> — centralized multi-repo dashboards, Jira integration, and continuous monitoring alerts.</li>
         </ul>
       </section>
@@ -48,9 +48,9 @@ export default function Page() {
       <section id="when-devcompass" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          If you want a free, zero-account tool for JavaScript/TypeScript repositories that gives you
-          pre-install screening (<code>devcompass check</code>), container &amp; Linux OS CVE
-          auditing (<code>devcompass container</code>), an 8-tool stdio MCP server (
+          If you want a free, zero-account tool for JS/TS, Python, Go, Rust, Java, and container repositories that gives you
+          pre-install screening (<code>devcompass check</code>), multi-language scanning (<code>devcompass polyglot</code>), container &amp; Linux OS CVE
+          auditing (<code>devcompass container</code>), a 9-tool stdio MCP server (
           <code>devcompass mcp</code>), AST CVE reachability &amp; CycloneDX VEX (
           <code>devcompass reachability</code>, <code>--reachable-only</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
           &amp; Sigstore DSSE provenance inspection, customizable SPDX license policy gates (

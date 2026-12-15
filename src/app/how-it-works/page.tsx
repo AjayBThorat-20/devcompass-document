@@ -13,16 +13,22 @@ const toc = [
 export const metadata = pageMetadata({
   title: "How It Works",
   description:
-    "How DevCompass scans containers/OS packages, screens packages pre-install, serves 8 MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, AST function reachability, and knip + oxc-parser unused code; the asymptotic v5.x health score; fix risk levels; and privacy guarantees.",
+    "How DevCompass scans Python/Go/Rust/Java ecosystems, containers/OS packages, screens packages pre-install, serves 9 MCP tools, checks multi-PM lockfiles across OSV/KEV/EPSS, .tgz malware & DSSE provenance, SPDX AST licenses, AST function reachability, and knip + oxc-parser unused code; the asymptotic health score; fix risk levels; and privacy guarantees.",
   path: "/how-it-works",
 });
 
 const checks = [
   {
     name: "Pre-Install Protection & MCP Server",
-    source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + .tgz source) · devcompass mcp",
+    source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + streaming .tgz) · devcompass mcp",
     detail:
-      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (`.tgz` in-memory SHA-512 inspection via `--inspect-source`), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 8 stdio JSON-RPC 2.0 tools.",
+      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (streaming `.tgz` SHA-512 inspection via `--inspect-source`, supporting >16 MB packages), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 9 stdio JSON-RPC 2.0 tools.",
+  },
+  {
+    name: "Multi-Language Ecosystems (Python, Go, Rust, Java + Custom)",
+    source: "devcompass polyglot · analyze --polyglot (or automatic fallback without package.json) · registerEcosystemAdapter()",
+    detail:
+      "Parses Python (`poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt`, `pyproject.toml`, `.venv` licenses), Go (`go.mod` `replace` + `// indirect`, `go.sum`, `go.work`), Rust (`Cargo.lock` v1–v4 + `Cargo.toml` workspaces), and Java (multi-module `pom.xml` `${...}` + `<dependencyManagement>`, `gradle.lockfile`, `build.gradle`, `libs.versions.toml`) alongside custom runtime adapters into OSV (`PyPI`, `Go`, `crates.io`, `Maven`) + KEV/EPSS queries, `devcompass why --lang`, and CycloneDX/SPDX/SARIF exports — guarded from JS auto-upgrades and JS reachability drops.",
   },
   {
     name: "Container & OS Package Security",
@@ -40,7 +46,7 @@ const checks = [
     name: "Vulnerability & Function Reachability",
     source: "devcompass reachability · devcompass why --reach · analyze --reachable-only (oxc-parser AST)",
     detail:
-      "Builds an inter-procedural source import and call-graph with `oxc-parser`, resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
+      "Builds an inter-procedural source import and call-graph with `oxc-parser` (supporting `tsconfig.json`/`jsconfig.json` `@/*` path aliases, Next.js App/Pages Router entries, and `'use server'` actions), resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
   },
   {
     name: "Supply-Chain, Provenance & Source Malware",
@@ -97,7 +103,7 @@ export default function Page() {
     <DocsShell
       path="/how-it-works"
       title="How It Works"
-      description="How DevCompass collects multi-ecosystem signals, computes its v5.x asymptotic health score, classifies auto-fixes, and protects your source privacy."
+      description="How DevCompass collects multi-ecosystem signals, computes its asymptotic health score, classifies auto-fixes, and protects your source privacy."
       toc={toc}
     >
       <section id="checks" className="scroll-mt-20">
@@ -116,7 +122,7 @@ export default function Page() {
       </section>
 
       <section id="health-score" className="scroll-mt-20">
-        <h2 className="text-xl font-bold text-foreground md:text-2xl">Health Score Formula (v5.x)</h2>
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">Health Score Formula (v5+ / v6)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Traced from <code>core/services/health-calculator.js</code>: scores start at{" "}
           <code>10.0</code> using an asymptotic category-cap model so large projects with many
