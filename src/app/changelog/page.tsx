@@ -4,12 +4,27 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "6.0.2",
+    changes: [
+      "Full Sigstore TUF/Rekor + Signer Identity Verification (`provenance.verifier.js`, `preinstall.checker.js`): integrated `@sigstore/verify@^3.1.1`, `@sigstore/tuf@^4.0.2`, and `@sigstore/bundle@^4.0.0` (compatible with Node `^20.19.0 || >=22.12.0`), caching TUF `TrustedRoot` under `$DEVCOMPASS_HOME/cache/sigstore-tuf`, enforcing Fulcio X.509 chains, CT SCTs, Rekor inclusion SET/Merkle proofs, and workflow SAN + OIDC issuer policies while returning separate `signatureValid`, `chainTrusted`, `identityMatched`, `digestMatched`, and `complete` booleans",
+      "Full-Tree Pre-Install Resolution, `.npmrc` Config & Integrity Rollback (`tree-resolver.js`, `registry-client.js`, `package-spec.js`, `preinstall/index.js`): resolves configured default and `@scope:registry` mirrors + `npm_config_registry`, aligns range picking with npm (`dist-tags.latest` preference), resolves transitive dependency trees in isolated temp directories via `npm install --package-lock-only --ignore-scripts`, screens every transitive node pre-install, and verifies post-install `package-lock.json` integrity with automatic manifest/lockfile rollback on mismatch",
+      "`devcompass fix` Screening, Tarball Truncation Safety & Supply-Chain Accuracy (`fix.executor.js`, `npm.executor.js`, `source-scanner.js`, `supply-chain.analyzer.js`, `workspaces.js`): screens `fix` target specs with `checkPackageBeforeInstall` and writes exact pinned overrides (or opt-in `--caret-overrides`) instead of `>=`; replaces async custom tar reading with `tar-stream@^3.3.0` + base-256 sizes, retains install hooks/`main`, flags truncated scans `incomplete: true`, aborts oversized tarball streams cleanly, restricts `provenanceDowngrade`/`maintainerTransfer` to strictly prior versions, passes monorepo workspace names to `detectDependencyConfusionRisk`, and passes `477` unit tests across `27` suites (`89.59%` line coverage), `26` aggressive checks, and `261` JS / `10` JSON lint checks",
+    ],
+  },
+  {
+    version: "6.0.1",
+    changes: [
+      "Fail-Closed Policy Gates, Honest Provenance Stop-Gap & `--install` Pinning (`policy-gate.js`, `action.yml`, `preinstall/index.js`, `reachability`): gated scans (`--fail-on`, `--fail-on-license`, `--ci`) default to exit code `2` when security collectors or lockfiles are incomplete unless `--allow-incomplete` (`policy.allowIncomplete`) is passed; `action.yml` defaults `fail-on-incomplete` to `'true'`; `check --install` pins exact resolved `name@version` with `--ignore-scripts` and gates remote URLs behind `--allow-remote`; reachability flags parse errors and unresolved local imports as `unknown` and suppresses CycloneDX VEX `not_affected` unless complete",
+      "Fix Verification, Cache Isolation, Container/Python Gaps & CI Hygiene (`fix/index.js`, `incremental-cache.js`, `python.adapter.js`, `image.tar.js`, `ast-code.scanner.js`, `release.yml`): verifies pre/post `collectorStatus.cve` + `security`, exits `2` on incomplete plain-`fix` while keeping `fix undo` sessions, cleans rollback lockfiles via `npm ci`, excludes `container`/`polyglot` from incremental caching without extending TTLs on reuse, lazy-loads `oxc-parser` safely, reports `-c` / missing/circular Python includes and unsupported/RPM images lacking APK/DPKG DBs as `incomplete`, standardizes exit code `3`, and gates npm OIDC publishing behind passing CI check-runs",
+    ],
+  },
   {
     version: "6.0.0",
     changes: [
@@ -118,7 +133,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

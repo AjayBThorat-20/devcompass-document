@@ -25,7 +25,7 @@ export const commandGroups: CommandGroup[] = [
       "devcompass analyze --unused-code",
       "devcompass analyze --container",
       "devcompass analyze --incremental --cache-ttl 3600",
-      "devcompass analyze --fail-on high --reachable-only --baseline --fail-on-incomplete",
+      "devcompass analyze --fail-on high --reachable-only --baseline --allow-incomplete",
       "devcompass analyze --fail-on-license GPL-3.0,AGPL-3.0 --only-direct",
       "devcompass analyze --fail-on-unknown-license --fail-on-invalid-license",
       "devcompass analyze --format sarif --summary-file pr-summary.md > devcompass.sarif",
@@ -42,7 +42,7 @@ export const commandGroups: CommandGroup[] = [
       "--fail-on accepts: critical, high, medium, low, kev (CISA Known Exploited Vulnerabilities only); pair with --reachable-only (or policy.reachableOnly) to ignore statically proven unreachable CVEs",
       "--fail-on-unknown-license and --fail-on-invalid-license reject missing/UNLICENSED/custom licenses and malformed SPDX expressions (also configurable under policy in devcompass.config.json)",
       "--summary-file writes Markdown summary alongside primary output (e.g. SARIF) in a single scan; --offline still runs local security-local, license, and unused checks",
-      "Exit codes: 0 pass, 1 policy/threshold failure, 2 incomplete scan (--fail-on-incomplete), 3 fatal/config error",
+      "Exit codes: 0 pass, 1 policy/threshold failure, 2 incomplete gated scan (fail-closed by default in v6.0.1+; opt out with --allow-incomplete), 3 fatal/config error",
       "--ecosystem opts into GitHub-backed ecosystem and predictive alerts (disabled by default); --unused-code opts into dead files/exports/functions/types scanning; --container / --image / --container-tarball opts into Dockerfile, Compose & OS package CVE scanning; --polyglot / --langs opts into Python/Go/Rust/Java scanning alongside JS (and non-JS repos with no package.json run polyglot analysis automatically); --no-reachability skips AST import-graph enrichment",
     ],
     gif: "/gifs/demo-analyze.gif",
@@ -54,7 +54,7 @@ export const commandGroups: CommandGroup[] = [
     name: "check",
     title: "Pre-install Package Protection",
     description:
-      "Inspect candidate npm package specs BEFORE installing (alias: `preinstall`) — detecting 404 slopsquatting, malicious install hooks, hidden `.tgz` JS malware, cryptographic DSSE provenance mismatches & downgrades, OSV CVEs + KEV/EPSS, typosquats, compound 0-day droppers, and license policy violations.",
+      "Inspect candidate npm package specs BEFORE installing (alias: `preinstall`) — resolving the full transitive tree (`npm install --package-lock-only --ignore-scripts`) and detecting 404 slopsquatting, malicious install hooks, hidden `.tgz` JS malware, cryptographic Sigstore TUF/Rekor DSSE provenance mismatches & downgrades, OSV CVEs + KEV/EPSS, typosquats, compound 0-day droppers, and license policy violations.",
     examples: [
       "devcompass check express lodash",
       "devcompass check express --inspect-source",
@@ -65,10 +65,10 @@ export const commandGroups: CommandGroup[] = [
       "devcompass preinstall suspicious-pkg --json",
     ],
     notes: [
-      "Blocks missing 404 packages (package-not-found slopsquatting, AI affixes, delimiter/token swaps, scope confusion, internal dependency confusion), malicious install hooks and helper JS scripts (via in-memory POSIX `.tgz` + SHA-512 verification with `--inspect-source` or automatic local hook scanning), cryptographic Sigstore DSSE provenance failures (`digest-mismatch`, `repo-mismatch`, `invalid`) & downgrades, `http://` / `git://` URLs, KEV/critical/high CVEs, compound 0-day droppers, verified typosquats, and blocked licenses BEFORE package managers execute scripts",
+      "Resolves full transitive trees offline-safe (`npm install --package-lock-only --ignore-scripts`, respecting `.npmrc` and `npm_config_registry`) and blocks missing 404 packages (slopsquatting, AI affixes, delimiter/token swaps, scope confusion, internal dependency confusion), malicious install hooks and helper JS scripts (via streaming `tar-stream` + base-256 + SHA-512 verification with `--inspect-source` and truncation safety), full Sigstore TUF/Rekor/SAN+OIDC provenance failures (`digest-mismatch`, `repo-mismatch`, `invalid`) & chronological downgrades, remote `http://`/`git://` URLs (unless `--allow-remote`), KEV/critical/high CVEs, compound 0-day droppers, verified typosquats, and blocked licenses BEFORE package managers execute scripts",
       "Non-blocking metadata signals (benign install scripts, deprecation, size jumps, maintainer transfers, newly published without provenance) emit warnings unless --strict is passed",
-      "Exit codes: 0 allow/warn, 1 blocked (or warning under --strict), 2 incomplete lookup with --fail-on-incomplete, 3 invalid spec/flags",
-      "With --install, executes npm, pnpm, yarn, or bun only when exitCode is 0",
+      "Exit codes: 0 allow/warn, 1 blocked (or warning under --strict), 2 incomplete lookup on gated checks (unless --allow-incomplete), 3 invalid spec/flags",
+      "With --install, executes npm, pnpm, yarn, or bun only when exitCode is 0 and checks are complete — pinned to exact name@version with --ignore-scripts plus post-install lockfile integrity verification & rollback",
     ],
   },
   {
@@ -128,9 +128,9 @@ export const commandGroups: CommandGroup[] = [
     ],
     notes: [
       "Audits multi-stage Dockerfiles (`# escape=`, final/inherited non-root `USER` ignoring `scratch`/`distroless:nonroot`/`chainguard`, `<redacted>` secrets, digest pinning, `NODE_TLS_REJECT_UNAUTHORIZED=0`, cleartext `http://`, `curl|sh`, `sudo`, `--unsafe-perm`, ports, caches, `HEALTHCHECK`, `.dockerignore`) and Compose (`privileged`, `docker.sock`, host namespaces, `cap_add`)",
-      "Streams `.tar`/`.tar.gz` image layers in O(1) memory with `.wh.*` whiteouts, bundled `node_modules` discovery, safe local `docker`/`podman save`, and Alpine APK + Debian/Ubuntu/Distroless DPKG OSV queries (`pkg:apk/...`, `pkg:deb/...`)",
+      "Streams `.tar`/`.tar.gz` image layers via streaming tar extraction with `.wh.*` whiteouts, bundled `node_modules` discovery, safe local `docker`/`podman save`, and Alpine APK + Debian/Ubuntu/Distroless DPKG OSV queries (`pkg:apk/...`, `pkg:deb/...`; RPM/unsupported images lacking APK/DPKG databases report `incomplete: true`)",
       "FixPlanner isolates container findings from npm packages and never attempts automated npm upgrades (`action: 'review'`)",
-      "Exit codes: 0 pass, 1 policy violation (`--fail-on`), 2 incomplete OS CVE lookup (`--fail-on-incomplete` / offline miss), 3 invalid flags or format",
+      "Exit codes: 0 pass, 1 policy violation (`--fail-on`), 2 incomplete OS CVE lookup (default on gated scans unless `--allow-incomplete`), 3 invalid flags or format",
     ],
   },
   {
@@ -147,11 +147,11 @@ export const commandGroups: CommandGroup[] = [
       "devcompass lang ./services/api --only-direct --baseline --fail-on-incomplete",
     ],
     notes: [
-      "Python (`PyPI`, `pkg:pypi/...`): parses `poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt` (`-r` includes), `pyproject.toml`, PEP 503 names, and `.venv`/`venv` `METADATA` licenses",
+      "Python (`PyPI`, `pkg:pypi/...`): parses `poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt` (`-r` includes + `-c`/`--constraint` + `--requirement=`), `pyproject.toml`, PEP 503 names, and `.venv`/`venv` `METADATA` licenses (marking missing/circular includes `incomplete: true`)",
       "Go (`Go`, `pkg:golang/...`): parses `go.mod` (`replace` + `// indirect`), `go.sum`, and `go.work` workspaces; Rust (`crates.io`, `pkg:cargo/...`): parses `Cargo.lock` v1–v4 and `Cargo.toml` workspaces",
       "Java (`Maven`, `pkg:maven/...`): parses multi-module `pom.xml` (`${...}` interpolation + `<dependencyManagement>` + `<scope>test</scope>`), `gradle.lockfile`, `build.gradle`/`.kts`, and `libs.versions.toml`",
       "Extensible at runtime via `registerEcosystemAdapter(adapter)` and guarded as manual `review` in `FixPlanner` (plus `--reachable-only` never drops polyglot CVEs as unimported JS)",
-      "Exit codes: 0 pass, 1 policy violation (`--fail-on` / `--fail-on-license`), 2 incomplete CVE lookup (`--fail-on-incomplete`), 3 unknown language or invalid flags",
+      "Exit codes: 0 pass, 1 policy violation (`--fail-on` / `--fail-on-license`), 2 incomplete CVE lookup (default on gated scans unless `--allow-incomplete`), 3 unknown language or invalid flags",
     ],
   },
   {
@@ -241,6 +241,7 @@ export const commandGroups: CommandGroup[] = [
       "devcompass fix --dry-run",
       "devcompass fix --yes",
       "devcompass fix --overrides",
+      "devcompass fix --overrides --caret-overrides",
       "devcompass fix --verify --test-cmd \"npm test\"",
       "devcompass fix --migrate-syntax --verify",
       "devcompass fix --migrate-syntax --yes --allow-external-ai",
@@ -249,8 +250,9 @@ export const commandGroups: CommandGroup[] = [
     ],
     notes: [
       "Backs up package.json and active lockfiles (package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lock / bun.lockb) before any write",
-      "--overrides writes patched versions into overrides / pnpm.overrides / resolutions for transitive CVEs",
-      "--verify runs tests after installing, rescans targeted CVEs post-fix (exiting 2 as security_verification_incomplete if OSV rescan cannot finish), and restores manifest, lockfile, and codemod edits automatically on failure",
+      "Screens `update`, `override`, and `replace` target versions via `checkPackageBeforeInstall` pre-install screening before applying changes (180s PM timeout)",
+      "--overrides writes exact pinned versions into overrides / pnpm.overrides / resolutions for transitive CVEs (or opt-in `^` ranges with --caret-overrides)",
+      "--verify runs tests after installing, checks collector status & unfiltered issues on CVE rescans (exiting 2 as security_verification_incomplete when OSV/NpmAudit cannot confirm fixes, or failing plain `fix` with exit 2 while retaining undo sessions), and restores manifest, lockfile (`npm ci` cleanup if fix created lockfiles), and codemod edits automatically on failure",
       "Never uninstalls unused packages without explicit --remove-unused — not even under --all",
       "--migrate-syntax applies built-in codemods (uuid, rimraf, glob, mkdirp, chalk, node-fetch, express) with oxc-parser syntax validation and AI fallback — external AI uploads require interactive approval or explicit --allow-external-ai (never implied by --yes)",
     ],

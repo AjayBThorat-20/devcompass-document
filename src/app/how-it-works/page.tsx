@@ -20,9 +20,9 @@ export const metadata = pageMetadata({
 const checks = [
   {
     name: "Pre-Install Protection & MCP Server",
-    source: "devcompass check <pkg> (npm registry + OSV/KEV/EPSS + streaming .tgz) · devcompass mcp",
+    source: "devcompass check <pkg> (full-tree npm resolution + .npmrc + OSV/KEV/EPSS + Sigstore TUF/Rekor + tar-stream) · devcompass mcp",
     detail:
-      "Before a package manager installs or executes scripts, `devcompass check` flags 404 slopsquatting hints, malicious install scripts & helper JS code (streaming `.tgz` SHA-512 inspection via `--inspect-source`, supporting >16 MB packages), cryptographic Sigstore DSSE mismatches/downgrades, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — blocking `--install` unless clean. `devcompass mcp` exposes the same engine as 9 stdio JSON-RPC 2.0 tools.",
+      "Before a package manager installs or executes scripts, `devcompass check` resolves full transitive trees via `npm install --package-lock-only --ignore-scripts` against your `.npmrc`/`npm_config_registry` mirrors, flags 404 slopsquatting & workspace dependency confusion, malicious install scripts & helper JS code (streaming `.tgz` download cap + `tar-stream` base-256 inspection via `--inspect-source`, flagging truncated scans `incomplete`), full Sigstore TUF/Rekor provenance + workflow SAN/OIDC issuer checks, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — gating `--install` to pinned `name@version` with `--ignore-scripts` and post-install lockfile integrity rollback. `devcompass mcp` exposes the same engine as 9 stdio JSON-RPC 2.0 tools.",
   },
   {
     name: "Multi-Language Ecosystems (Python, Go, Rust, Java + Custom)",
@@ -50,9 +50,9 @@ const checks = [
   },
   {
     name: "Supply-Chain, Provenance & Source Malware",
-    source: "Offline security-local + .tgz source-scanner.js + provenance.verifier.js + slopsquatting.detector.js",
+    source: "Offline security-local + tar-stream source-scanner.js + @sigstore/verify provenance.verifier.js + slopsquatting.detector.js",
     detail:
-      "Inspects install hooks (`preinstall`/`install`/`postinstall`/`prepare`) and referenced JS files offline for shell pipes, credential exfiltration, C2 webhooks, and obfuscated eval; cryptographically verifies Sigstore DSSE/Fulcio/Rekor provenance bundles, SHA-512 tarball digests, attested repository URLs, and provenance downgrades; and flags download-verified typosquats, AI slopsquatting/confusion, maintainer transfers, and tarball size jumps.",
+      "Inspects install hooks (`preinstall`/`install`/`postinstall`/`prepare`) and referenced JS files offline for shell pipes, credential exfiltration, C2 webhooks, and obfuscated eval; verifies Sigstore DSSE/Fulcio X.509 certificate chains, Rekor inclusion SET/Merkle proofs, TUF trusted roots, workflow SAN + OIDC issuer identity policies, SHA-512 tarball digests, attested repository URLs, and chronological provenance downgrades (`provenanceDowngrade`); and flags download-verified typosquats, AI slopsquatting, workspace/internal dependency confusion, maintainer transfers, and tarball size jumps.",
   },
   {
     name: "License Compliance",

@@ -14,7 +14,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "CI Guide",
   description:
-    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v6.0.0), analyze/polyglot/container/reachability/check/unused policy gates, SARIF & SBOM exports, and structured exit codes 0, 1, 2, 3.",
+    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v6.0.2), analyze/polyglot/container/reachability/check/unused policy gates, SARIF & SBOM exports, and fail-closed structured exit codes 0, 1, 2, 3.",
   path: "/ci-guide",
 });
 
@@ -33,7 +33,7 @@ const officialActionYaml = [
   "    runs-on: ubuntu-latest",
   "    steps:",
   "      - uses: actions/checkout@v7",
-  "      - uses: AjayBThorat-20/devcompass@v6.0.0",
+  "      - uses: AjayBThorat-20/devcompass@v6.0.2",
   "        with:",
   "          fail-on: high              # critical | high | medium | low | kev",
   "          fail-on-license: GPL-3.0,AGPL-3.0",
@@ -105,8 +105,8 @@ export default function Page() {
       <section id="github-action" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Official GitHub Action</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Use <code>AjayBThorat-20/devcompass@v6.0.0</code> for single-scan SARIF upload (<code>--summary-file</code>) to
-          GitHub Code Scanning and sticky PR summary comments.
+          Use <code>AjayBThorat-20/devcompass@v6.0.2</code> for single-scan SARIF upload (<code>--summary-file</code>) to
+          GitHub Code Scanning and sticky PR summary comments (`fail-on-incomplete` defaults to `true` so partial scans fail closed).
         </p>
         <div className="mt-4">
           <CodeBlock lines={officialActionYaml} />
@@ -157,7 +157,7 @@ export default function Page() {
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">2</code>
-            <span className="text-sm text-muted-foreground">Incomplete scan — emitted when <code>--fail-on-incomplete</code> is set and a check failed, was skipped via <code>--offline</code>, or hit a binary <code>bun.lockb</code>/v1 lockfile.</span>
+            <span className="text-sm text-muted-foreground">Incomplete scan — emitted automatically on gated runs (or anywhere with <code>--fail-on-incomplete</code>) when a check failed, was skipped via <code>--offline</code>, or hit an unsupported image/lockfile (opt out explicitly with <code>--allow-incomplete</code>).</span>
           </div>
           <div className="list-row px-4 md:px-6">
             <code className="font-mono text-sm text-primary">3</code>

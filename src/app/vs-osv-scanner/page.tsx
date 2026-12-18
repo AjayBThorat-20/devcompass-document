@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs osv-scanner",
   description:
-    "How DevCompass compares to Google's osv-scanner: osv-scanner is a fast compiled Go binary covering broad ecosystems and pre-built SBOM inputs; DevCompass adds Python/Go/Rust/Java + JS/TS + container/OS CVEs, JS AST CVE reachability & VEX, pre-install vetting, a 9-tool MCP server, KEV/EPSS, DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
+    "How DevCompass compares to Google's osv-scanner: osv-scanner is a fast compiled Go binary covering broad ecosystems and pre-built SBOM inputs; DevCompass adds Python/Go/Rust/Java + JS/TS + container/OS CVEs, JS AST CVE reachability & VEX, full-tree pre-install vetting, a 9-tool MCP server, KEV/EPSS, Sigstore TUF/Rekor DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
   path: "/vs-osv-scanner",
 });
 
@@ -50,14 +50,14 @@ export default function Page() {
       <section id="when-devcompass" className="scroll-mt-20 mt-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">When to use DevCompass</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          If you want unified JS/TS, Python/Go/Rust/Java (`devcompass polyglot`), and container &amp; OS
+          If you want unified JS/TS, Python/Go/Rust/Java (<code>devcompass polyglot</code>), and container &amp; OS
           CVE auditing (<code>devcompass container</code>) plus more than CVE matching in one tool —
-          pre-install vetting (<code>devcompass check</code>), a 9-tool stdio MCP server (
+          full-tree pre-install vetting (<code>devcompass check</code>), a 9-tool stdio MCP server (
           <code>devcompass mcp</code>), CISA KEV &amp; FIRST EPSS exploit prioritization,
           AST function-level CVE reachability &amp; VEX (<code>devcompass reachability</code>,
           <code>analyze --reachable-only</code>, plus <code>direct</code>/<code>devOnly</code>/
-          <code>buildOnly</code>/<code>unused</code> tags) + <code>devcompass why --reach</code>, install-script / <code>.tgz</code>{" "}
-          malware / DSSE provenance inspection, complete dead-code scanning (
+          <code>buildOnly</code>/<code>unused</code> tags) + <code>devcompass why --reach</code>, install-script / streaming <code>.tgz</code>{" "}
+          malware / Sigstore TUF/Rekor DSSE provenance inspection, complete dead-code scanning (
           <code>devcompass unused</code>), SPDX license gates (<code>--fail-on-license</code>),
           baseline triage, and test-verified auto-fix with rollback (
           <code>devcompass fix --overrides --verify</code>) — DevCompass handles the whole Node

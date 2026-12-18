@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Socket",
   description:
-    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 9-tool MCP server, and Action combining Python/Go/Rust/Java ecosystems, container security, AST CVE reachability, streaming .tgz & JS source inspection, Sigstore DSSE provenance, slopsquatting checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
+    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 9-tool MCP server, and Action combining Python/Go/Rust/Java ecosystems, container security, AST CVE reachability, streaming tar-stream .tgz & JS source inspection, full Sigstore TUF/Rekor DSSE provenance, slopsquatting & full-tree pre-install checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
   path: "/vs-socket",
 });
 
@@ -30,10 +30,11 @@ export default function Page() {
             specializes in hosted behavioral supply-chain intelligence and human-curated malware
             alerts across languages. DevCompass adds local &amp; pre-install supply-chain inspection
             — including <code>preinstall</code>/<code>install</code>/<code>postinstall</code>/
-            <code>prepare</code> hooks, in-memory POSIX <code>.tgz</code> + JS helper source
+            <code>prepare</code> hooks, streaming POSIX/base-256 <code>tar-stream</code> <code>.tgz</code> + JS helper source
             inspection (<code>source-scanner.js</code> &amp; <code>check --inspect-source</code>),
-            cryptographic Sigstore DSSE/Fulcio/Rekor provenance &amp; downgrade verification,
-            AI slopsquatting / dependency-confusion detection, unpinned{" "}
+            full cryptographic Sigstore TUF/Rekor/SAN+OIDC provenance &amp; chronological downgrade verification,
+            full-tree pre-install resolution (<code>npm install --package-lock-only --ignore-scripts</code>),
+            AI slopsquatting / workspace dependency-confusion detection, unpinned{" "}
             <code>http://</code>/<code>git://</code> sources, download-verified typosquats, and
             tarball size spikes — alongside whole-tree OSV/KEV/EPSS CVEs, licenses, dead code,
             and test-verified auto-fix.
@@ -56,7 +57,7 @@ export default function Page() {
           DevCompass is a strong fit when you want a zero-account, MIT-licensed CLI, stdio MCP server
           (<code>devcompass mcp</code>), pre-install gate (<code>devcompass check</code>), and
           GitHub Action that run completely locally or in CI with known CVEs (OSV + CISA KEV + EPSS),
-          <code>.tgz</code> &amp; install-hook malware checks, cryptographic DSSE provenance
+          <code>.tgz</code> &amp; install-hook malware checks, full Sigstore TUF/Rekor DSSE provenance
           verification, AST vulnerability reachability (<code>devcompass reachability</code> &amp;
           CycloneDX VEX), SPDX license policies, complete dead-code intelligence (
           <code>devcompass unused</code>), SARIF/CycloneDX/SPDX export, interactive D3 graphs, and

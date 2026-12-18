@@ -5,7 +5,7 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v6.0.0 documentation constants alignment", () => {
+describe("v6.0.2 documentation constants alignment", () => {
   it("documents all 21 DevCompass v6.0 CLI commands including polyglot, container, reachability, unused, check, mcp, why, and baseline", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
@@ -78,9 +78,12 @@ describe("v6.0.0 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v6.0.0", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v6.0.2", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v6.0.0");
+    expect(llms).toContain("v6.0.2");
+    expect(llms).toContain("v6.0.1");
+    expect(llms).toContain("TUF");
+    expect(llms).toContain("tar-stream");
     expect(llms).toContain("`check`");
     expect(llms).toContain("`container`");
     expect(llms).toContain("`polyglot`");
@@ -89,9 +92,10 @@ describe("v6.0.0 documentation constants alignment", () => {
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("462");
+    expect(llms).toContain("477");
     expect(llms).toContain("9 tools");
     expect(llms).toContain("--incremental");
+    expect(llms).toContain("--allow-incomplete");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
@@ -111,6 +115,7 @@ describe("v6.0.0 documentation constants alignment", () => {
     expect(analyzeCmd?.examples.join("\n")).toContain("--container");
     expect(analyzeCmd?.examples.join("\n")).toContain("--polyglot");
     expect(analyzeCmd?.examples.join("\n")).toContain("--reachable-only");
+    expect(analyzeCmd?.examples.join("\n")).toContain("--allow-incomplete");
     expect(analyzeCmd?.examples.join("\n")).toContain("--incremental");
     expect(analyzeCmd?.examples.join("\n")).toContain("--cache-ttl");
     expect(containerCmd?.examples.join("\n")).toContain("--tarball");
@@ -126,6 +131,7 @@ describe("v6.0.0 documentation constants alignment", () => {
     expect(checkCmd?.examples.join("\n")).toContain("--install");
     expect(checkCmd?.examples.join("\n")).toContain("--inspect-source");
     expect(mcpCmd?.examples.join("\n")).toContain("--print-config");
+    expect(fixCmd?.examples.join("\n")).toContain("--caret-overrides");
     expect(fixCmd?.examples.join("\n")).toContain("--allow-external-ai");
 
     const parsedSample = JSON.parse(sampleProjectConfigLines.join("\n"));
@@ -137,6 +143,7 @@ describe("v6.0.0 documentation constants alignment", () => {
       failOnUnknownLicense: true,
       failOnInvalidLicense: true,
       reachableOnly: true,
+      allowIncomplete: false,
     });
     expect(parsedSample.cache).toEqual({
       incremental: true,
@@ -161,10 +168,17 @@ describe("v6.0.0 documentation constants alignment", () => {
       path.join(process.cwd(), "src/app/how-it-works/page.tsx"),
       "utf8"
     );
+    const changelogPage = fs.readFileSync(
+      path.join(process.cwd(), "src/app/changelog/page.tsx"),
+      "utf8"
+    );
     const vsSocket = fs.readFileSync(
       path.join(process.cwd(), "src/app/vs-socket/page.tsx"),
       "utf8"
     );
+
+    expect(changelogPage).toContain("6.0.2");
+    expect(changelogPage).toContain("6.0.1");
 
     expect(cliFlow).toContain("All 21 registered commands");
     expect(overview).toContain("Registers all 21 commands");

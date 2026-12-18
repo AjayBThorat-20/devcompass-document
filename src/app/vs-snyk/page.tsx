@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source JS/TS, Python/Go/Rust/Java & container CLI, 9-tool MCP server & Action with pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source JS/TS, Python/Go/Rust/Java & container CLI, 9-tool MCP server & Action with full-tree pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, Sigstore TUF/Rekor DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
   path: "/vs-snyk",
 });
 
@@ -52,8 +52,8 @@ export default function Page() {
           pre-install screening (<code>devcompass check</code>), multi-language scanning (<code>devcompass polyglot</code>), container &amp; Linux OS CVE
           auditing (<code>devcompass container</code>), a 9-tool stdio MCP server (
           <code>devcompass mcp</code>), AST CVE reachability &amp; CycloneDX VEX (
-          <code>devcompass reachability</code>, <code>--reachable-only</code>), CISA KEV + EPSS prioritization, <code>.tgz</code> malware
-          &amp; Sigstore DSSE provenance inspection, customizable SPDX license policy gates (
+          <code>devcompass reachability</code>, <code>--reachable-only</code>), CISA KEV + EPSS prioritization, streaming <code>.tgz</code> malware
+          &amp; full Sigstore TUF/Rekor DSSE provenance inspection, customizable SPDX license policy gates (
           <code>--fail-on-license</code> and <code>devcompass.config.json</code>), baseline triage,
           SARIF/CycloneDX/SPDX exports, complete dead-code &amp; unused-dependency checks (
           <code>devcompass unused</code> via <code>knip</code> + <code>oxc-parser</code>),
