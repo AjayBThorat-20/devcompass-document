@@ -22,12 +22,10 @@ export default function Configuration() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Project Config (devcompass.config.json)</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           Save project-level CI defaults, strict license policy &amp; reachability / completeness flags (<code>reachableOnly</code>, <code>allowIncomplete</code>),
-          per-check toggles (like opt-in <code>checks.container</code>, <code>checks.polyglot</code>, <code>checks[&quot;unused-code&quot;]</code>, or <code>ecosystem</code>),
+          per-check toggles (like <code>checks.container</code>, <code>checks.polyglot</code>, <code>checks[&quot;unused-code&quot;]</code>, or <code>ecosystem</code>),
           <code>cache</code> incremental/TTL defaults (<code>incremental</code>, <code>ttlSeconds</code>),
-          and documented <code>ignore</code> suppressions (with required <code>reason</code> and optional
-          ISO <code>expires</code> date) inside <code>devcompass.config.json</code>. Pair it with{" "}
-          <code>devcompass baseline save</code> (<code>.devcompass-baseline.json</code>) to gate
-          only on newly introduced findings.
+          and documented <code>ignore</code> waivers (with required <code>reason</code>, optional ISO <code>expires</code>, and optional <code>approvedBy</code> for organization waiver policies via <code>devcompass policy</code>) inside <code>devcompass.config.json</code>. Pair it with{" "}
+          <code>devcompass baseline save</code> (<code>.devcompass-baseline.json</code>) or inspect resolved origins with <code>devcompass config --explain</code>.
         </p>
         <div className="mt-6">
           <CodeBlock lines={sampleProjectConfigLines} />
@@ -36,7 +34,7 @@ export default function Configuration() {
 
       <section id="file-locations" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">File Locations</h2>
-        <p className="mt-2 text-muted-foreground">Everything lives locally — override `~/.devcompass/` with <code>DEVCOMPASS_HOME</code>.</p>
+        <p className="mt-2 text-muted-foreground">Everything lives locally under <code>0700</code>/<code>0600</code> permissions — override `~/.devcompass/` with <code>DEVCOMPASS_HOME</code> and verify via <code>devcompass doctor</code>.</p>
 
         <div className="mt-6 space-y-8">
           <div>
@@ -47,7 +45,7 @@ export default function Configuration() {
             <p className="text-sm font-semibold text-foreground mb-3">Per-project</p>
             <FileTable files={projectFiles} />
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              <code>devcompass analyze</code> never writes files into your scanned project directory —
+              <code>devcompass scan</code>, <code>devcompass discover</code>, and <code>devcompass analyze</code> never write files into your scanned project directory —
               cache entries go to <code>~/.devcompass/cache/</code>. Generating dashboards with{" "}
               <code>graph</code> creates <code className="font-mono text-foreground">.devcompass/</code>{" "}
               (add it and <code className="font-mono text-foreground">.devcompass-backups/</code> to{" "}
@@ -61,24 +59,31 @@ export default function Configuration() {
       </section>
 
       <section id="cli" className="scroll-mt-20">
-        <h2 className="text-xl font-bold text-foreground md:text-2xl">The config Command &amp; Env Vars</h2>
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">The config, setup &amp; policy Commands</h2>
         <p className="mt-2 text-muted-foreground">
           Environment variables (<code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code>,{" "}
           <code>NVD_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>,{" "}
-          <code>GEMINI_API_KEY</code>) always take precedence over local SQLite storage in CI. For AI
-          coding agents, generate MCP setup JSON with <code>devcompass mcp --print-config</code>.
+          <code>GEMINI_API_KEY</code>, <code>DEVCOMPASS_TEAM_TOKEN</code>,{" "}
+          <code>DEVCOMPASS_BUNDLE_HMAC</code>) or <code>--*-stdin</code> flags take precedence over argv flags. Use{" "}
+          <code>devcompass config --explain</code> to audit resolved settings or{" "}
+          <code>devcompass setup &lt;cursor|claude|codex|vscode|ci&gt;</code> for reversible IDE/CI setup.
         </p>
         <div className="mt-6">
           <CodeBlock
             lines={[
-              "# Set GitHub token (for opt-in --ecosystem checks)",
-              "devcompass config --github-token YOUR_TOKEN",
+              "# Explain validated project config & policy origins",
+              "devcompass config --explain",
               "",
-              "# Show current configuration",
+              "# Set GitHub token securely via stdin (for opt-in --ecosystem checks)",
+              "printf '%s' \"$GH_TOKEN\" | devcompass config --github-token-stdin",
               "devcompass config --show",
               "",
-              "# Remove stored GitHub token",
-              "devcompass config --remove-github-token",
+              "# Evaluate non-overridable organization -> team -> project policy floors",
+              "devcompass policy check --org-policy org-policy.json",
+              "",
+              "# Guided reversible setup for MCP clients or GitHub Actions",
+              "devcompass setup cursor --yes",
+              "devcompass setup --status",
             ]}
           />
         </div>

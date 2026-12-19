@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs osv-scanner",
   description:
-    "How DevCompass compares to Google's osv-scanner: osv-scanner is a fast compiled Go binary covering broad ecosystems and pre-built SBOM inputs; DevCompass adds Python/Go/Rust/Java + JS/TS + container/OS CVEs, JS AST CVE reachability & VEX, full-tree pre-install vetting, a 9-tool MCP server, KEV/EPSS, Sigstore TUF/Rekor DSSE provenance & malware checks, licenses, complete dead code, and verified auto-fix.",
+    "How DevCompass compares to Google's osv-scanner: osv-scanner is a fast compiled Go binary covering broad ecosystems and pre-built SBOM inputs; DevCompass adds zero-config scanning, offline GitHub Advisory DB sync, Python/Go/Rust/Java + JS/TS + APK/DPKG/RPM containers, JS/TS + Python/Go reachability & VEX, pre-install check/protect, 9-tool MCP, KEV/EPSS, org policy floors, drift monitoring, evidence replay, dead code, and verified auto-fix.",
   path: "/vs-osv-scanner",
 });
 

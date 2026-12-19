@@ -13,15 +13,19 @@ export default function Security() {
       <div className="mt-6">
         <CodeBlock
           lines={[
-            "# In CI or shell profiles, prefer an environment variable",
+            "# Sync local CC BY 4.0 GitHub Advisory DB snapshot (zero API key required)",
+            "devcompass cve sync",
+            "devcompass cve status",
+            "",
+            "# In CI or shell profiles, prefer an environment variable for optional NVD enrichment",
             "export NVD_API_KEY=your-nvd-key",
             "",
-            "# Or save locally with devcompass cve",
-            "devcompass cve key --set --api-key YOUR_KEY",
+            "# Or store locally via stdin (avoids exposing secrets in shell history / argv)",
+            "printf '%s' \"$NVD_API_KEY\" | devcompass cve key --set --api-key-stdin",
             "devcompass cve test",
             "",
-            "# Run analysis with CVE + KEV/EPSS detection",
-            "devcompass analyze",
+            "# Run zero-config comprehensive security scan",
+            "devcompass scan",
           ]}
         />
       </div>

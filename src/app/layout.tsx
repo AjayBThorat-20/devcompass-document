@@ -28,34 +28,33 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devcompass.ajaythor
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-const title = "DevCompass Docs | Pre-install, MCP, Reachability & Dependency Security CLI";
+const title = "DevCompass Docs | Zero-Config, Pre-install, MCP, Governance & Dependency Security CLI";
 const description =
-  "Documentation for DevCompass — an open-source CLI, zero-dependency stdio MCP server (9 tools), GitHub Action, and Node.js API for multi-language dependency security (Python, Go, Rust, Java + custom adapters), container & OS package security (`devcompass container`), pre-install package vetting (`devcompass check`), AST CVE reachability (`devcompass reachability`), complete unused-code analysis (`devcompass unused`), and multi-PM audits across OSV CVEs, CISA KEV & EPSS, streaming `.tgz` malware, Sigstore DSSE provenance, SPDX licenses, SARIF/CycloneDX VEX/SPDX SBOMs, and verified auto-fix.";
+  "Documentation for DevCompass — an open-source 30-command CLI, hardened stdio MCP server (9 tools), GitHub Action, and Node.js API for zero-config repository scanning (`devcompass scan` / `discover`), offline GitHub Advisory DB sync (`cve sync`), JS/TS (`npm`, `pnpm`, `yarn`, `bun`), Python/Go/Rust/Java ecosystems (`polyglot`), Dockerfiles & RPM/APK/DPKG containers (`container`), pre-install vetting (`check` / `protect`), JS/TS + Python/Go reachability (`reachability`), dead code (`unused`), drift monitoring (`monitor`), org policy floors (`policy`), self-hosted posture dashboards (`team`), tamper-evident evidence replay (`release`), and test-verified auto-fix (`fix`).";
 
 export const metadata: Metadata = {
   title,
   description,
   keywords: [
     "DevCompass",
+    "devcompass scan",
     "dependency health checker",
     "polyglot security Python Go Rust Java",
-    "devcompass polyglot",
+    "GitHub Advisory Database offline",
     "pre-install package security",
-    "container security Dockerfile OCI",
+    "container security Dockerfile OCI RPM",
     "MCP server dependency security",
     "vulnerability reachability",
-    "CVE reachability oxc-parser",
+    "CVE reachability Python Go oxc-parser",
     "CycloneDX VEX",
     "npm audit alternative",
     "pnpm yarn bun security",
     "OSV CISA KEV EPSS",
     "Sigstore DSSE provenance",
-    "slopsquatting detection",
+    "release evidence bundle replay",
+    "organization policy hierarchy",
     "unused code oxc-parser knip",
     "SARIF CycloneDX SPDX SBOM",
-    "supply chain security",
-    "license compliance",
-    "dependency graph",
     "verified auto-fix",
     "Node.js security",
   ],
@@ -113,7 +112,7 @@ export default function RootLayout({
     name: "DevCompass",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cross-platform (Node.js)",
-    softwareVersion: "6.0.2",
+    softwareVersion: "7.0.0",
     description,
     url: siteUrl,
     downloadUrl: "https://www.npmjs.com/package/devcompass",

@@ -12,7 +12,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs npm audit",
   description:
-    "How DevCompass compares to npm audit: both catch known vulnerabilities, while DevCompass adds Python/Go/Rust/Java ecosystems, container & OS package auditing, full-tree pre-install vetting, a 9-tool MCP server, AST CVE reachability, Sigstore TUF/Rekor DSSE provenance & .tgz malware checks, license gates, complete unused-code detection, historical trends, and verified rollback auto-fix.",
+    "How DevCompass compares to npm audit: DevCompass syncs local GitHub Advisory DB snapshots (cve sync) and OSV/KEV/EPSS alongside zero-config scanning, Python/Go/Rust/Java & RPM/APK/DPKG container security, pre-install vetting (check/protect), hardened 9-tool MCP, JS/TS + Python/Go AST reachability, Sigstore provenance, license & org policy floors, evidence replay, dead-code detection, and verified rollback auto-fix.",
   path: "/vs-npm-audit",
 });
 

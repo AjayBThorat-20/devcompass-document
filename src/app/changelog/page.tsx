@@ -4,12 +4,21 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Changelog",
   description:
-    "DevCompass v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
+    "DevCompass v7.0.0, v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0 release summary and highlights. The canonical version-by-version history lives in CHANGELOG.md in the CLI repository.",
   path: "/changelog",
 });
 
 // Hand-maintained summary aligned with CHANGELOG.md in AjayBThorat-20/devcompass.
 const recentHighlights = [
+  {
+    version: "7.0.0",
+    changes: [
+      "Zero-Config Discovery, `scan`, `discover`, `doctor` & Guided `setup` (`src/core/discovery/`, `src/features/doctor/`, `src/features/setup/`): added bare `devcompass` / `devcompass scan [path]` unified `ScanPlan`, read-only `devcompass discover`, root/`$HOME` & symlink-escape guards, `devcompass config --explain`, read-only-by-default `devcompass doctor [--fix --check-network]`, and reversible `devcompass setup <cursor|claude|codex|vscode|ci>` (`--yes` confirmation, MCP handshake verification, `--uninstall`)",
+      "Direct GitHub Advisory Database Provider & RPM Container Inventory (`devcompass cve sync|status`, `snapshot-store.js`, `range-matcher.js`, `os-packages.parser.js`): added local CC BY 4.0 GitHub Advisory JSON/`.tar.gz` atomic SQLite ingestion (with semver, PEP 440 PyPI & Go interval matching, enabling offline CVE matching without legacy `npm audit` noise), plus native Linux RPM SQLite (`rpmdb.sqlite`), binary RPM header blobs, and RPM manifest parsing in container tarball scans (legacy BerkeleyDB `Packages` marked `incomplete`)",
+      "Volume II Platform Commands (`monitor`, `protect`, `reachability --lang`, `policy`, `team`, `release`): added continuous drift/KEV monitoring (`monitor.db`, HTTPS webhooks), guarded install wrapper & shell shims (`protect`, `install-audit.jsonl`), Python & Go cross-language source reachability (`cross-lang.analyzer.js` with reflection fallback to `unknown`), non-overridable org/team/project policy floors + `approvedBy` waivers (`policy`, `org-policy.js`), localhost XSS-escaped Bearer posture server (`team.db`), and canonical SHA-256 + HMAC Release Evidence Bundles (`release bundle|verify|replay`) with deterministic offline replay",
+      "Security, Pre-Install, MCP & Test Hardening (`REV-01`–`REV-12`, `P2-01`, `P2-07`–`P2-09`, `P3-01`–`P3-07`): unified tri-state policy resolution (`scan-options.js`), separated `fix --verify` resolved/remaining/unverified buckets, multi-PM (`yarn`/`pnpm`/`bun`) lockfile integrity & duplicate-occurrence verification + mid-install rollback in `check`, bounded MCP frame/header/concurrency/timeout/`--allowed-root` guards, restore allowlists, `0700`/`0600` home/DB permissions & `--*-stdin` secret flags (`read-secret.js`), removed `async-executor.js`, added `npm run docs:sync|check`, and verified `493` unit tests across `32` suites (`88.13%` line coverage), `288` JS / `10` JSON lint checks, and `26` aggressive checks (incl. 20x parallel SQLite stress)",
+    ],
+  },
   {
     version: "6.0.2",
     changes: [
@@ -133,7 +142,7 @@ export default function Page() {
     <DocsShell
       path="/changelog"
       title="Changelog"
-      description="Highlights from DevCompass v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
+      description="Highlights from DevCompass v7.0.0, v6.0.2, v6.0.1, v6.0.0, v5.6.0, v5.5.0, v5.4.1, v5.4.0, v5.3.0, v5.2.0, v5.1.0, v5.0.2, v5.0.1, and v5.0.0. For the full, authoritative version-by-version history and breaking-change migration notes, see CHANGELOG.md and MIGRATION.md."
     >
       <section className="scroll-mt-20">
         <div className="panel p-6 border-l-4 border-l-primary">

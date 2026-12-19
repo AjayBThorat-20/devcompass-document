@@ -14,7 +14,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "CI Guide",
   description:
-    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v6.0.2), analyze/polyglot/container/reachability/check/unused policy gates, SARIF & SBOM exports, and fail-closed structured exit codes 0, 1, 2, 3.",
+    "Run DevCompass in GitHub Actions or GitLab CI using the official Action (AjayBThorat-20/devcompass@v7.0.0), analyze/polyglot/container/reachability/check/unused policy gates, SARIF & SBOM exports, and fail-closed structured exit codes 0, 1, 2, 3.",
   path: "/ci-guide",
 });
 
@@ -33,7 +33,7 @@ const officialActionYaml = [
   "    runs-on: ubuntu-latest",
   "    steps:",
   "      - uses: actions/checkout@v7",
-  "      - uses: AjayBThorat-20/devcompass@v6.0.2",
+  "      - uses: AjayBThorat-20/devcompass@v7.0.0",
   "        with:",
   "          fail-on: high              # critical | high | medium | low | kev",
   "          fail-on-license: GPL-3.0,AGPL-3.0",
@@ -67,9 +67,10 @@ const githubActionsYaml = [
   "          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
   "        run: |",
   "          npx devcompass analyze --fail-on high --reachable-only --baseline --fail-on-incomplete --format sarif > devcompass.sarif",
+  "          npx devcompass policy check --org-policy org-policy.json",
   "          npx devcompass reachability --fail-on-reachable --format json > reachability.json",
   "          npx devcompass unused --fail-on-unused --ignore-tests --format sarif > unused.sarif",
-  "          npx devcompass analyze --format cyclonedx --no-history > bom.cdx.json",
+  "          npx devcompass release bundle . --fail-on high -o devcompass-evidence.json",
   "      - name: Upload SARIF to Code Scanning",
   "        if: always()",
   "        uses: github/codeql-action/upload-sarif@v4",
@@ -105,8 +106,10 @@ export default function Page() {
       <section id="github-action" className="scroll-mt-20">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Official GitHub Action</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          Use <code>AjayBThorat-20/devcompass@v6.0.2</code> for single-scan SARIF upload (<code>--summary-file</code>) to
-          GitHub Code Scanning and sticky PR summary comments (`fail-on-incomplete` defaults to `true` so partial scans fail closed).
+          Use <code>AjayBThorat-20/devcompass@v7.0.0</code> (or scaffold it directly via{" "}
+          <code>devcompass setup ci --yes</code>) for single-scan SARIF upload (
+          <code>--summary-file</code>) to GitHub Code Scanning and sticky PR summary comments (
+          <code>fail-on-incomplete</code> defaults to <code>true</code> so partial scans fail closed).
         </p>
         <div className="mt-4">
           <CodeBlock lines={officialActionYaml} />

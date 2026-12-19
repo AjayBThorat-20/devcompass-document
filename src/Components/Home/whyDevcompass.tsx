@@ -42,10 +42,11 @@ export default function WhyDevcompass() {
             {" "}({tool.area}){i < relatedTools.length - 1 ? ", " : ""}
           </React.Fragment>
         ))}
-        {" "}each cover part of this too. DevCompass&apos;s pitch is vetting packages before install,
-        serving tools over MCP, proving CVE function reachability with VEX/caller traces, catching
-        supply-chain malware, enforcing licenses, finding dead code and unused deps, and running
-        verified fixes together in one local CLI.
+        {" "}each cover part of this too. DevCompass brings zero-config discovery, local GitHub
+        Advisory snapshots, pre-install vetting &amp; install guards, hardened MCP tools &amp;
+        guided setup, JS/TS + Python/Go CVE reachability, container RPM/APK/DPKG auditing,
+        drift monitoring, org policy floors, evidence bundle replay, dead-code checks, and
+        verified rollback fixes together in one local CLI.
       </p>
     </div>
   );

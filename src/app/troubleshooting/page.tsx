@@ -40,9 +40,12 @@ export default function Page() {
               "# In CI (GitHub Actions already provides this)",
               "export GITHUB_TOKEN=ghp_xxx",
               "",
-              "# Or store it for local use",
-              "devcompass config --github-token YOUR_TOKEN",
+              "# Or store via stdin for local use (recommended over argv flags)",
+              "printf '%s' \"$GITHUB_TOKEN\" | devcompass config --github-token-stdin",
               "devcompass config --show",
+              "",
+              "# Diagnose Node, lockfiles, parsers, advisory index, and 0700/0600 storage",
+              "devcompass doctor --check-network",
             ]}
           />
         </div>
@@ -59,16 +62,18 @@ export default function Page() {
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Offline Use &amp; Caching</h2>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           OSV, NVD, CISA KEV, FIRST EPSS, `.tgz` tarball inspection (`check --inspect-source`),
-          and npm registry checks require network access. Pass <code>--offline</code> to skip every
-          network collector cleanly and run only local static supply-chain &amp; JS source checks (
-          <code>security-local</code>), lockfile/installed SPDX license gating (
-          <code>--fail-on-license</code>), and unused-code / unused-dependency (<code>knip</code> +{" "}
-          <code>oxc-parser</code> AST / <code>oxc-fallback</code>) checks — note that{" "}
-          <code>--fail-on-incomplete</code> will exit <code>2</code> under <code>--offline</code>{" "}
+          and npm registry checks require network access unless you sync local CC BY 4.0 GitHub
+          Advisory DB snapshots beforehand (<code>devcompass cve sync</code>). Pass{" "}
+          <code>--offline</code> to skip every remote network call cleanly and run local static
+          checks (<code>security-local</code>), synced local advisories, lockfile/installed SPDX
+          license gating (<code>--fail-on-license</code>), and unused-code checks — note that{" "}
+          <code>--fail-on-incomplete</code> exits <code>2</code> under <code>--offline</code>{" "}
           so CI never mistakes skipped network scans for clean passes. Pass <code>--no-cache</code>{" "}
-          to bypass reading and writing <code>~/.devcompass/cache/</code>, or set{" "}
-          <code>DEVCOMPASS_HOME=/custom/dir</code> to relocate all DevCompass databases and caches.
-          Graph dashboards, timelines, and local Ollama AI models work offline too.
+          to bypass reading and writing <code>~/.devcompass/cache/</code>, set{" "}
+          <code>DEVCOMPASS_HOME=/custom/dir</code> to relocate storage, pass{" "}
+          <code>--allow-root-scan</code> only if intentionally scanning <code>/</code> or{" "}
+          <code>$HOME</code>, and run <code>devcompass doctor [--fix]</code> to audit local{" "}
+          <code>0700</code>/<code>0600</code> permissions and native parsers.
         </p>
       </section>
 

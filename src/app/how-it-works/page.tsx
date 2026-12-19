@@ -19,10 +19,22 @@ export const metadata = pageMetadata({
 
 const checks = [
   {
-    name: "Pre-Install Protection & MCP Server",
-    source: "devcompass check <pkg> (full-tree npm resolution + .npmrc + OSV/KEV/EPSS + Sigstore TUF/Rekor + tar-stream) · devcompass mcp",
+    name: "Zero-Config Discovery, ScanPlan & Doctor / Setup",
+    source: "devcompass · devcompass scan · devcompass discover · devcompass doctor · devcompass setup",
     detail:
-      "Before a package manager installs or executes scripts, `devcompass check` resolves full transitive trees via `npm install --package-lock-only --ignore-scripts` against your `.npmrc`/`npm_config_registry` mirrors, flags 404 slopsquatting & workspace dependency confusion, malicious install scripts & helper JS code (streaming `.tgz` download cap + `tar-stream` base-256 inspection via `--inspect-source`, flagging truncated scans `incomplete`), full Sigstore TUF/Rekor provenance + workflow SAN/OIDC issuer checks, `http://`/`git://` URLs, KEV/high/critical CVEs, typosquats, compound 0-day risk, and license violations — gating `--install` to pinned `name@version` with `--ignore-scripts` and post-install lockfile integrity rollback. `devcompass mcp` exposes the same engine as 9 stdio JSON-RPC 2.0 tools.",
+      "Runs a bounded read-only discovery pass (`core/discovery/index.js`) guarding against scanning `/` or `$HOME`, tracking escaped symlinks, identifying lockfile conflicts, frameworks, workspaces, Dockerfiles/Compose, and non-JS manifests into a deterministic `ScanPlan`. `devcompass doctor` checks Node/PM tools, `oxc-parser`, advisory snapshots, and `0700`/`0600` local permissions (read-only unless `--fix`), and `devcompass setup` previews/applies pinned MCP & CI integrations.",
+  },
+  {
+    name: "Pre-Install Protection, Install Guard & Hardened MCP Server",
+    source: "devcompass check <pkg> · devcompass protect run · devcompass mcp",
+    detail:
+      "Before package managers execute lifecycle scripts, `devcompass check` and `devcompass protect run` verify full transitive trees across `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, and `bun.lock` with SRI integrity hashes & duplicate occurrences (fail-closed if lockfiles are missing), block 404 slopsquatting, `.tgz` malware, Sigstore TUF/Rekor DSSE mismatches, KEV/critical/high CVEs, and license violations, log audit events to `install-audit.jsonl`, and roll back cleanly on mid-install or lockfile mismatch. `devcompass mcp` enforces `allowedRoots`, `8 KiB` header / `2 MiB` frame caps, concurrency queues, per-tool timeouts, and `-32602` schema validation across 9 stdio tools.",
+  },
+  {
+    name: "Direct GitHub Advisory Database & Whole-Tree CVEs",
+    source: "devcompass cve sync (CC BY 4.0) + OSV + CISA KEV + FIRST EPSS + NVD (optional)",
+    detail:
+      "Syncs GitHub Advisory Database snapshots atomically in SQLite (`github-advisory.provider.js`, `snapshot-store.js`, `range-matcher.js` for semver, PEP 440 PyPI, and Go intervals), allowing offline CVE lookups without legacy `npm audit` noise alongside whole-tree OSV, CISA KEV active-exploitation alerts, FIRST EPSS scores, and optional NIST NVD CVSS vectors.",
   },
   {
     name: "Multi-Language Ecosystems (Python, Go, Rust, Java + Custom)",
@@ -31,22 +43,22 @@ const checks = [
       "Parses Python (`poetry.lock`, `uv.lock`, `Pipfile.lock`, recursive `requirements*.txt`, `pyproject.toml`, `.venv` licenses), Go (`go.mod` `replace` + `// indirect`, `go.sum`, `go.work`), Rust (`Cargo.lock` v1–v4 + `Cargo.toml` workspaces), and Java (multi-module `pom.xml` `${...}` + `<dependencyManagement>`, `gradle.lockfile`, `build.gradle`, `libs.versions.toml`) alongside custom runtime adapters into OSV (`PyPI`, `Go`, `crates.io`, `Maven`) + KEV/EPSS queries, `devcompass why --lang`, and CycloneDX/SPDX/SARIF exports — guarded from JS auto-upgrades and JS reachability drops.",
   },
   {
-    name: "Container & OS Package Security",
-    source: "devcompass container · analyze --container (Dockerfile + Compose + streaming tar/OCI + OSV APK/DPKG)",
+    name: "Container & OS Package Security (APK, DPKG & RPM SQLite)",
+    source: "devcompass container · analyze --container (Dockerfile + Compose + streaming tar/OCI + OSV APK/DPKG/RPM)",
     detail:
-      "Audits multi-stage Dockerfiles, `.dockerignore`, and Compose manifests offline; streams `.tar`/`.tar.gz` Docker `save` & OCI image layers in O(1) memory with `.wh.*` whiteouts, bundled `node_modules` discovery, and safe `docker`/`podman save` integration; and parses Alpine APK and Debian/Ubuntu/Distroless DPKG databases into multi-ecosystem OSV + CISA KEV/EPSS queries (with `<redacted>` secret masking).",
+      "Audits multi-stage Dockerfiles, `.dockerignore`, and Compose manifests offline; streams `.tar`/`.tar.gz` Docker `save` & OCI image layers in O(1) memory with `.wh.*` whiteouts, bundled `node_modules` discovery, and safe `docker`/`podman save` integration; and parses Alpine APK, Debian/Ubuntu/Distroless DPKG, and RPM SQLite (`rpmdb.sqlite`) / binary RPM header & manifest databases into multi-ecosystem OSV + CISA KEV/EPSS queries (with `<redacted>` secret masking; legacy BerkeleyDB `Packages` flags `incomplete`).",
   },
   {
-    name: "Vulnerabilities & Exploit Risk",
-    source: "Whole-tree OSV + CISA KEV + FIRST EPSS + npm audit (npm) + NVD (optional)",
+    name: "JS/TS & Cross-Language (Python/Go) Reachability",
+    source: "devcompass reachability [--lang python|go] · devcompass why --reach · analyze --reachable-only",
     detail:
-      "Parses package-lock.json (v2/v3 + workspaces), pnpm-lock.yaml, yarn.lock, or text bun.lock locally and batch-queries every installed version against OSV. Runs `npm audit` on npm projects (HIGH/CRITICAL), enriches CVEs with CISA KEV active-exploitation status and FIRST EPSS scores, and optionally fetches NIST NVD CVSS vectors.",
+      "Builds an inter-procedural AST import and call-graph with `oxc-parser` across JS/TS/JSX/TSX (`tsconfig` `@/*` aliases, Next.js App/Pages Router, `'use server'`), OSV `ecosystem_specific`, and `data/vulnerable-symbols.json`, plus native Python & Go source reachability (`cross-lang.analyzer.js`) where dynamic reflection (`importlib`, `exec`, `getattr`) falls back strictly to `unknown`. Conservative verdicts (`function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, `unknown`) gate `--reachable-only` (only when `coverageComplete` is true) and emit SARIF `codeFlows` + CycloneDX 1.5 VEX.",
   },
   {
-    name: "Vulnerability & Function Reachability",
-    source: "devcompass reachability · devcompass why --reach · analyze --reachable-only (oxc-parser AST)",
+    name: "Monitoring, Hierarchical Policy, Team Server & Evidence Replay",
+    source: "devcompass monitor · devcompass policy · devcompass team · devcompass release",
     detail:
-      "Builds an inter-procedural source import and call-graph with `oxc-parser` (supporting `tsconfig.json`/`jsconfig.json` `@/*` path aliases, Next.js App/Pages Router entries, and `'use server'` actions), resolves vulnerable symbols from `data/vulnerable-symbols.json` plus OSV `ecosystem_specific.imports`/`functions` metadata, and classifies each vulnerability conservatively as `function-reachable`, `package-reachable`, `function-not-reached`, `not-imported`, or `unknown` — emitting SARIF `codeFlows` caller traces and CycloneDX 1.5 VEX statements.",
+      "`monitor` tracks inventory drift & KEV escalations in `monitor.db` with validated HTTPS webhooks; `policy` enforces non-overridable org → team → project security floors (`minFailOn`, `requiresStrict`, `bannedLicenses`, waiver expiry & `approvedBy`); `team` aggregates multi-repo posture in `team.db` behind a localhost XSS-escaped Bearer dashboard; and `release` seals canonical SHA-256 + optional HMAC-SHA256 bundles over scan + SBOM/SARIF/advisory artifacts for deterministic offline replay.",
   },
   {
     name: "Supply-Chain, Provenance & Source Malware",

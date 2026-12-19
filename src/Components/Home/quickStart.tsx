@@ -12,25 +12,28 @@ export default function QuickStart() {
 
       <div className="mt-8 grid md:grid-cols-2 gap-6">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">1. Try it — no install</p>
+          <p className="text-sm font-semibold text-foreground">1. Zero-config scan — no install</p>
           <CodeBlock
             lines={[
-              "npx devcompass analyze",
+              "npx devcompass discover",
+              "npx devcompass scan",
               "npx devcompass analyze --incremental",
-              "npx devcompass polyglot",
-              "npx devcompass container",
               "npx devcompass check express --inspect-source",
               "npx devcompass reachability",
               "npx devcompass unused",
+              "npx devcompass doctor",
             ]}
           />
         </div>
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">2. Pin it for your team, CI &amp; AI agents</p>
+          <p className="text-sm font-semibold text-foreground">2. Pin it, sync advisories &amp; configure agents/CI</p>
           <CodeBlock
             lines={[
               "npm install --save-dev devcompass",
-              "npx devcompass mcp --print-config",
+              "npx devcompass cve sync",
+              "npx devcompass setup cursor --yes",
+              "npx devcompass setup ci --yes",
+              "npx devcompass release bundle -o devcompass-evidence.json",
             ]}
           />
         </div>

@@ -6,7 +6,7 @@ import CopyCommand from "@/Components/UI/CopyCommand";
 // of sync with what `npm install -g devcompass` actually installs — the
 // hardcoded fallback only matters if the registry is unreachable at build
 // time, and is intentionally not kept manually up to date.
-const FALLBACK_VERSION = "6.0.2";
+const FALLBACK_VERSION = "7.0.0";
 
 async function getLatestVersion(): Promise<string> {
   try {
@@ -56,15 +56,15 @@ export default async function Hero() {
         </h1>
 
         <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
-          Screen candidate packages before install, audit Dockerfiles &amp; container images, scan
-          Python, Go, Rust &amp; Java ecosystems, prove which CVEs your source code actually calls,
-          serve 9 tools over MCP to AI coding agents, or audit npm, pnpm, yarn, and bun trees for
-          OSV CVEs, CISA KEV &amp; EPSS exploit risk, supply-chain hooks, licenses, and dead code
-          — with SARIF/CycloneDX VEX exports and test-verified rollback fixes.
+          Run zero-config scans across JS/TS, Python/Go/Rust/Java, and containers, sync local
+          GitHub Advisory snapshots, screen candidate packages before install, trace JS/TS &amp;
+          Python/Go CVE reachability, harden MCP workflows with guided setup, enforce org policy
+          floors &amp; release evidence replay, or export SARIF/CycloneDX VEX with test-verified
+          rollback fixes.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <CopyCommand command="npx devcompass analyze" />
+          <CopyCommand command="npx devcompass scan" />
           <Link href="/getting-started" className="btn-secondary px-6 py-3">
             Get started
           </Link>

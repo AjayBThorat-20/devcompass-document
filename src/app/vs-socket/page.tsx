@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Socket",
   description:
-    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring and a dedicated malware response team; DevCompass is a free local CLI, 9-tool MCP server, and Action combining Python/Go/Rust/Java ecosystems, container security, AST CVE reachability, streaming tar-stream .tgz & JS source inspection, full Sigstore TUF/Rekor DSSE provenance, slopsquatting & full-tree pre-install checks, OSV/KEV/EPSS CVEs, licenses, dead code, and verified auto-fix.",
+    "How DevCompass compares to Socket: Socket provides hosted multi-ecosystem behavioral monitoring; DevCompass is a free local 30-command CLI, hardened MCP server & Action combining zero-config scanning, local GitHub Advisory DB sync, pre-install `check`/`protect` gates, Python/Go/Rust/Java & RPM/APK/DPKG containers, JS/TS + Python/Go AST reachability, `.tgz` malware & Sigstore provenance checks, org policy floors, and verified auto-fix.",
   path: "/vs-socket",
 });
 

@@ -5,11 +5,13 @@ import { featureGroups } from "@/constants/features";
 import { globalFiles, projectFiles, dataFiles, healthTiers, sampleProjectConfigLines } from "@/constants/config";
 import { docsNav } from "@/constants/docsNav";
 
-describe("v6.0.2 documentation constants alignment", () => {
-  it("documents all 21 DevCompass v6.0 CLI commands including polyglot, container, reachability, unused, check, mcp, why, and baseline", () => {
+describe("v7.0.0 documentation constants alignment", () => {
+  it("documents all 30 DevCompass CLI commands including zero-config scan/discover/doctor/setup and platform monitor/protect/policy/team/release", () => {
     const names = commandGroups.map((cmd) => cmd.name);
     for (const expected of [
       "analyze",
+      "scan",
+      "discover",
       "container",
       "polyglot",
       "check",
@@ -19,6 +21,11 @@ describe("v6.0.2 documentation constants alignment", () => {
       "why",
       "baseline",
       "cve",
+      "monitor",
+      "protect",
+      "policy",
+      "team",
+      "release",
       "fix",
       "graph",
       "snapshot",
@@ -26,6 +33,8 @@ describe("v6.0.2 documentation constants alignment", () => {
       "history",
       "timeline",
       "backup",
+      "doctor",
+      "setup",
       "ai",
       "llm",
       "config",
@@ -33,7 +42,7 @@ describe("v6.0.2 documentation constants alignment", () => {
     ]) {
       expect(names).toContain(expected);
     }
-    expect(names).toHaveLength(21);
+    expect(names).toHaveLength(30);
   });
 
   it("documents 6 feature groups including reachability, policy gates, SARIF/SBOM exports, and multi-PM support", () => {
@@ -78,12 +87,19 @@ describe("v6.0.2 documentation constants alignment", () => {
     expect(healthTiers[1].range).toBe("7.0 – 8.9");
   });
 
-  it("keeps public/llms.txt, config sample, and CLI commands synced to v6.0.2", () => {
+  it("keeps public/llms.txt, config sample, and CLI commands synced to v7.0.0", () => {
     const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("v6.0.2");
-    expect(llms).toContain("v6.0.1");
-    expect(llms).toContain("TUF");
-    expect(llms).toContain("tar-stream");
+    expect(llms).toContain("v7.0.0");
+    expect(llms).toContain("cve sync");
+    expect(llms).toContain("`scan`");
+    expect(llms).toContain("`discover`");
+    expect(llms).toContain("`doctor`");
+    expect(llms).toContain("`setup`");
+    expect(llms).toContain("`monitor`");
+    expect(llms).toContain("`protect`");
+    expect(llms).toContain("`policy`");
+    expect(llms).toContain("`team`");
+    expect(llms).toContain("`release`");
     expect(llms).toContain("`check`");
     expect(llms).toContain("`container`");
     expect(llms).toContain("`polyglot`");
@@ -92,10 +108,9 @@ describe("v6.0.2 documentation constants alignment", () => {
     expect(llms).toContain("`mcp`");
     expect(llms).toContain("`baseline`");
     expect(llms).toContain("`why`");
-    expect(llms).toContain("477");
+    expect(llms).toContain("493");
+    expect(llms).toContain("88.13%");
     expect(llms).toContain("9 tools");
-    expect(llms).toContain("--incremental");
-    expect(llms).toContain("--allow-incomplete");
     expect(docsNav.some((s) => s.href === "/ci-guide")).toBe(true);
     expect(docsNav.some((s) => s.href === "/configuration")).toBe(true);
 
@@ -177,18 +192,21 @@ describe("v6.0.2 documentation constants alignment", () => {
       "utf8"
     );
 
+    expect(changelogPage).toContain("7.0.0");
     expect(changelogPage).toContain("6.0.2");
     expect(changelogPage).toContain("6.0.1");
 
-    expect(cliFlow).toContain("All 21 registered commands");
-    expect(overview).toContain("Registers all 21 commands");
+    expect(cliFlow).toContain("All 30 registered commands");
+    expect(overview).toContain("Registers all 30 commands");
     expect(overview).toContain("container");
     expect(overview).toContain("ecosystems");
     expect(overview).toContain("reachability");
     expect(overview).toContain("unused");
+    expect(overview).toContain("monitor");
+    expect(overview).toContain("release");
     expect(limitations).not.toContain("knip + JS fallback");
     expect(howItWorks).toContain("oxc-parser");
-    expect(howItWorks).toContain("provenance.verifier.js");
+    expect(howItWorks).toContain("rpmdb.sqlite");
     expect(howItWorks).toContain("vulnerable-symbols.json");
     expect(howItWorks).toContain("function-reachable");
     expect(howItWorks).toContain("function-not-reached");

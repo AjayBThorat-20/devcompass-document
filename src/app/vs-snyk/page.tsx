@@ -11,7 +11,7 @@ const toc = [
 export const metadata = pageMetadata({
   title: "DevCompass vs Snyk",
   description:
-    "How DevCompass compares to Snyk: Snyk is a commercial multi-language platform covering SAST, enterprise governance, and broad IaC; DevCompass is a free open-source JS/TS, Python/Go/Rust/Java & container CLI, 9-tool MCP server & Action with full-tree pre-install gating, JS/TS AST CVE reachability, KEV/EPSS, Sigstore TUF/Rekor DSSE provenance, licenses, dead code, SBOM/SARIF, and verified auto-fix.",
+    "How DevCompass compares to Snyk: Snyk is a commercial multi-language SaaS platform; DevCompass is a free open-source 30-command CLI, hardened MCP server, self-hosted `team` posture dashboard & Action covering zero-config scans, local GitHub Advisory DB sync, JS/TS + Python/Go/Rust/Java + RPM/APK/DPKG containers, JS/TS + Python/Go reachability, org `policy` floors, `release` evidence replay, licenses, dead code, and verified auto-fix.",
   path: "/vs-snyk",
 });
 

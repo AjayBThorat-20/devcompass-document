@@ -21,10 +21,10 @@ export interface PipelineStep {
 export const analyzePipelineSteps: PipelineStep[] = [
   {
     icon: FaFileAlt,
-    title: "Load project config & package.json",
-    meta: "core/config/project-config.js + shared/utils/file-cache.js",
+    title: "Discover repository & resolve unified ScanPlan + config",
+    meta: "core/discovery/index.js + scan-plan.js + core/config/{project-config,scan-options}.js",
     description:
-      "Reads package.json via mtime-cached reads and validates optional devcompass.config.json (failOn, strict policy license settings, check toggles, expiring ignore rules).",
+      "Runs bounded read-only discovery (guarding `/` and `$HOME` and tracking escaped symlinks), validates optional devcompass.config.json, resolves tri-state policy parity across CLI/SDK/MCP, and computes exact active engines, coverage gaps, and omission reasons.",
   },
   {
     icon: FaProjectDiagram,
@@ -35,18 +35,18 @@ export const analyzePipelineSteps: PipelineStep[] = [
   },
   {
     icon: FaTasks,
-    title: "Run enabled collectors concurrently",
-    meta: "core/services/incremental-cache.js + features/analyze/collectors/index.js",
+    title: "Run enabled collectors concurrently (incl. Local Advisory DB)",
+    meta: "core/services/incremental-cache.js + features/analyze/collectors/index.js + features/cve/github-advisory.provider.js",
     description:
-      "Dispatches 12 registered collectors returning normalized CollectorResult status objects, obeying --offline (`security-local`, `unused`, opt-in `unused-code`, local `container` configs/tarballs, plus offline lockfile license gates), --incremental / --cache-ttl collector reuse & OSV lockfile package diffing (`targetPackages`, excluding non-reusable `container`/`polyglot` and preserving original expiry timestamps), and config check toggles. Failed collectors mark results incomplete rather than silently clean; Polyglot (--polyglot), Container (--container), Ecosystem/Predictive (--ecosystem), and Unused Code (--unused-code) remain opt-in (with pure non-JS repos auto-falling back to `analyzeEcosystems()`).",
-    collectors: ["CVE (OSV+Audit+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Container**", "Polyglot**", "Unused Code**", "Ecosystem*", "Predictive*"],
+      "Dispatches 12 registered collectors returning normalized CollectorResult status objects, querying synced GitHub Advisory DB snapshots when present (retiring legacy npm audit noise cleanly), obeying --offline (`security-local`, `unused`, opt-in `unused-code`, local `container` configs/tarballs/rpmdb.sqlite, synced advisory snapshots, and lockfile license gates), and auto-scanning Docker-only or pure polyglot repos cleanly.",
+    collectors: ["CVE (GitHub DB/OSV+KEV+EPSS)", "License", "Quality", "Security Local", "Security Registry", "Outdated", "Unused", "Container**", "Polyglot**", "Unused Code**", "Ecosystem*", "Predictive*"],
   },
   {
     icon: FaCompressArrowsAlt,
     title: "Merge, enrich graph/reachability & apply ignores",
-    meta: "core/services/issue-collector.js + issue-context.js + features/reachability/",
+    meta: "core/services/issue-collector.js + issue-context.js + features/reachability/{reachability,cross-lang}.analyzer.js",
     description:
-      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, applies ignore rules, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides (preserving metadata.kind for container & ecosystem isolation), and enriches CVEs via oxc-parser AST source import & vulnerable-function reachability across tsconfig/jsconfig `@/*` aliases and Next.js App/Pages Router entries.",
+      "Deduplicates multi-source findings into Issue[] with stable ruleId/confidence/advisoryIds, applies ignore rules, tags direct/devOnly/buildOnly/optional/unused scope + via chains + overrides (preserving metadata.kind for container & ecosystem isolation), and enriches CVEs via conservative oxc-parser JS/TS & Python/Go source reachability.",
   },
   {
     icon: FaHeartbeat,

@@ -16,17 +16,17 @@ export default function Overview() {
             {
               label: "bin/devcompass.js",
               meta: "entry point",
-              description: "Registers all 21 commands (and `require('devcompass')` exposes the programmatic API via src/index.js + types/index.d.ts).",
+              description: "Registers all 30 commands across 29 CLI modules (bare execution runs zero-config ScanPlan; `require('devcompass')` exposes programmatic APIs via src/index.js + types/index.d.ts).",
             },
             {
               label: "CLI commands",
               meta: "src/cli/commands/*.cmd.js",
-              description: "Thin commander.js wiring — lazily requires the matching feature inside .action() with async error & exitCode handling.",
+              description: "Thin commander.js wiring — lazily requires the matching feature inside .action() with async error, `--*-stdin` secret resolution, and exitCode handling.",
             },
             {
               label: "Feature modules",
               meta: "src/features/<name>/",
-              description: "One directory per feature: analyze, container, ecosystems, preinstall, reachability, unused, mcp, fix, cve, history, graph, ai, config, backup, clean, security, quality, alerts (baseline & policy-gate live in src/core/services/).",
+              description: "One directory per feature: analyze, container, doctor, ecosystems, monitor, preinstall, protect, reachability, release, setup, team, unused, mcp, fix, cve (incl. github-advisory.provider), history, graph, ai, config, backup, clean, security, quality, alerts.",
             },
           ]}
         />
@@ -35,12 +35,12 @@ export default function Overview() {
             {
               label: "core/",
               meta: "the engine",
-              description: "Multi-lockfile & workspace graphs, why path tracer, project-config loader, baseline diffing, policy-gate evaluator, Issue normalization, and HealthCalculator.",
+              description: "Zero-config discovery & ScanPlan, multi-lockfile & workspace graphs, why path tracer, project-config + org-policy hierarchy, tri-state scan-options, baseline diffing, policy-gate evaluator, Issue normalization, and HealthCalculator.",
             },
             {
               label: "shared/",
               meta: "the infrastructure",
-              description: "Built-in fetch http-client, content-addressed oxc-parser AST cache (ast-cache.js), LRU/disk registry cache, backup/rollback managers, obfuscated storage, run-npm (cross-spawn), and WAL + batch transaction SQLite helpers.",
+              description: "Built-in fetch http-client, content-addressed oxc-parser AST cache (ast-cache.js), LRU/disk registry cache, backup/rollback allowlists, `0700`/`0600` home & read-secret stdin helpers, cross-spawn run-npm, and WAL + batch transaction SQLite helpers.",
             },
           ]}
         />

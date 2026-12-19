@@ -40,7 +40,7 @@ export default function AnalyzePipeline() {
         </TimelineRail>
       </div>
 
-      <p className="mt-2 text-xs text-muted-foreground">* opt-in via --ecosystem (skipped under --offline / disabled by default) · ** opt-in via --unused-code</p>
+      <p className="mt-2 text-xs text-muted-foreground">* opt-in via --ecosystem (skipped under --offline / disabled by default) · ** opt-in via analyze flags/config or auto-enabled via zero-config `ScanPlan` (`devcompass` / `devcompass scan`)</p>
     </section>
   );
 }
